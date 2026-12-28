@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070a0f">
+  <title>芯盒 · 战术棋盘模拟器</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cricket.css">
+</head>
+<body>
+  <div class="bg-fx" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <path d="M24 3.5 41.5 13.7v20.6L24 44.5 6.5 34.3V13.7L24 3.5Z" stroke="currentColor" stroke-width="2"/>
+            <path d="M24 12.5 28.2 20l8.3 2.7-6.2 6.1 1.2 8.7L24 33.6l-7.5 3.9 1.2-8.7-6.2-6.1 8.3-2.7L24 12.5Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">芯盒<span>战术棋盘</span></div>
+          <div class="brand-sub">TACTICAL CORE SIMULATOR</div>
+        </div>
+      </div>
+
+      <div class="top-chips" aria-hidden="true">
+        <span class="top-chip"><i class="dot dot-live"></i>本地演算</span>
+        <span class="top-chip subtle">6 × 6 棋盘</span>
+        <span class="top-chip subtle">58 张心得卡</span>
+      </div>
+
+      <div class="trait-switch" id="traitSwitch" role="group" aria-label="芯盒特性">
+        <span class="trait-switch-label">芯盒特性</span>
+        <button class="trait-opt" type="button" data-trait-mode="zoneKnight" aria-pressed="false" title="区域骑士：骑士直觉 / 区域联动 / 区域骑士">区域骑士</button>
+        <button class="trait-opt" type="button" data-trait-mode="hefeng" aria-pressed="false" title="合锋破阵：破阵推演 / 合锋破阵 / 锋芒毕露">合锋破阵</button>
+        <button class="trait-opt" type="button" data-trait-mode="triangle" aria-pressed="false" title="三角进攻：三段论 / 三角进攻 / 三位一体">三角进攻</button>
+        <button class="trait-opt" type="button" data-trait-mode="village" aria-pressed="false" title="村好剑：初心共鸣 / 游刃有余 / 百炼成钢">村好剑</button>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnOcr" class="ghost-btn ocr-open-btn" type="button" title="上传截图，识别右侧心得卡与角色属性" aria-label="截图识别">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8"/><path d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8"/><path d="M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16"/><path d="M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8" y="8" width="8" height="8" rx="1.4"/><path d="m8 14 2.2-2.2 1.8 1.8 1.6-1.6L16 14.2"/></svg>
+          <span class="ocr-btn-text">截图识别</span>
+        </button>
+        <button id="btnUndo" class="icon-btn" type="button" title="撤销 (Ctrl+Z)" aria-label="撤销">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+        </button>
+        <button id="btnRedo" class="icon-btn" type="button" title="重做 (Ctrl+Shift+Z)" aria-label="重做">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+        </button>
+        <span class="top-sep" aria-hidden="true"></span>
+        <button id="btnReset" class="ghost-btn danger" type="button" title="恢复初始棋盘">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          <span>重置</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ───────────── 左：编队 ───────────── -->
+      <aside class="panel left-panel" aria-label="作战编队与求解器">
+        <div class="panel-head">
+          <div class="panel-head-text">
+            <h2>作战编队</h2>
+            <p>ROSTER · 属性可直接修改</p>
+          </div>
+          <span class="count-pill" id="rosterCount">上场 0 / 3</span>
+        </div>
+        <div class="left-body">
+          <div id="rosterList" class="roster-list"></div>
+        </div>
+        <div class="solver-card" id="solverCard" aria-label="求解器">
+          <div class="solver-head">
+            <div class="panel-head-text">
+              <h2>求解器</h2>
+              <p>SOLVER · 候选区自动布阵</p>
+            </div>
+            <span class="count-pill lime" id="solverCount">0</span>
+          </div>
+          <div class="solver-body">
+            <div class="solver-block">
+              <div class="solver-label">候选区（从卡库拖入，或点上方加入；可多次放置）</div>
+              <div class="solver-add">
+                <select id="candidatePick" class="solver-select" aria-label="选择要加入候选区的卡片"></select>
+                <button id="btnCandidateAdd" class="mini-btn primary" type="button" title="将选中的卡片加入候选区">加入</button>
+              </div>
+              <div class="candidate-list" id="candidateList"></div>
+              <button id="btnCandidateClear" class="mini-btn danger-ghost" type="button">清空候选区</button>
+            </div>
+            <div class="solver-block">
+              <div class="solver-label">求解（属性）· 目标</div>
+              <select id="solverTarget" class="solver-select" aria-label="属性求解目标">
+                <option value="slot1">一号位（角色1 会心/格挡/闪避/破招最高）</option>
+                <option value="total">总和（已部署角色合计）</option>
+              </select>
+            </div>
+            <div class="solver-block">
+              <div class="solver-label">最低星星（总星不低于该值才求解，0 表示不限）</div>
+              <input id="solverMinStars" class="solver-select" type="number" min="0" step="1" value="0" aria-label="最低星星">
+            </div>
+            <div class="solver-block">
+              <div class="solver-label">属性优先角色（可选 · 选中后心得卡优先放在该角色相邻格）</div>
+              <select id="solverPrioChar" class="solver-select" aria-label="属性优先角色">
+                <option value="">不选</option>
+                <option value="role1">角色1</option>
+                <option value="role2">角色2</option>
+                <option value="role3">角色3</option>
+              </select>
+            </div>
+            <div class="solver-block">
+              <div class="solver-label">排除选项（角色相邻格不放对应分类的心得卡）</div>
+              <div class="solver-exclude" id="solverExclude"></div>
+            </div>
+            <div class="solver-actions">
+              <button id="btnSolve" class="btn primary" type="button" title="先重置已解锁格子、角色与卡牌，再计算满足最大星星数的解锁与放置方案">求解（星星）</button>
+              <button id="btnSolveAttr" class="btn attr" type="button" title="根据剩余可解锁格子数与最低星星，开格子并放置角色与心得卡，使目标角色属性最高">求解（属性）</button>
+              <button id="btnSolverReset" class="btn danger-ghost solver-reset" type="button" title="清空场上已放置的心得卡（候选区数量不变）">重置（心得卡）</button>
+              <button id="btnGridReset" class="btn danger-ghost solver-reset" type="button" title="清空已放置的心得卡，关闭额外开放的格子并退回可解锁格子数">重置（格子）</button>
+            </div>
+            <div class="solver-status" id="solverStatus" aria-live="polite"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- ───────────── 中：棋盘 ───────────── -->
+      <section class="center-panel" aria-label="棋盘">
+        <div class="stage-top">
+          <div class="stage-title">
+            <span class="stage-eyebrow"><i></i>LOADOUT GRID</span>
+            <h1>芯盒布阵</h1>
+          </div>
+          <div class="unlock-box" title="可自由修改（0–99）。每解锁一格消耗 1 点，解锁范围从已解锁区域向外相邻扩展。">
+            <div class="unlock-label">
+              <span>可解锁格子数</span>
+              <small>UNLOCK POINTS</small>
+            </div>
+            <div class="stepper unlock-stepper">
+              <button id="btnUnlockMinus" class="step-btn" type="button" aria-label="减少可解锁格子数">−</button>
+              <input id="unlockPointsInput" class="num-input" type="number" min="0" max="99" step="1" inputmode="numeric" aria-label="可解锁格子数">
+              <button id="btnUnlockPlus" class="step-btn" type="button" aria-label="增加可解锁格子数">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-area">
+          <div class="board-shell" id="boardShell">
+            <div class="shell-bar">
+              <span class="shell-title"><i></i>TACTICAL GRID <b>//</b> 06 × 06</span>
+              <span class="shell-status" id="shellStatus">SYNC 100%</span>
+            </div>
+            <div class="board" id="board" role="grid" aria-label="6×6 芯盒棋盘"></div>
+            <div class="shell-foot">
+              <span><i class="legend-dot legend-special"></i>特殊格（金纹星阵）</span>
+              <span><i class="legend-dot legend-can"></i>可解锁（粉虚线）</span>
+              <span><i class="legend-dot legend-open"></i>已解锁</span>
+              <span><i class="legend-dot legend-ok"></i>可放置</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modebar" id="modeBar" role="tablist" aria-label="操作模式">
+          <button class="mode-btn active" type="button" role="tab" data-mode="select" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 3 6.5 17 2.3-6.7L20.5 11 5 3Z"/></svg><span>浏览</span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" data-mode="insight" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="m12 7.7 1.3 2.9 2.9 1.3-2.9 1.3L12 16.3l-1.3-3.1-2.9-1.3 2.9-1.3L12 7.7Z" fill="currentColor" stroke="none"/></svg><span>放置心得卡</span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" data-mode="char" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7.2" height="7.2" rx="1.8"/><rect x="12.8" y="4" width="7.2" height="7.2" rx="1.8"/><rect x="4" y="12.8" width="7.2" height="7.2" rx="1.8"/><rect x="12.8" y="12.8" width="7.2" height="7.2" rx="1.8"/></svg><span>部署角色</span>
+          </button>
+          <button class="mode-btn danger" type="button" role="tab" data-mode="remove" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="m6.5 7 .8 12.2h9.4L17.5 7"/><path d="M10 11v4.8M14 11v4.8"/></svg><span>移除</span>
+          </button>
+        </div>
+        <div class="mode-hint" id="modeHint" aria-live="polite"></div>
+      </section>
+
+      <!-- ───────────── 右：星图 + 卡库 ───────────── -->
+      <aside class="panel right-panel" aria-label="星图与心得卡库">
+        <div class="summary-card" id="summaryCard"></div>
+        <div class="inspector-card" id="inspector"></div>
+        <div class="palette">
+          <div class="palette-head">
+            <div class="panel-head-text">
+              <h2>心得卡库</h2>
+              <p>CARD ARCHIVE · 悬浮查看加成与星级构成 · 拖到棋盘或求解器</p>
+            </div>
+            <span class="count-pill lime" id="paletteCount">58</span>
+          </div>
+          <div class="palette-tools">
+            <div class="filter-row" id="filterRow" role="tablist" aria-label="心得卡分类筛选"></div>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.2 4.2"/></svg>
+              <input id="cardSearch" type="search" placeholder="搜索卡名 / 效果 / 编号" autocomplete="off" aria-label="搜索心得卡">
+            </label>
+          </div>
+          <div class="card-list" id="cardList"></div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- ───────────── 底部：赛博斗蛐蛐 ───────────── -->
+    <section class="cricket-section" id="cricketSection" aria-labelledby="cricketTitle">
+      <div class="cricket-inner">
+        <header class="cricket-head">
+          <div class="cricket-heading">
+            <span class="cricket-eyebrow"><i></i>CYBER CRICKET <b>//</b> BATTLE LAB</span>
+            <h2 id="cricketTitle">赛博斗蛐蛐</h2>
+            <p>本模拟器计算公式仅模拟推理，与游戏内实际公式（未公布）不一致。不考虑人物技能和心得卡特效。仅用于参考。</p>
+          </div>
+          <div class="cricket-head-actions">
+            <label class="cricket-sim-field" for="cricketSimCount">
+              <span>模拟次数</span>
+              <input id="cricketSimCount" name="simCount" type="number" inputmode="numeric" min="1" max="100000" step="1" value="10000" autocomplete="off" form="cricketForm" aria-label="蒙特卡洛模拟次数" title="1–100,000 的整数">
+            </label>
+            <button id="btnCricketReset" class="ghost-btn" type="button" title="将双方输入恢复为默认值">恢复默认</button>
+            <button id="btnCricketFight" class="btn primary cricket-fight" type="submit" form="cricketForm">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 4.5 13.5h6L9.5 21 19 10.5h-6L13 3Z"/></svg>
+              <span>战斗</span>
+            </button>
+          </div>
+        </header>
+
+        <form id="cricketForm" class="cricket-form" novalidate>
+          <div class="cricket-setup">
+            <div class="cricket-side side-a" id="cricketSideA"></div>
+            <div class="cricket-side side-b" id="cricketSideB"></div>
+          </div>
+          <div class="cricket-note" id="cricketModelNote">
+            <span><b>克制链</b> 会心 → 闪避 → 破招 → 格挡 → 会心；双方各取最高属性作为策略。优势方策略触发率 +10 个百分点，被压制方策略触发率 ×0.7。</span>
+            <span><b>行动值</b> 1 点 = 本回合 1 次出手；双方行动值放入同一池随机排序。其余战斗属性使用内置默认值。</span>
+            <span><b>模拟次数</b> 可在右上角自由填写（1–100,000 的整数），默认 10,000 次；次数越多平均值越稳定，耗时也相应增加。</span>
+          </div>
+          <div class="cricket-error" id="cricketError" role="alert" hidden></div>
+        </form>
+
+        <div class="cricket-placeholder" id="cricketPlaceholder">
+          <span class="cricket-placeholder-mark" aria-hidden="true">⚔</span>
+          <div>
+            <b>等待开打</b>
+            <p>在右上角设置模拟次数后点击「战斗」：左侧输出一回合逐次出手记录，右侧汇总蒙特卡洛模拟的平均触发次数、会心额外连携值与攻防伤害。</p>
+          </div>
+        </div>
+
+        <div class="cricket-results" id="cricketResults" hidden>
+          <div class="cricket-result-card cricket-log-card">
+            <div class="cricket-result-head">
+              <div class="cricket-result-title">
+                <span class="cricket-result-eyebrow">ROUND TRACE</span>
+                <h3>一回合战斗记录</h3>
+              </div>
+              <span class="cricket-chip" id="cricketLogSeed"></span>
+            </div>
+            <pre class="cricket-log" id="cricketLog" tabindex="0" aria-label="一回合战斗记录"></pre>
+          </div>
+          <div class="cricket-result-card cricket-stats-card">
+            <div class="cricket-result-head">
+              <div class="cricket-result-title">
+                <span class="cricket-result-eyebrow">MONTE CARLO</span>
+                <h3>蒙特卡洛模拟</h3>
+              </div>
+              <span class="cricket-chip" id="cricketSimSeed"></span>
+            </div>
+            <div class="cricket-summary" id="cricketSummary"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close="modal"></div>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">FIELD MANUAL</span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="icon-btn" id="modalClose" type="button" aria-label="关闭弹窗" data-close="modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="modal ocr-modal" id="ocrModal" hidden>
+    <div class="modal-backdrop" data-ocr-close="backdrop"></div>
+    <div class="modal-dialog ocr-dialog" role="dialog" aria-modal="true" aria-labelledby="ocrTitle">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">SCREENSHOT READER</span>
+          <h2 id="ocrTitle">截图识别</h2>
+        </div>
+        <button class="icon-btn" id="ocrClose" type="button" aria-label="关闭截图识别" data-ocr-close="x">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body ocr-body">
+        <label class="ocr-drop" id="ocrDrop" for="ocrFiles">
+          <input type="file" id="ocrFiles" accept="image/*" multiple>
+          <span class="ocr-drop-icon">＋</span>
+          <strong>点击选择，或把截图拖到这里（支持多张）</strong>
+          <small>读取右侧「装备心得」中的卡牌 → 加入候选区并保留原有候选；读取「意志 / 逻辑 / 感知」→ 写入角色属性</small>
+        </label>
+        <div class="ocr-progress" id="ocrProgress" hidden>
+          <div class="ocr-progress-head"><span id="ocrProgressText">准备中…</span><span id="ocrProgressPct">0%</span></div>
+          <div class="ocr-progress-bar"><i id="ocrProgressFill"></i></div>
+        </div>
+        <div class="ocr-msg" id="ocrMsg" role="status" hidden></div>
+        <div class="ocr-results-head"><h3>识别结果</h3><span id="ocrSummary">尚未识别</span></div>
+        <div class="ocr-empty" id="ocrEmpty">上传截图后，这里会列出识别到的心得卡与角色属性。</div>
+        <div class="ocr-results" id="ocrResults"></div>
+        <div class="ocr-tip">提示：只读取「装备心得」页签右侧的白色方形卡牌。卡名通过卡库模糊匹配，写入前可取消勾选误识别的卡；多张截图的卡牌会累计加入候选区，同一角色多张截图以最后一张写入的属性为准。</div>
+      </div>
+      <div class="modal-foot ocr-foot">
+        <span class="ocr-foot-note">不会清空原有候选与棋盘</span>
+        <div class="ocr-foot-actions">
+          <button class="ghost-btn" id="ocrCancel" type="button" data-ocr-close="cancel">关闭</button>
+          <button class="btn primary" id="ocrApply" type="button" disabled>加入候选并写入属性</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="drag-remove-hint" id="dragRemoveHint" role="status" hidden></div>
+  <div class="card-hover" id="cardHover" role="tooltip" hidden></div>
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="cards-data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+  <script src="ocr.js"></script>
+  <script src="cricket.js"></script>
+</body>
+</html>
