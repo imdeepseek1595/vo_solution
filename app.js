@@ -183,6 +183,11 @@
   let dragScrollRaf = 0;
   let suppressNextClick = false;
   let activeHover = null;
+  let pinnedHover = null;
+  let lastPointerType = '';
+  const COARSE_HOVER = typeof window.matchMedia === 'function' ? window.matchMedia('(hover: none), (pointer: coarse)') : null;
+  const isTouchUi = () => !!(COARSE_HOVER && COARSE_HOVER.matches);
+  const shouldPinHover = () => isTouchUi() || lastPointerType === 'touch';
   const DRAG_THRESHOLD_MOUSE = 5;
   const DRAG_THRESHOLD_TOUCH = 7;
   const DRAG_SCROLL_MAX = 20;
@@ -362,7 +367,7 @@
   }
   function fmtPct(v) { return `${fmtNum(v)}%`; }
   function gainMainHtml(gain) {
-    return `<div class="gain-main"><span class="gain-main-attr">${esc(gain.mainAttr)}</span><b>+${fmtNum(gain.mainValue)}</b><small>${fmtNum(gain.mainBase)} + ${gain.mainPerStar}×${gain.mainStars}★</small></div>`;
+    return `<div class="gain-main"><span class="gain-main-attr">${esc(gain.mainAttr)}</span><b>+${fmtNum(gain.mainValue)}</b><small>${gain.mainPerStar}×${gain.mainStars}★</small></div>`;
   }
   function gainAttrsHtml(gain) {
     return gain.attrs.length
@@ -377,6 +382,8 @@
 
   function findHoverTarget(node) {
     if (!(node instanceof Element)) return null;
+    const ctoken = node.closest('#board .char-token');
+    if (ctoken && ctoken.dataset.uid) return { kind: 'char', id: ctoken.dataset.uid, el: ctoken };
     const token = node.closest('#board .insight-token');
     if (token && token.dataset.uid) return { kind: 'board', id: token.dataset.uid, el: token };
     const btn = node.closest('#cardList .card-btn');
@@ -386,14 +393,23 @@
 
   function hideCardHover() {
     activeHover = null;
+    pinnedHover = null;
     if (cardHover) {
       cardHover.hidden = true;
+      cardHover.classList.remove('touch');
+      cardHover.style.left = '';
+      cardHover.style.top = '';
       cardHover.innerHTML = '';
     }
   }
+  /** 页面滚动 / 缩放只收起跟随鼠标的悬浮窗；点选触发的固定浮层保持到手动关闭或重新选择。 */
+  function hideTransientCardHover() {
+    if (pinnedHover) return;
+    hideCardHover();
+  }
 
   function positionCardHover(x, y) {
-    if (!cardHover || cardHover.hidden) return;
+    if (!cardHover || cardHover.hidden || cardHover.classList.contains('touch')) return;
     const pad = 12;
     const off = 18;
     const rect = cardHover.getBoundingClientRect();
@@ -409,8 +425,56 @@
     cardHover.style.top = `${Math.round(top)}px`;
   }
 
+  function renderCharHoverFor(target) {
+    const idx = state.chars.findIndex((c) => c.uid === target.id);
+    const ch = idx >= 0 ? ev.effectiveChars[idx] : null;
+    if (!ch) return false;
+    const meta = ch.meta;
+    const garrison = Number(ch.garrisonPct || 0);
+    const gains = ch.gains || { sources: [], mainStats: {}, attrs: [] };
+    const gainStats = Object.entries(gains.mainStats);
+    const attrCells = ATTRS.map((a) => `<div class="ch-attr" data-attr="${a}"><span>${ATTR_NAME[a]}</span><b>${ch.attrs[a]}</b></div>`).join('');
+    const totalChips = [];
+    gainStats.forEach(([name, value]) => totalChips.push(`<span class="ch-gain-chip">${esc(name)} <b>+${fmtNum(value)}</b></span>`));
+    (gains.attrs || []).forEach((a) => totalChips.push(`<span class="ch-gain-chip pct">${esc(a.name)} <b>+${fmtPct(a.percent)}</b></span>`));
+    const sourcesHtml = gains.sources.length
+      ? `<div class="ch-src-list">${gains.sources.map((s) => `<div class="ch-src"><span class="ch-src-name">${esc(s.name)}</span><span class="ch-src-meta">${s.rarityLabel}卡 · Lv.${s.level} · ${s.stars}★${s.trait ? ` · 特性 ${esc(s.trait.name)}` : ''}</span><span class="ch-src-val">${esc(s.mainAttr)} +${fmtNum(s.mainValue)}</span></div>`).join('')}</div>`
+      : '';
+    const gainsBlock = gains.sources.length
+      ? `<div class="ch-gain-chips">${totalChips.join('') || '<span class="ch-empty">无固定主属性加成</span>'}</div>${sourcesHtml}`
+      : '<div class="ch-empty">相邻 8 格（上下左右紧邻，斜对角不算）还没有心得卡。放置后会在这里汇总固定主属性、百分比词条与特性，不会改变角色三维。</div>';
+    const flags = [];
+    if (garrison > 0) flags.push(`<span class="ch-flag on">驻场增伤 +${garrison}%${garrisonSourceName() ? `（${garrisonSourceName()}）` : ''}</span>`);
+    if (ch.assistPct > 0) flags.push(`<span class="ch-flag on">援助增伤 +${ch.assistPct}%</span>`);
+    if (ch.counterPct > 0) flags.push(`<span class="ch-flag on">克制对抗 +${ch.counterPct}%</span>`);
+    const primary = ev.primaryTrait || { name: '骑士直觉' };
+    const ka = ev.knightAttributes || { stars: 0, attack: 0, indirect: 0, attrLabel: '间接' };
+    cardHover.innerHTML = `
+      <div class="ch-head">
+        <span class="rarity-chip" style="--rar:${meta.color}">角色 ${charOrder(meta)}</span>
+        <span class="ch-title">${esc(meta.name)}</span>
+        <span class="ch-pos">R${ch.r + 1}·C${ch.c + 1} · SLOT 0${ch.slot}</span>
+      </div>
+      <div class="ch-sec">
+        <div class="ch-sec-title"><span>角色三维</span><em>基础属性 · 不受心得卡影响</em></div>
+        <div class="ch-attr-row">${attrCells}</div>
+        ${flags.length ? `<div class="ch-flags">${flags.join('')}</div>` : ''}
+      </div>
+      <div class="ch-sec ch-gain">
+        <div class="ch-sec-title"><span>相邻心得卡加成</span><em>${gains.sources.length} 张相邻</em></div>
+        ${gainsBlock}
+      </div>
+      <div class="ch-sec">
+        <div class="ch-sec-title"><span>骑士属性</span><em>独立面板加成</em></div>
+        <div class="ch-knight-line"><span class="ch-knight-name">${esc(primary.name)} ×${ka.stars}</span><span>攻击 <b>+${ka.attack}</b> · 抗压 <b>+${charPanelResilience()}</b> · ${esc(ka.attrLabel || ev.knightAttrLabel || '间接')} <b>+${ka.indirect}</b></span></div>
+      </div>`;
+    cardHover.hidden = false;
+    return true;
+  }
+
   function renderHoverFor(target) {
     if (!cardHover || dragSession) return false;
+    if (target.kind === 'char') return renderCharHoverFor(target);
     let card = null;
     let ins = null;
     if (target.kind === 'board') {
@@ -480,8 +544,35 @@
     return true;
   }
 
+  /** 手机 / 触屏：选中角色或心得卡后，以固定底部浮层展示与电脑端悬浮窗相同的详情。 */
+  function showPinnedHover(target) {
+    if (!cardHover) return false;
+    activeHover = null;
+    pinnedHover = null;
+    cardHover.classList.remove('touch');
+    if (!renderHoverFor(target)) { hideCardHover(); return false; }
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'ch-close';
+    closeBtn.dataset.hoverClose = '1';
+    closeBtn.setAttribute('aria-label', '关闭详情');
+    closeBtn.innerHTML = '&times;';
+    cardHover.insertBefore(closeBtn, cardHover.firstChild);
+    pinnedHover = { kind: target.kind, id: target.id };
+    cardHover.classList.add('touch');
+    cardHover.style.left = '';
+    cardHover.style.top = '';
+    cardHover.hidden = false;
+    return true;
+  }
+  function pinHoverForSelection(kind, uid) {
+    if (!shouldPinHover()) return;
+    if (kind === 'insight') showPinnedHover({ kind: 'board', id: uid });
+    else if (kind === 'char') showPinnedHover({ kind: 'char', id: uid });
+  }
+
   function handleHoverOver(e) {
-    if (e.pointerType === 'touch' || dragSession) return;
+    if (e.pointerType === 'touch' || dragSession || pinnedHover) return;
     const target = findHoverTarget(e.target);
     if (!target) { if (activeHover) hideCardHover(); return; }
     if (activeHover && activeHover.el === target.el && activeHover.kind === target.kind && activeHover.id === target.id) {
@@ -495,7 +586,7 @@
   }
 
   function handleHoverMove(e) {
-    if (e.pointerType === 'touch' || dragSession) return;
+    if (e.pointerType === 'touch' || dragSession || pinnedHover) return;
     if (!activeHover) { handleHoverOver(e); return; }
     activeHover.x = e.clientX;
     activeHover.y = e.clientY;
@@ -503,7 +594,7 @@
   }
 
   function handleHoverOut(e) {
-    if (!activeHover) return;
+    if (!activeHover || pinnedHover) return;
     const target = findHoverTarget(e.target);
     if (!target || target.el !== activeHover.el) return;
     if (e.relatedTarget && activeHover.el.contains(e.relatedTarget)) return;
@@ -645,10 +736,6 @@
         actions = `<button class="mini-btn primary" type="button" data-action="deploy-char" data-char="${ch.id}" ${isFull ? 'disabled' : ''} title="${isFull ? '角色已满 3 名，请先让一名角色下场' : '选择该角色上场'}">上场</button>`;
       }
       const attrs = ATTRS.map((a) => {
-        const effVal = dep ? dep.attrs[a] : null;
-        const up = dep && effVal !== base[a];
-        const effText = dep ? (up ? `→ ${effVal}` : `= ${effVal}`) : '基础';
-        const effTitle = dep ? `上场实值：${effVal}（基础 ${base[a]} + 共鸣 ${dep.resonance.amount}）${garrisonNote(dep)}` : '尚未上场，显示基础值';
         return `<div class="attr-row" data-attr="${a}">
           <span class="attr-name"><i></i>${ATTR_NAME[a]}</span>
           <div class="attr-stepper">
@@ -656,9 +743,10 @@
             <input class="attr-input" type="number" inputmode="numeric" min="0" max="9999" step="1" value="${base[a]}" data-attr-input data-char="${ch.id}" data-attr="${a}" aria-label="${esc(ch.name)} ${ATTR_NAME[a]}（0–9999）" title="可直接输入 0–9999">
             <button class="attr-btn" type="button" data-action="attr-step" data-char="${ch.id}" data-attr="${a}" data-delta="1" aria-label="增加${esc(ch.shortName)}${ATTR_NAME[a]}">+</button>
           </div>
-          <span class="attr-eff ${up ? '' : 'base'}" title="${effTitle}">${effText}</span>
+          <span class="attr-eff base" title="角色三维只由这里的数值决定，不再受心得卡与总星级影响">基础</span>
         </div>`;
       }).join('');
+      const extras = dep ? deployedExtrasParts(dep) : '';
       return `<div class="roster-card ${dep ? 'deployed' : ''} ${active ? 'is-active' : ''}" data-char="${ch.id}" style="--char:${ch.color};--char-accent:${ch.accent}">
         <div class="roster-top">
           <div class="roster-badge" data-drag-handle title="按住拖动角色卡到棋盘" aria-hidden="true">${charOrder(ch)}</div>
@@ -669,32 +757,27 @@
           <div class="roster-actions">${actions}</div>
         </div>
         <div class="attr-rows">${attrs}</div>
-        ${dep ? `<div class="roster-resonance" data-resonance title="${resonanceTitle(dep)}">${resonanceParts(dep)}</div>` : ''}
+        ${extras ? `<div class="roster-resonance" title="${esc(deployedExtrasTitle(dep))}">${extras}</div>` : ''}
       </div>`;
     }).join('');
   }
 
-  function resonanceParts(dep) {
-    const r = dep.resonance || { adjacent: 0, total: 0, amount: 0, adjacentCards: 0 };
-    const parts = [
-      `<span class="res-k">共鸣 <b>+${r.amount}</b></span>`,
-      `<span>邻卡 ${r.adjacentCards} 张 <b>+${r.adjacent}</b></span>`,
-      `<span>总星 <b>+${r.total}</b></span>`,
-    ];
+  function deployedExtrasParts(dep) {
+    const parts = [];
     if (dep.garrisonPct > 0) parts.push(`<span class="res-link">驻场增伤 +${dep.garrisonPct}%</span>`);
     if (dep.assistPct > 0) parts.push(`<span class="res-link">援助增伤 +${dep.assistPct}%</span>`);
     if (dep.counterPct > 0) parts.push(`<span class="res-link">克制对抗 +${dep.counterPct}%</span>`);
     return parts.join('<i></i>');
   }
-  function resonanceTitle(dep) {
-    const r = dep.resonance || { adjacent: 0, total: 0, amount: 0, adjacentCards: 0 };
-    const src = garrisonSourceName();
-    const garrison = dep.garrisonPct > 0
-      ? (src
-        ? `；另因「${src}」获得 ${dep.garrisonPct}% 驻场增伤（独立增伤，不改三属性）`
-        : `；另获得 ${dep.garrisonPct}% 驻场增伤（独立增伤，不改三属性）`)
-      : '';
-    return `角色共鸣：每张相邻心得卡按最终星级使三项属性各 +${E.RESONANCE.perCardStar}（当前 ${r.adjacentCards} 张，+${r.adjacent}）；总星级每满 ${E.RESONANCE.totalStep} 点三项属性各 +${E.RESONANCE.perTotalStep}（当前 +${r.total}）。三属性实值 = 基础 + 邻卡共鸣 + 总星共鸣${garrison}。`;
+  function deployedExtrasTitle(dep) {
+    const pieces = [];
+    if (dep.garrisonPct > 0) {
+      const src = garrisonSourceName();
+      pieces.push(`${dep.garrisonPct}% 驻场增伤${src ? `（${src}）` : ''}`);
+    }
+    if (dep.assistPct > 0) pieces.push(`${dep.assistPct}% 援助增伤（三位一体）`);
+    if (dep.counterPct > 0) pieces.push(`${dep.counterPct}% 克制对抗（游刃有余，仅 1 号位）`);
+    return pieces.length ? `角色附加战斗属性：${pieces.join('；')}。这些是独立增伤 / 对抗效果，不改变意志、逻辑、感知。` : '';
   }
 
   function updateRosterEffective() {
@@ -707,22 +790,15 @@
         const base = state.roster[id][a];
         const effEl = row.querySelector('.attr-eff');
         if (!effEl) return;
-        if (dep) {
-          const val = dep.attrs[a];
-          const up = val !== base;
-          effEl.textContent = up ? `→ ${val}` : `= ${val}`;
-          effEl.className = 'attr-eff' + (up ? '' : ' base');
-          effEl.title = `上场实值：${val}（基础 ${base} + 共鸣 ${dep.resonance.amount}）${garrisonNote(dep)}`;
-        } else {
-          effEl.textContent = '基础';
-          effEl.className = 'attr-eff base';
-          effEl.title = '尚未上场，显示基础值';
-        }
+        effEl.textContent = '基础';
+        effEl.className = 'attr-eff base';
+        effEl.title = '角色三维只由这里的数值决定，不再受心得卡与总星级影响';
       });
       const resEl = cardEl.querySelector('.roster-resonance');
       if (resEl && dep) {
-        resEl.innerHTML = resonanceParts(dep);
-        resEl.title = resonanceTitle(dep);
+        const extras = deployedExtrasParts(dep);
+        resEl.innerHTML = extras;
+        resEl.title = deployedExtrasTitle(dep);
       }
     });
   }
@@ -1126,8 +1202,6 @@
       const ch = idx >= 0 ? ev.effectiveChars[idx] : null;
       if (!ch) { inspector.innerHTML = ''; return; }
       const meta = ch.meta;
-      const base = state.roster[ch.charId];
-      const res = ch.resonance;
       const garrison = Number(ch.garrisonPct || 0);
       const mode = modeOf();
       const isHefeng = mode === 'hefeng';
@@ -1147,8 +1221,7 @@
             : isTriangle ? '三角进攻不提供驻场增伤' : '未覆盖特殊格 · 无驻场增伤'}</span>`;
       const panelResilience = charPanelResilience();
       const attrsHtml = ATTRS.map((a) => {
-        const up = ch.attrs[a] !== base[a];
-        return `<div class="ca-cell" data-attr="${a}"><div class="ca-label"><i></i>${ATTR_NAME[a]}</div><div class="ca-val ${up ? 'up' : ''}">${ch.attrs[a]}${up ? `<s>基础 ${base[a]}</s>` : ''}</div></div>`;
+        return `<div class="ca-cell" data-attr="${a}"><div class="ca-label"><i></i>${ATTR_NAME[a]}</div><div class="ca-val">${ch.attrs[a]}</div></div>`;
       }).join('');
       const gains = ch.gains || { sources: [], mainStats: {}, attrs: [] };
       const gainStats = Object.entries(gains.mainStats);
@@ -1170,7 +1243,7 @@
               ${gains.attrs.length ? `<div class="cg-attrs">${gains.attrs.map((a) => `<span class="cg-attr">${esc(a.name)} <b>+${fmtPct(a.percent)}</b></span>`).join('')}</div>` : ''}
             </div>
             <div class="cg-sources">${gainSourcesHtml}</div>` : '<div class="cg-empty">角色 2×2 占地上下左右紧邻的 8 格（斜对角不算）还没有心得卡。把心得卡放到相邻格后，这里会汇总它们提供的固定主属性、百分比词条与特性。</div>'}
-          <div class="cg-note">以上来自相邻心得卡的等级与全局总星级（固定主属性 = 等级基础值 + 全局总星级 × 每★增加），只展示在角色面板，不改变意志 / 逻辑 / 感知，也不参与卡星计算。</div>
+          <div class="cg-note">以上来自相邻心得卡的等级与全局总星级（固定主属性 = 全局总星级 × 每★增加，没有初始属性值），只展示在角色面板，不改变意志 / 逻辑 / 感知，也不参与卡星计算。</div>
         </div>`;
       inspector.innerHTML = `
         <div class="char-detail" style="--char:${meta.color};--char-accent:${meta.accent}">
@@ -1179,13 +1252,6 @@
             <div class="ins-title">${esc(meta.name)}</div>
             <div class="char-detail-meta"><span>角色 2×2 · SLOT 0${ch.slot} · R${ch.r + 1}·C${ch.c + 1} → R${ch.r + 2}·C${ch.c + 2}</span>${garrisonMeta}</div>
           </div>
-        </div>
-        <div class="res-box">
-          <div class="res-row res-pair">
-            <span>邻卡共鸣 <b>+${res.adjacent}</b> <em>${res.adjacentCards} 张 × 星级 × ${E.RESONANCE.perCardStar}</em></span>
-            <span>总星共鸣 <b>+${res.total}</b> <em>${ev.totalStars}★ ÷ ${E.RESONANCE.totalStep} × ${E.RESONANCE.perTotalStep}</em></span>
-          </div>
-          <div class="res-row formula"><span>三项实值</span><span>基础 + 邻卡 ${res.adjacent} + 总星 ${res.total}（不含驻场增伤）</span></div>
         </div>
         <div class="char-attrs-table">${attrsHtml}</div>
         ${isTriangle ? `<div class="char-garrison ${ch.assistPct > 0 ? 'on' : ''}" title="${esc(`三位一体：芯盒内角色数量不低于 ${E.TRIANGLE.assistMinChars} 时，全队援助增伤 +${E.TRIANGLE.assistPct}%。当前 ${ev.charCount} 名角色。独立增伤，不改变三属性，也不参与卡星判定。`)}">
@@ -1294,15 +1360,6 @@
     const primary = ev.primaryTrait || { name: hefeng ? '破阵推演' : '骑士直觉', attrLabel: ev.knightAttrLabel || '间接' };
     const attrWord = primary.attrLabel || ev.knightAttrLabel || '间接';
     const traitsHtml = ev.traits.map((t) => `<div class="trait-row ${t.active ? 'on' : ''}" title="${esc(t.detail || t.sub)}"><span class="trait-ico">${TRAIT_ICON[t.id] || ICONS.star}</span><span class="trait-text"><b>${esc(t.name)}</b><small>${esc(t.main)}</small></span><span class="trait-state">${esc(t.activeLabel)}</span></div>`).join('');
-    const resLine = ev.effectiveChars.length
-      ? ev.effectiveChars.map((c) => {
-        const extra = [];
-        if (c.garrisonPct > 0) extra.push(`<i class="res-garrison">驻场增伤 +${c.garrisonPct}%</i>`);
-        if (c.assistPct > 0) extra.push(`<i class="res-garrison">援助增伤 +${c.assistPct}%</i>`);
-        if (c.counterPct > 0) extra.push(`<i class="res-garrison">对抗克制 +${c.counterPct}%</i>`);
-        return `${esc(c.meta.shortName || c.meta.name)} <b>+${c.resonance.amount}</b>${extra.length ? ' ' + extra.join(' ') : ''}`;
-      }).join(' · ')
-      : '暂无上场角色';
     const stackChip = `${primary.name} ×${ev.knightStacks}`;
     const panelFormula = `${primary.name}每★为队伍与所有上场角色增加：攻击 +${E.KNIGHT_ATTR.attackPerStar}、抗压 +${E.KNIGHT_ATTR.resiliencePerStar}、${attrWord} +${E.KNIGHT_ATTR.indirectFirstPerStar}（第 1–${E.KNIGHT_ATTR.indirectThreshold}★），第 ${E.KNIGHT_ATTR.indirectThreshold + 1}★ 起${attrWord}每★ +${E.KNIGHT_ATTR.indirectAfterPerStar}。当前 ×${ka.stars}，第 ${E.KNIGHT_ATTR.indirectThreshold + 1}★ 起已计入 ${Math.max(0, ka.stars - E.KNIGHT_ATTR.indirectThreshold)}★。${(isTriangle || isVillage) ? '这是独立面板属性，不改变意志 / 逻辑 / 感知，也不参与卡星判定。' : ''}`;
     const knightBox = `<div class="overview-knight" title="${esc(panelFormula)}"><span class="res-title">${esc(primary.name)}属性 <b>×${ka.stars}</b></span><span class="kb-list">攻击 <b>+${ka.attack}</b> · 抗压 <b>+${ka.resilience}</b> · ${esc(attrWord)} <b>+${ka.indirect}</b></span></div>
@@ -1318,24 +1375,16 @@
       ${isVillage && ev.youren
         ? `<div class="overview-knight youren ${ev.youren.active ? 'on' : 'off'}" title="游刃有余：芯盒总星数不低于 ${E.VILLAGE.yourenMinStars} 时，1 号位对抗属性克制对手时，对抗结束后该属性值 +${E.VILLAGE.yourenPct}%。属于对抗结算类效果，此处仅展示，不改变棋盘三属性与卡星。"><span class="res-title">游刃有余 <b>${ev.youren.active ? '已生效' : '未激活'}</b></span><span class="kb-list">总星 <b>${ev.totalStars}★</b> · 1 号位克制时对抗结束后该属性值 <b>+${ev.youren.pct}%</b>${ev.youren.active ? '' : ` <em>（需芯盒总星≥${E.VILLAGE.yourenMinStars}★，当前 ${ev.totalStars}★）</em>`}</span></div>`
         : ''}`;
-    const resonanceTip = `每张相邻心得卡按最终星级使角色三项属性各 +${E.RESONANCE.perCardStar}；总星级每满 ${E.RESONANCE.totalStep} 点三项属性各 +${E.RESONANCE.perTotalStep}。${hefeng
-      ? `驻场增伤由「锋芒毕露」提供（当前总星 ${ev.totalStars}★，${fm.active ? `+${fm.garrisonPct}%` : '未激活'}），不改变三属性。`
-      : isTriangle
-        ? '三角进攻的「三位一体」提供全队援助增伤，与三属性、驻场增伤相互独立。'
-        : isVillage
-          ? `驻场增伤由「百炼成钢」提供（2 号位登场后 +${E.VILLAGE.bailianGarrisonPct}%），游刃有余的克制加成只作用于对抗结算；二者均不改变三属性。`
-          : `覆盖特殊格的角色另获得 ${GARRISON_PCT_TEXT}「驻场增伤」，不改变三属性。`}`;
-    const triangleHint = `<div class="overview-hint"><b>结算：</b>卡面条目 + 三段论（芯盒逻辑每满 ${E.TRIANGLE.logicStep} 得 1★，会心 / 闪避心得卡每张最多 +${E.TRIANGLE.cardCap}★）+ 三角进攻（芯盒内角色不少于 ${E.TRIANGLE.attackMinChars} 名时，与至少 ${E.TRIANGLE.attackAdjacentChars} 名角色相邻的心得卡各 +${E.TRIANGLE.attackCardStars}★）→ 封顶 → 总星级；角色按「相邻心得卡星级 ×${E.RESONANCE.perCardStar} + 每 ${E.RESONANCE.totalStep} 总星 ×${E.RESONANCE.perTotalStep}」获得三项属性并代入卡面，循环至数值稳定。三段论同时为队伍与所有上场角色增加面板属性：当前 ×${ka.stars}（芯盒逻辑 ${team.logic} ÷ ${E.TRIANGLE.logicStep} 取整）→ 攻击 +${ka.attack}、抗压 +${ka.resilience}、同接 +${ka.indirect}；这些属性不改变意志 / 逻辑 / 感知，也不参与卡星判定。三位一体：芯盒内角色不少于 ${E.TRIANGLE.assistMinChars} 名时，全队援助增伤 +${E.TRIANGLE.assistPct}%（当前 ${ev.charCount} 名，${ev.assist.active ? '已生效' : '未激活'}），为独立增伤。三角特殊格本身不直接提供额外星级。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`;
-    const villageHint = `<div class="overview-hint"><b>结算：</b>卡面条目 + 初心共鸣（每张心得卡按其相邻角色中的最高意志计算：每满 ${E.VILLAGE.willStep} 点该卡 +1★；当前全部心得卡初心合计 +${ev.villageStacks}★）→ 封顶 → 总星级；角色按「相邻心得卡星级 ×${E.RESONANCE.perCardStar} + 每 ${E.RESONANCE.totalStep} 总星 ×${E.RESONANCE.perTotalStep}」获得三项属性并代入卡面，循环至数值稳定。初心共鸣同时为队伍与所有上场角色增加面板属性（按当前全部心得卡合计 ${ev.villageStacks}★）：攻击 +${ka.attack}、抗压 +${ka.resilience}、同接 +${ka.indirect}；这些属性不改变意志 / 逻辑 / 感知，也不参与卡星判定。游刃有余：芯盒总星数不低于 ${E.VILLAGE.yourenMinStars} 时，1 号位对抗属性克制对手时，对抗结束后该属性值 +${E.VILLAGE.yourenPct}%（当前 ${ev.totalStars}★，${ev.youren && ev.youren.active ? '已生效' : '未激活'}）。百炼成钢：芯盒内角色不少于 ${E.VILLAGE.bailianMinChars} 名时，2 号位角色首次登场后，全队驻场增伤 +${E.VILLAGE.bailianGarrisonPct}%（当前 ${ev.charCount} 名，${ev.bailian && ev.bailian.active ? '已生效' : '未激活'}）；驻场增伤为独立增伤。剑特殊格本身不直接提供额外星级。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`;
+    const triangleHint = `<div class="overview-hint"><b>结算：</b>卡面条目 + 三段论（芯盒逻辑每满 ${E.TRIANGLE.logicStep} 得 1★，会心 / 闪避心得卡每张最多 +${E.TRIANGLE.cardCap}★）+ 三角进攻（芯盒内角色不少于 ${E.TRIANGLE.attackMinChars} 名时，与至少 ${E.TRIANGLE.attackAdjacentChars} 名角色相邻的心得卡各 +${E.TRIANGLE.attackCardStars}★）→ 封顶 → 总星级；角色三维只取左侧设置的基础值，心得卡与总星级不再改变三维。三段论同时为队伍与所有上场角色增加面板属性：当前 ×${ka.stars}（芯盒逻辑 ${team.logic} ÷ ${E.TRIANGLE.logicStep} 取整）→ 攻击 +${ka.attack}、抗压 +${ka.resilience}、同接 +${ka.indirect}；这些属性不改变意志 / 逻辑 / 感知，也不参与卡星判定。三位一体：芯盒内角色不少于 ${E.TRIANGLE.assistMinChars} 名时，全队援助增伤 +${E.TRIANGLE.assistPct}%（当前 ${ev.charCount} 名，${ev.assist.active ? '已生效' : '未激活'}），为独立增伤。三角特殊格本身不直接提供额外星级。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`;
+    const villageHint = `<div class="overview-hint"><b>结算：</b>卡面条目 + 初心共鸣（每张心得卡按其相邻角色中的最高意志计算：每满 ${E.VILLAGE.willStep} 点该卡 +1★；当前全部心得卡初心合计 +${ev.villageStacks}★）→ 封顶 → 总星级；角色三维只取左侧设置的基础值，心得卡与总星级不再改变三维。初心共鸣同时为队伍与所有上场角色增加面板属性（按当前全部心得卡合计 ${ev.villageStacks}★）：攻击 +${ka.attack}、抗压 +${ka.resilience}、同接 +${ka.indirect}；这些属性不改变意志 / 逻辑 / 感知，也不参与卡星判定。游刃有余：芯盒总星数不低于 ${E.VILLAGE.yourenMinStars} 时，1 号位对抗属性克制对手时，对抗结束后该属性值 +${E.VILLAGE.yourenPct}%（当前 ${ev.totalStars}★，${ev.youren && ev.youren.active ? '已生效' : '未激活'}）。百炼成钢：芯盒内角色不少于 ${E.VILLAGE.bailianMinChars} 名时，2 号位角色首次登场后，全队驻场增伤 +${E.VILLAGE.bailianGarrisonPct}%（当前 ${ev.charCount} 名，${ev.bailian && ev.bailian.active ? '已生效' : '未激活'}）；驻场增伤为独立增伤。剑特殊格本身不直接提供额外星级。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`;
     const hintHtml = isTriangle ? triangleHint : isVillage ? villageHint : hefeng
-      ? `<div class="overview-hint"><b>结算：</b>卡面条目 + 破阵推演（全队感知每满 300 得 1★，破招 / 会心心得卡每张最多 +${E.KNIGHT_CARD_CAP}★）+ 合锋破阵（芯盒内角色不少于 ${E.HEFENG.cornerMinChars} 名时，与位于角落的角色相邻的心得卡各 +${E.HEFENG.cornerStars}★）→ 封顶 → 总星级；角色按「相邻心得卡星级 ×${E.RESONANCE.perCardStar} + 每 ${E.RESONANCE.totalStep} 总星 ×${E.RESONANCE.perTotalStep}」获得三项属性并代入卡面，循环至数值稳定。锋芒毕露：芯盒总星数不低于 ${E.HEFENG.burstMinStars} 时，每名角色驻场增伤 +${E.HEFENG.burstGarrisonPerStar}%/★、抗压 +${E.HEFENG.burstResiliencePerStar}/★（当前总星 ${ev.totalStars}★，${fm.active ? `驻场增伤 +${fm.garrisonPct}%、抗压 +${fm.resilience}` : '未激活'}）。驻场增伤属于独立增伤，不改三属性、不参与卡星；攻击 / 抗压 / 同接为破阵推演附带的面板属性，也不参与卡星判定。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`
-      : `<div class="overview-hint"><b>结算：</b>卡面条目 + 区域骑士（芯盒内恰好 ${E.ZONE_KNIGHT_REQUIRED_CHARS} 名角色时，特殊格心得卡 +${E.SPECIAL_CARD_STARS}★）+ 骑士直觉（全队感知每满 300 得 1★，破招 / 格挡心得卡每张最多 +${E.KNIGHT_CARD_CAP}★）→ 封顶 → 总星级；角色按「相邻心得卡星级 ×${E.RESONANCE.perCardStar} + 每 ${E.RESONANCE.totalStep} 总星 ×${E.RESONANCE.perTotalStep}」获得三项属性并代入卡面，循环至数值稳定。覆盖特殊格的角色另获得 ${GARRISON_PCT_TEXT}「驻场增伤」，属于独立增伤，不改三属性、不参与卡星。攻击 / 抗压 / 间接为骑士直觉附带的面板属性，也不参与卡星判定。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`;
+      ? `<div class="overview-hint"><b>结算：</b>卡面条目 + 破阵推演（全队感知每满 300 得 1★，破招 / 会心心得卡每张最多 +${E.KNIGHT_CARD_CAP}★）+ 合锋破阵（芯盒内角色不少于 ${E.HEFENG.cornerMinChars} 名时，与位于角落的角色相邻的心得卡各 +${E.HEFENG.cornerStars}★）→ 封顶 → 总星级；角色三维只取左侧设置的基础值，心得卡与总星级不再改变三维。锋芒毕露：芯盒总星数不低于 ${E.HEFENG.burstMinStars} 时，每名角色驻场增伤 +${E.HEFENG.burstGarrisonPerStar}%/★、抗压 +${E.HEFENG.burstResiliencePerStar}/★（当前总星 ${ev.totalStars}★，${fm.active ? `驻场增伤 +${fm.garrisonPct}%、抗压 +${fm.resilience}` : '未激活'}）。驻场增伤属于独立增伤，不改三属性、不参与卡星；攻击 / 抗压 / 同接为破阵推演附带的面板属性，也不参与卡星判定。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`
+      : `<div class="overview-hint"><b>结算：</b>卡面条目 + 区域骑士（芯盒内恰好 ${E.ZONE_KNIGHT_REQUIRED_CHARS} 名角色时，特殊格心得卡 +${E.SPECIAL_CARD_STARS}★）+ 骑士直觉（全队感知每满 300 得 1★，破招 / 格挡心得卡每张最多 +${E.KNIGHT_CARD_CAP}★）→ 封顶 → 总星级；角色三维只取左侧设置的基础值，心得卡与总星级不再改变三维。覆盖特殊格的角色另获得 ${GARRISON_PCT_TEXT}「驻场增伤」，属于独立增伤，不改三属性、不参与卡星。攻击 / 抗压 / 间接为骑士直觉附带的面板属性，也不参与卡星判定。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`;
     inspector.innerHTML = `
       <div class="ins-head"><div class="ins-head-main"><span class="ins-title overview">星图速览</span><span class="pos-chip">TOTAL ${ev.totalStars}★</span><span class="pos-chip">${esc(stackChip)}</span><span class="pos-chip mode-chip">${esc(ev.traitModeLabel || '区域骑士')}</span></div></div>
       <div class="team-attrs">${ATTRS.map((a) => `<div class="team-attr" data-attr="${a}"><span><i></i>全队${ATTR_NAME[a]}</span><b>${team[a]}</b></div>`).join('')}</div>
       <div class="trait-list">${traitsHtml}</div>
       ${knightBox}
-      <div class="overview-resonance" title="${esc(resonanceTip)}"><span class="res-title">角色共鸣</span><span class="res-list">${resLine}</span></div>
       ${hintHtml}`;
   }
 
@@ -1399,6 +1448,7 @@
     ui.mode = 'insight';
     ui.selected = null;
     refreshAll();
+    if (shouldPinHover()) showPinnedHover({ kind: 'palette', id: cardId });
     if (window.innerWidth <= 1180) {
       setTimeout(() => { boardShell.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 40);
     }
@@ -2146,6 +2196,7 @@
       ui.movingInsightUid = null;
       ui.selected = { kind: 'insight', uid };
       refreshAll();
+      pinHoverForSelection(kind, uid);
       return;
     }
     if (ui.mode === 'char' && kind === 'char' && ui.movingCharUid === uid) {
@@ -2154,6 +2205,7 @@
       ui.pendingCharId = null;
       ui.selected = { kind: 'char', uid };
       refreshAll();
+      pinHoverForSelection(kind, uid);
       return;
     }
     // 其余情况：切回浏览并检视该卡片
@@ -2163,6 +2215,7 @@
     ui.pendingCharId = null;
     ui.selected = { kind, uid };
     refreshAll();
+    pinHoverForSelection(kind, uid);
   }
 
   function setUnlockPoints(raw) {
@@ -3892,12 +3945,22 @@
     window.addEventListener('pointerover', handleHoverOver);
     window.addEventListener('pointermove', handleHoverMove, { passive: true });
     window.addEventListener('pointerout', handleHoverOut);
-    window.addEventListener('scroll', hideCardHover, true);
-    window.addEventListener('resize', hideCardHover);
+    window.addEventListener('scroll', hideTransientCardHover, true);
+    window.addEventListener('resize', hideTransientCardHover);
+    if (cardHover) {
+      cardHover.addEventListener('click', (e) => {
+        if (e.target.closest('[data-hover-close]')) {
+          e.preventDefault();
+          e.stopPropagation();
+          hideCardHover();
+        }
+      });
+    }
 
     /* 拖拽（window 捕获阶段记录按下，移动/抬起在 window 冒泡阶段处理） */
     window.addEventListener('pointerdown', (e) => {
       suppressNextClick = false;
+      lastPointerType = e.pointerType || '';
       onDragPointerDown(e);
     }, true);
     window.addEventListener('pointermove', onDragPointerMove, { passive: false });

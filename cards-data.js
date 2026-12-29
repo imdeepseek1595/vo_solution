@@ -89,7 +89,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "抗压",
@@ -99,7 +98,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "抗压",
@@ -109,7 +107,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "抗压",
@@ -119,7 +116,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "抗压",
@@ -129,7 +125,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "抗压",
@@ -139,7 +134,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "抗压",
@@ -149,7 +143,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "抗压",
@@ -159,7 +152,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "抗压",
@@ -169,7 +161,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "抗压",
@@ -215,7 +206,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "抗压",
@@ -225,7 +215,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "抗压",
@@ -235,7 +224,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "抗压",
@@ -245,7 +233,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "抗压",
@@ -255,7 +242,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "抗压",
@@ -265,7 +251,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "抗压",
@@ -275,7 +260,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "抗压",
@@ -285,7 +269,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "抗压",
@@ -295,7 +278,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "抗压",
@@ -341,7 +323,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "抗压",
@@ -351,7 +332,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "抗压",
@@ -361,7 +341,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "抗压",
@@ -371,7 +350,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "抗压",
@@ -381,7 +359,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "抗压",
@@ -391,7 +368,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "抗压",
@@ -401,7 +377,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "抗压",
@@ -411,7 +386,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "抗压",
@@ -421,7 +395,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "抗压",
@@ -467,7 +440,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "抗压",
@@ -477,7 +449,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "抗压",
@@ -487,7 +458,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "抗压",
@@ -497,7 +467,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "抗压",
@@ -507,7 +476,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "抗压",
@@ -517,7 +485,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "抗压",
@@ -527,7 +494,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "抗压",
@@ -537,7 +503,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "抗压",
@@ -547,7 +512,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "抗压",
@@ -593,7 +557,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "抗压",
@@ -603,7 +566,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "抗压",
@@ -613,7 +575,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "抗压",
@@ -623,7 +584,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "抗压",
@@ -633,7 +593,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "抗压",
@@ -643,7 +602,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "抗压",
@@ -653,7 +611,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "抗压",
@@ -663,7 +620,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "抗压",
@@ -673,7 +629,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "抗压",
@@ -719,7 +674,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "抗压",
@@ -729,7 +683,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "抗压",
@@ -739,7 +692,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "抗压",
@@ -749,7 +701,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "抗压",
@@ -759,7 +710,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "抗压",
@@ -769,7 +719,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "抗压",
@@ -779,7 +728,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "抗压",
@@ -789,7 +737,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "抗压",
@@ -799,7 +746,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "抗压",
@@ -845,7 +791,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "攻击",
@@ -855,7 +800,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "攻击",
@@ -865,7 +809,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "攻击",
@@ -875,7 +818,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "攻击",
@@ -885,7 +827,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "攻击",
@@ -895,7 +836,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "攻击",
@@ -905,7 +845,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "攻击",
@@ -915,7 +854,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "攻击",
@@ -925,7 +863,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "攻击",
@@ -971,7 +908,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "攻击",
@@ -981,7 +917,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "攻击",
@@ -991,7 +926,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1001,7 +935,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1011,7 +944,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1021,7 +953,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1031,7 +962,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1041,7 +971,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1051,7 +980,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1097,7 +1025,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1107,7 +1034,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1117,7 +1043,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1127,7 +1052,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1137,7 +1061,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1147,7 +1070,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1157,7 +1079,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1167,7 +1088,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1177,7 +1097,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1224,7 +1143,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1242,7 +1160,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1260,7 +1177,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1278,7 +1194,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1296,7 +1211,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1314,7 +1228,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1332,7 +1245,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1350,7 +1262,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1368,7 +1279,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1428,7 +1338,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1438,7 +1347,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1448,7 +1356,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1458,7 +1365,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1468,7 +1374,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1478,7 +1383,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1488,7 +1392,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1498,7 +1401,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1508,7 +1410,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1554,7 +1455,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1564,7 +1464,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1574,7 +1473,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1584,7 +1482,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1594,7 +1491,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1604,7 +1500,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1614,7 +1509,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1624,7 +1518,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1634,7 +1527,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1680,7 +1572,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 7.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1690,7 +1581,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 8.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1700,7 +1590,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 9.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1710,7 +1599,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 9.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1720,7 +1608,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 10.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1730,7 +1617,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 11.25,
      "attrs": [
       {
        "name": "攻击",
@@ -1740,7 +1626,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 12.0,
      "attrs": [
       {
        "name": "攻击",
@@ -1750,7 +1635,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 12.75,
      "attrs": [
       {
        "name": "攻击",
@@ -1760,7 +1644,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 13.5,
      "attrs": [
       {
        "name": "攻击",
@@ -1807,7 +1690,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1821,7 +1703,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1835,7 +1716,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1849,7 +1729,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1863,7 +1742,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1877,7 +1755,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1891,7 +1768,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1905,7 +1781,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1919,7 +1794,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1976,7 +1850,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "抗压",
@@ -1990,7 +1863,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2004,7 +1876,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2018,7 +1889,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2032,7 +1902,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2046,7 +1915,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2060,7 +1928,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2074,7 +1941,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2088,7 +1954,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2145,7 +2010,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2159,7 +2023,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2173,7 +2036,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2187,7 +2049,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2201,7 +2062,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2215,7 +2075,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2229,7 +2088,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2243,7 +2101,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2257,7 +2114,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2314,7 +2170,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2328,7 +2183,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2342,7 +2196,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2356,7 +2209,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2370,7 +2222,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2384,7 +2235,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2398,7 +2248,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2412,7 +2261,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2426,7 +2274,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2483,7 +2330,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2497,7 +2343,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2511,7 +2356,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2525,7 +2369,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2539,7 +2382,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2553,7 +2395,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2567,7 +2408,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2581,7 +2421,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2595,7 +2434,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2652,7 +2490,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2666,7 +2503,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2680,7 +2516,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2694,7 +2529,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2708,7 +2542,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2722,7 +2555,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2736,7 +2568,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2750,7 +2581,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2764,7 +2594,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2821,7 +2650,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2835,7 +2663,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2849,7 +2676,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2863,7 +2689,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2877,7 +2702,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2891,7 +2715,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2905,7 +2728,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2919,7 +2741,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2933,7 +2754,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "抗压",
@@ -2990,7 +2810,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3004,7 +2823,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3018,7 +2836,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3032,7 +2849,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3046,7 +2862,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3060,7 +2875,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3074,7 +2888,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3088,7 +2901,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3102,7 +2914,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "抗压",
@@ -3159,7 +2970,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3173,7 +2983,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3187,7 +2996,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3201,7 +3009,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3215,7 +3022,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3229,7 +3035,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3243,7 +3048,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3257,7 +3061,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3271,7 +3074,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3328,7 +3130,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3342,7 +3143,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3356,7 +3156,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3370,7 +3169,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3384,7 +3182,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3398,7 +3195,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3412,7 +3208,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3426,7 +3221,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3440,7 +3234,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3497,7 +3290,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3511,7 +3303,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3525,7 +3316,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3539,7 +3329,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3553,7 +3342,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3567,7 +3355,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3581,7 +3368,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3595,7 +3381,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3609,7 +3394,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3665,7 +3449,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3679,7 +3462,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3693,7 +3475,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3707,7 +3488,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3721,7 +3501,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3735,7 +3514,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3749,7 +3527,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3763,7 +3540,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3777,7 +3553,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3833,7 +3608,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3847,7 +3621,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3861,7 +3634,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3875,7 +3647,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3889,7 +3660,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3903,7 +3673,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3917,7 +3686,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3931,7 +3699,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "攻击",
@@ -3945,7 +3712,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4001,7 +3767,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4015,7 +3780,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4029,7 +3793,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4043,7 +3806,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4057,7 +3819,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4071,7 +3832,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4085,7 +3845,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4099,7 +3858,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4113,7 +3871,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4169,7 +3926,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4183,7 +3939,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4197,7 +3952,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4211,7 +3965,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4225,7 +3978,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4239,7 +3991,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4253,7 +4004,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4267,7 +4017,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4281,7 +4030,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4338,7 +4086,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 20.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4352,7 +4099,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 22.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4366,7 +4112,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 24.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4380,7 +4125,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 26.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4394,7 +4138,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 28.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4408,7 +4151,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 30.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4422,7 +4164,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 32.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4436,7 +4177,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 34.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4450,7 +4190,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 36.0,
      "attrs": [
       {
        "name": "攻击",
@@ -4507,7 +4246,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4525,7 +4263,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4543,7 +4280,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4561,7 +4297,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4579,7 +4314,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4597,7 +4331,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4615,7 +4348,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4633,7 +4365,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4651,7 +4382,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4712,7 +4442,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4730,7 +4459,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4748,7 +4476,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4766,7 +4493,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4784,7 +4510,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4802,7 +4527,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4820,7 +4544,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4838,7 +4561,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4856,7 +4578,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4916,7 +4637,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4934,7 +4654,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4952,7 +4671,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4970,7 +4688,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -4988,7 +4705,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5006,7 +4722,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5024,7 +4739,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5042,7 +4756,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5060,7 +4773,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5120,7 +4832,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5138,7 +4849,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5156,7 +4866,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5174,7 +4883,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5192,7 +4900,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5210,7 +4917,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5228,7 +4934,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5246,7 +4951,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5264,7 +4968,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5325,7 +5028,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5343,7 +5045,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5361,7 +5062,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5379,7 +5079,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5397,7 +5096,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5415,7 +5113,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5433,7 +5130,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5451,7 +5147,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5469,7 +5164,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5529,7 +5223,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5547,7 +5240,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5565,7 +5257,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5583,7 +5274,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5601,7 +5291,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5619,7 +5308,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5637,7 +5325,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5655,7 +5342,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5673,7 +5359,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5733,7 +5418,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5751,7 +5435,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5769,7 +5452,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5787,7 +5469,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5805,7 +5486,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5823,7 +5503,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5841,7 +5520,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5859,7 +5537,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5877,7 +5554,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5938,7 +5614,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5956,7 +5631,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5974,7 +5648,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -5992,7 +5665,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6010,7 +5682,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6028,7 +5699,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6046,7 +5716,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6064,7 +5733,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6082,7 +5750,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6141,7 +5808,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6159,7 +5825,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6177,7 +5842,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6195,7 +5859,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6213,7 +5876,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6231,7 +5893,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6249,7 +5910,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6267,7 +5927,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6285,7 +5944,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6345,7 +6003,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6363,7 +6020,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6381,7 +6037,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6399,7 +6054,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6417,7 +6071,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6435,7 +6088,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6453,7 +6105,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6471,7 +6122,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6489,7 +6139,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6550,7 +6199,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6568,7 +6216,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6586,7 +6233,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6604,7 +6250,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6622,7 +6267,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6640,7 +6284,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6658,7 +6301,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6676,7 +6318,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6694,7 +6335,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -6755,7 +6395,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6773,7 +6412,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6791,7 +6429,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6809,7 +6446,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6827,7 +6463,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6845,7 +6480,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6863,7 +6497,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6881,7 +6514,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6899,7 +6531,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6960,7 +6591,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6978,7 +6608,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -6996,7 +6625,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7014,7 +6642,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7032,7 +6659,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7050,7 +6676,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7068,7 +6693,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7086,7 +6710,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7104,7 +6727,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7164,7 +6786,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7182,7 +6803,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7200,7 +6820,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7218,7 +6837,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7236,7 +6854,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7254,7 +6871,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7272,7 +6888,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7290,7 +6905,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7308,7 +6922,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7368,7 +6981,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7386,7 +6998,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7404,7 +7015,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7422,7 +7032,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7440,7 +7049,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7458,7 +7066,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7476,7 +7083,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7494,7 +7100,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7512,7 +7117,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7571,7 +7175,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7589,7 +7192,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7607,7 +7209,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7625,7 +7226,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7643,7 +7243,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7661,7 +7260,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7679,7 +7277,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7697,7 +7294,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7715,7 +7311,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7775,7 +7370,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7793,7 +7387,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7811,7 +7404,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7829,7 +7421,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7847,7 +7438,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7865,7 +7455,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7883,7 +7472,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7901,7 +7489,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7919,7 +7506,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7979,7 +7565,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -7997,7 +7582,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8015,7 +7599,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8033,7 +7616,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8051,7 +7633,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8069,7 +7650,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8087,7 +7667,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8105,7 +7684,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8123,7 +7701,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8183,7 +7760,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8201,7 +7777,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8219,7 +7794,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8237,7 +7811,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8255,7 +7828,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8273,7 +7845,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8291,7 +7862,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8309,7 +7879,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8327,7 +7896,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8387,7 +7955,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8405,7 +7972,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8423,7 +7989,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8441,7 +8006,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8459,7 +8023,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8477,7 +8040,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8495,7 +8057,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8513,7 +8074,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8531,7 +8091,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8592,7 +8151,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 50.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8610,7 +8168,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 55.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8628,7 +8185,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 60.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8646,7 +8202,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 65.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8664,7 +8219,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 70.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8682,7 +8236,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8700,7 +8253,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 80.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8718,7 +8270,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 85.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8736,7 +8287,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -8797,7 +8347,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -8815,7 +8364,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 82.5,
      "attrs": [
       {
        "name": "抗压",
@@ -8833,7 +8381,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -8851,7 +8398,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 97.5,
      "attrs": [
       {
        "name": "抗压",
@@ -8869,7 +8415,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 105.0,
      "attrs": [
       {
        "name": "抗压",
@@ -8887,7 +8432,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 112.5,
      "attrs": [
       {
        "name": "抗压",
@@ -8905,7 +8449,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 120.0,
      "attrs": [
       {
        "name": "抗压",
@@ -8923,7 +8466,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 127.5,
      "attrs": [
       {
        "name": "抗压",
@@ -8941,7 +8483,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 135.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9002,7 +8543,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9020,7 +8560,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 82.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9038,7 +8577,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9056,7 +8594,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 97.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9074,7 +8611,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 105.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9092,7 +8628,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 112.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9110,7 +8645,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 120.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9128,7 +8662,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 127.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9146,7 +8679,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 135.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9207,7 +8739,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9225,7 +8756,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 82.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9243,7 +8773,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9261,7 +8790,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 97.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9279,7 +8807,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 105.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9297,7 +8824,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 112.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9315,7 +8841,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 120.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9333,7 +8858,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 127.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9351,7 +8875,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 135.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9413,7 +8936,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9431,7 +8953,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 82.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9449,7 +8970,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9467,7 +8987,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 97.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9485,7 +9004,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 105.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9503,7 +9021,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 112.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9521,7 +9038,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 120.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9539,7 +9055,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 127.5,
      "attrs": [
       {
        "name": "抗压",
@@ -9557,7 +9072,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 135.0,
      "attrs": [
       {
        "name": "抗压",
@@ -9619,7 +9133,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9637,7 +9150,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 82.5,
      "attrs": [
       {
        "name": "攻击",
@@ -9655,7 +9167,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9673,7 +9184,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 97.5,
      "attrs": [
       {
        "name": "攻击",
@@ -9691,7 +9201,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 105.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9709,7 +9218,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 112.5,
      "attrs": [
       {
        "name": "攻击",
@@ -9727,7 +9235,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 120.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9745,7 +9252,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 127.5,
      "attrs": [
       {
        "name": "攻击",
@@ -9763,7 +9269,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 135.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9824,7 +9329,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9842,7 +9346,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 82.5,
      "attrs": [
       {
        "name": "攻击",
@@ -9860,7 +9363,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9878,7 +9380,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 97.5,
      "attrs": [
       {
        "name": "攻击",
@@ -9896,7 +9397,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 105.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9914,7 +9414,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 112.5,
      "attrs": [
       {
        "name": "攻击",
@@ -9932,7 +9431,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 120.0,
      "attrs": [
       {
        "name": "攻击",
@@ -9950,7 +9448,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 127.5,
      "attrs": [
       {
        "name": "攻击",
@@ -9968,7 +9465,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 135.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10029,7 +9525,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10047,7 +9542,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 82.5,
      "attrs": [
       {
        "name": "攻击",
@@ -10065,7 +9559,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10083,7 +9576,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 97.5,
      "attrs": [
       {
        "name": "攻击",
@@ -10101,7 +9593,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 105.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10119,7 +9610,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 112.5,
      "attrs": [
       {
        "name": "攻击",
@@ -10137,7 +9627,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 120.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10155,7 +9644,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 127.5,
      "attrs": [
       {
        "name": "攻击",
@@ -10173,7 +9661,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 135.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10234,7 +9721,6 @@ window.CHESS_DATA = {
    "levels": [
     {
      "level": 1,
-     "mainBase": 75.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10252,7 +9738,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 2,
-     "mainBase": 82.5,
      "attrs": [
       {
        "name": "攻击",
@@ -10270,7 +9755,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 3,
-     "mainBase": 90.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10288,7 +9772,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 4,
-     "mainBase": 97.5,
      "attrs": [
       {
        "name": "攻击",
@@ -10306,7 +9789,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 5,
-     "mainBase": 105.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10324,7 +9806,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 6,
-     "mainBase": 112.5,
      "attrs": [
       {
        "name": "攻击",
@@ -10342,7 +9823,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 7,
-     "mainBase": 120.0,
      "attrs": [
       {
        "name": "攻击",
@@ -10360,7 +9840,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 8,
-     "mainBase": 127.5,
      "attrs": [
       {
        "name": "攻击",
@@ -10378,7 +9857,6 @@ window.CHESS_DATA = {
     },
     {
      "level": 9,
-     "mainBase": 135.0,
      "attrs": [
       {
        "name": "攻击",

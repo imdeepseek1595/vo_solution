@@ -75,12 +75,13 @@
     bailianMinChars: 2,         // 百炼成钢：芯盒内角色数量不低于 2
     bailianGarrisonPct: 15,     // 百炼成钢：全队驻场增伤提升 15%
   });
-  // 角色共鸣：每张相邻心得卡按最终星级提供属性；每 5 点总星级再提供属性。
+  // 角色三维只由玩家设置的基础值决定：已移除「相邻心得卡星级 / 总星级 → 角色三维」的共鸣加成。
+  // 保留全零的 RESONANCE 导出仅用于兼容旧调用方，不再参与任何结算。
   const RESONANCE = Object.freeze({
-    perCardStar: 2,      // 相邻心得卡：每 1★ → 角色三项属性各 +2
-    totalStep: 5,        // 总星级每满 5★
-    perTotalStep: 2,     // → 角色三项属性各 +2
-    maxIterations: 200,  // 收敛保护（单调递增，正常 2~4 轮即稳定）
+    perCardStar: 0,
+    totalStep: 5,
+    perTotalStep: 0,
+    maxIterations: 1,
   });
   // 心得卡等级：决定「相邻角色获得」档位（1–9 级），与星级无关。
   const MAX_CARD_LEVEL = 9;
@@ -246,7 +247,7 @@
 
   /**
    * 单张心得卡在指定等级、指定「星级基数」下的「相邻角色获得」。
-   *  固定主属性 = 等级基础值(0★) + 星级基数 × 每★增加
+   *  固定主属性 = 星级基数 × 每★增加（没有等级初始值 / 基础值）
    *  百分比词条 = 等级对应档位（不随星级变化）
    *  特性 = 卡面特性名称 / 简述 / 触发时机（无数值，仅展示）
    *  @param {number} stars 星级基数：已放置卡传入「全局总星级」（不是该卡自身星级，也不受该卡稀有度上限限制）；
@@ -258,16 +259,14 @@
     const entry =
       card.levels.find((x) => Number(x.level) === lvl) ||
       card.levels[Math.min(card.levels.length - 1, Math.max(0, lvl - 1))];
-    const mainBase = Number(entry.mainBase) || 0;
     const mainPerStar = Number(card.mainPerStar) || 0;
     const starCount = Math.max(0, Number(stars) || 0);
     return {
       level: lvl,
       mainAttr: card.mainAttr || '',
-      mainBase,
       mainPerStar,
       mainStars: starCount,
-      mainValue: round2(mainBase + starCount * mainPerStar),
+      mainValue: round2(starCount * mainPerStar),
       attrs: (entry.attrs || []).map((a) => ({ name: a.name, percent: a.percent })),
       trait: card.trait || null,
     };
@@ -489,7 +488,6 @@
         garrisonPct: traitMode === 'zoneKnight' && onSpecial ? GARRISON_PCT : 0,
       };
     });
-    let resonanceByUid = new Map(charStatic.map((c) => [c.uid, { adjacent: 0, total: 0, adjacentCards: 0 }]));
     let effectiveChars = [];
     let team = { will: 0, logic: 0, perception: 0 };
     let evaluatedInsights = [];
@@ -526,37 +524,28 @@
     const insightByKey = new Map(insights.map((i) => [i.key, i]));
     let bonusByUid = new Map(insights.map((i) => [i.uid, []]));
 
-    // 3) 迭代结算：心得卡星级依赖角色实值，而角色又根据相邻心得卡与总星级获得属性。
-    //    从「基础值」出发逐轮增加，直到实值与共鸣加成都稳定（最小不动点）。
-    for (let iter = 0; iter < RESONANCE.maxIterations; iter++) {
-      resonanceIterations = iter + 1;
-      // 1a) 当前轮角色实值：基础 + 邻卡共鸣 + 总星共鸣。
-      //     区域联动只提供独立的「驻场增伤」百分比，不改变这三项属性。
-      effectiveChars = charStatic.map((c) => {
-        const res = resonanceByUid.get(c.uid) || { adjacent: 0, total: 0, adjacentCards: 0 };
-        const attrs = {};
-        ATTRS.forEach((a) => {
-          const raw = clampInt(c.base[a.key], 0, 9999, c.meta.base[a.key]);
-          attrs[a.key] = raw + res.adjacent + res.total;
-        });
-        return {
-          ...c,
-          attrs,
-          resonance: {
-            adjacent: res.adjacent,
-            total: res.total,
-            amount: res.adjacent + res.total,
-            adjacentCards: res.adjacentCards,
-          },
-        };
+    // 3) 角色三维只取玩家设置的基础值：不再按相邻心得卡星级 / 总星级迭代增加（共鸣已移除）。
+    //    区域联动、骑士直觉等仍只提供独立的战斗面板属性，不改变意志 / 逻辑 / 感知。
+    resonanceIterations = 1;
+    resonanceConverged = true;
+    effectiveChars = charStatic.map((c) => {
+      const attrs = {};
+      ATTRS.forEach((a) => {
+        attrs[a.key] = clampInt(c.base[a.key], 0, 9999, c.meta.base[a.key]);
       });
-      team = { will: 0, logic: 0, perception: 0 };
-      effectiveChars.forEach((ch) => {
-        ATTRS.forEach((a) => {
-          team[a.key] += ch.attrs[a.key];
-        });
+      return {
+        ...c,
+        attrs,
+        resonance: { adjacent: 0, total: 0, amount: 0, adjacentCards: 0 },
+      };
+    });
+    team = { will: 0, logic: 0, perception: 0 };
+    effectiveChars.forEach((ch) => {
+      ATTRS.forEach((a) => {
+        team[a.key] += ch.attrs[a.key];
       });
-      bonusByUid = new Map(insights.map((i) => [i.uid, []]));
+    });
+    bonusByUid = new Map(insights.map((i) => [i.uid, []]));
 
     const add = (uid, value, label, kind) => {
       if (!Number.isFinite(value) || value <= 0) return;
@@ -1089,35 +1078,6 @@
       };
     });
 
-    // 6) 角色共鸣：按本轮已封顶的最终星级计算下一轮属性，稳定即收敛。
-    const totalResonance = floorDiv(totalStars, RESONANCE.totalStep) * RESONANCE.perTotalStep;
-    const nextRes = new Map();
-    let changed = false;
-    charStatic.forEach((c) => {
-      let adjacentCards = 0;
-      let adjacentStars = 0;
-      evaluatedInsights.forEach((ins) => {
-        if (isAdjacentToFootprint(ins, c)) {
-          adjacentCards += 1;
-          adjacentStars += ins.stars;
-        }
-      });
-      const nr = {
-        adjacent: adjacentStars * RESONANCE.perCardStar,
-        total: totalResonance,
-        adjacentCards,
-      };
-      nextRes.set(c.uid, nr);
-      const cur = resonanceByUid.get(c.uid) || { adjacent: 0, total: 0, adjacentCards: 0 };
-      if (cur.adjacent !== nr.adjacent || cur.total !== nr.total || cur.adjacentCards !== nr.adjacentCards) changed = true;
-    });
-    if (!changed) {
-      resonanceConverged = true;
-      break;
-    }
-    resonanceByUid = nextRes;
-    } // end resonance loop
-
     // 心得卡与角色上下左右正交相邻（与 handlers 内的 isAdjacentToFootprint 判定一致）。
     const isAdjacentInsightToChar = (ins, ch) =>
       ch.footprint.some((k) => {
@@ -1294,7 +1254,7 @@
 
     const zoneLinkNames = specialChars.map((ch) => ch.meta.name).join('、');
     const zoneLinkDetail = specialChars.length
-      ? `${zoneLinkNames}覆盖特殊格，各获得 ${GARRISON_PCT}%「驻场增伤」；该增伤为独立面板属性，三属性仍为「基础 + 邻卡共鸣 + 总星共鸣」，不参与心得卡星级判定。`
+      ? `${zoneLinkNames}覆盖特殊格，各获得 ${GARRISON_PCT}%「驻场增伤」；该增伤为独立面板属性，角色意志 / 逻辑 / 感知只由基础值决定，不参与心得卡星级判定。`
       : `尚无角色覆盖特殊格；角色 2×2 占地覆盖特殊格时，该角色获得 ${GARRISON_PCT}%「驻场增伤」，三属性不受影响。`;
     // 芯盒特性四选一：按当前特性列出三个效果。
     let traits;
