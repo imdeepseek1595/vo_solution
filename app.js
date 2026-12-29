@@ -57,6 +57,47 @@
     triangle: `<svg viewBox="0 0 24 24" ${S} stroke-width="1.9" aria-hidden="true"><path d="M12 3.4 21 19.2H3L12 3.4Z"/><path d="M12 9.2v4.6M12 15.4v2.4" stroke-linecap="round"/></svg>`,
     sword: `<svg viewBox="0 0 24 24" ${S} stroke-width="1.8" aria-hidden="true"><path d="M19.5 4.5 9.2 14.8l-2.6-.6 1.9 3.4-4.8 3 3-4.8-3.4-1.9.6 2.6L14.7 4.5h4.8Z"/></svg>`,
   };
+  ICONS.all = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>`;
+
+  /* ───────────── 心得卡墨线插画 ─────────────
+     白纸卡 + 黑色粗墨线剪影，负形用纸白切出；按卡名 / 分类取图。 */
+  const CARD_ART = {
+    '钓鱼': `<svg viewBox="0 0 120 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 70c18 16 43 17 64 7 12-6 24-7 36-2" stroke-width="5"/><path d="M22 82c20 5 41 2 58-7" stroke-width="3.5"/><path d="M27 36c8-15 23-21 38-15" stroke-width="3" stroke-dasharray="1 9"/><path d="M34 29c-8-8-11-14-12-20 8 3 13 8 17 16" fill="currentColor" stroke-width="3"/></g><path d="M26 55c12-23 35-28 53-17 6 4 11 9 15 16-10 16-30 24-50 15-8-4-14-9-18-14Z" fill="currentColor"/><path d="M94 54c7-10 13-15 20-16-1 9-4 14-12 19 7 2 12 7 14 13-9 0-15-5-22-16Z" fill="currentColor"/><path d="M40 42c5-14 13-24 25-29-2 10-1 18 3 25" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M45 40 33 27c2 10 1 18-2 27l13-7" fill="currentColor"/><path d="M48 51c13 4 24 2 33-5" fill="none" stroke="#f3f3f5" stroke-width="4" stroke-linecap="round"/><circle cx="69" cy="46" r="4.2" fill="#f3f3f5"/><circle cx="70" cy="46" r="2" fill="currentColor"/><circle cx="21" cy="33" r="4" fill="currentColor"/><circle cx="34" cy="18" r="2.8" fill="currentColor"/><circle cx="27" cy="11" r="2" fill="currentColor"/><path d="M100 22l4-8M110 30l9-3" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    '心之壁': `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M22 14h68v64H20V34h50v34H34V46h20v10h-7" fill="none" stroke="currentColor" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square"/><path d="M93 18c9-3 17-9 23-16-1 8-4 14-9 19 7 0 12 2 15 7-8 2-14 1-21-1 5 6 7 12 6 19-6-6-11-14-14-28Z" fill="currentColor"/><path d="M8 74l11 6M8 84h13M100 68l9 7" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="12" cy="18" r="3" fill="currentColor"/></svg>`,
+    '同社情': `<svg viewBox="0 0 120 92" aria-hidden="true"><g fill="currentColor"><path d="M8 88c1-18 8-31 21-41l16-12c5-3 10 2 7 7l-9 11c8-7 16-13 22-16 6-3 11 4 6 9L54 64c8-5 15-9 21-11 7-2 10 4 5 9L64 76c5-3 10-5 15-5 6 0 7 7 2 10l-21 12Z"/><g transform="translate(120 0) scale(-1 1)"><path d="M8 88c1-18 8-31 21-41l16-12c5-3 10 2 7 7l-9 11c8-7 16-13 22-16 6-3 11 4 6 9L54 64c8-5 15-9 21-11 7-2 10 4 5 9L64 76c5-3 10-5 15-5 6 0 7 7 2 10l-21 12Z"/></g></g><g fill="none" stroke="#f3f3f5" stroke-width="2.8" stroke-linecap="round"><path d="M25 76c9-7 19-16 29-26M34 81c9-7 18-15 27-24M93 76c-9-7-19-16-29-26M84 81c-9-7-18-15-27-24"/></g><path d="M60 6v13M60 12l-8-9M60 12l8-9M47 12l5 8M73 12l-5 8" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+    '高能时刻': `<svg viewBox="0 0 120 92" aria-hidden="true"><circle cx="61" cy="17" r="9" fill="currentColor"/><path d="M60 30 43 47l15 5-9 18 29-21-15-4 18-9Z" fill="currentColor"/><g stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"><path d="M58 35 36 27 21 36"/><path d="M62 35 81 25 99 30"/><path d="M51 68 32 81 17 75"/><path d="M69 56 88 68 101 83"/></g><path d="M14 14l9 6-8 5 6 6-10 2M103 48l9-6-4 9 8 3-9 4" stroke="currentColor" stroke-width="3.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 54h14M8 64h10M98 10h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+    '贴贴': `<svg viewBox="0 0 120 92" aria-hidden="true"><circle cx="43" cy="31" r="16" fill="currentColor"/><circle cx="78" cy="28" r="14" fill="currentColor"/><path d="M17 86c0-24 10-40 27-40 9 0 15 5 19 13 5-11 14-17 25-14 15 3 21 18 19 41Z" fill="currentColor"/><g fill="none" stroke="#f3f3f5" stroke-width="3.2" stroke-linecap="round"><path d="M44 43c2 11 1 21-2 31M79 40c-3 10-8 18-15 25"/><path d="M30 74c8-6 16-8 24-7M79 70c-6-5-11-8-17-10"/></g><path d="M56 17c4-5 12-6 17-1M22 20l-9-6M101 18l9-6M17 32H6M105 30h11" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+    '心眼': `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M12 48c16-28 50-34 78-10 7 6 13 9 20 10-10 22-38 34-64 27-14-4-25-12-34-27Z" fill="currentColor"/><path d="M28 47c12-18 36-22 56-9-10 19-34 24-56 9Z" fill="#f3f3f5"/><circle cx="57" cy="46" r="13" fill="currentColor"/><circle cx="52" cy="41" r="4" fill="#f3f3f5"/><path d="M24 82c21 5 45 3 68-7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M60 6v10M30 10l5 9M90 10l-5 9M10 24l9 5M110 24l-9 5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+    '联动': `<svg viewBox="0 0 120 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"><circle cx="60" cy="46" r="25"/><ellipse cx="60" cy="46" rx="48" ry="16" transform="rotate(-32 60 46)"/><ellipse cx="60" cy="46" rx="48" ry="16" transform="rotate(32 60 46)"/></g><circle cx="60" cy="46" r="9" fill="currentColor"/><circle cx="23" cy="24" r="7" fill="currentColor" stroke="#f3f3f5" stroke-width="2.5"/><circle cx="97" cy="68" r="7" fill="currentColor" stroke="#f3f3f5" stroke-width="2.5"/><path d="M104 20l8-8M112 36h7M96 10v8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+    '年功序列': `<svg viewBox="0 0 120 92" aria-hidden="true"><circle cx="34" cy="28" r="12" fill="currentColor"/><path d="M8 86c0-26 9-44 26-44 10 0 17 8 21 23l7 21Z" fill="currentColor"/><path d="M58 38 98 18v38L58 46Z" fill="currentColor"/><rect x="51" y="36" width="11" height="16" rx="2.5" fill="currentColor"/><path d="M65 51l8 24 9-3-7-22Z" fill="currentColor"/><g stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"><path d="M104 22l9-7M106 36h10M104 50l9 7"/></g></svg>`,
+    block: [
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M60 6 101 20v29c0 23-17 37-41 45C36 86 19 72 19 49V20L60 6Z" fill="currentColor"/><path d="M60 20v44M40 38h40" stroke="#f3f3f5" stroke-width="8" stroke-linecap="round"/><path d="M14 26 4 19M106 26l10-7M8 54H0M112 54h8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M12 86V58h16V40h15V20h18v20h16v18h16v10h15v18H12Z" fill="currentColor"/><g stroke="#f3f3f5" stroke-width="3.5" fill="none"><path d="M12 70h96M12 80h96M42 58v12M74 58v12M36 70v10M62 70v10M88 70v10"/></g><path d="M24 86V66h20V46h32v20h20v20Z" fill="currentColor"/><path d="M52 56h16v14H52z" fill="#f3f3f5"/></svg>`,
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M60 6 101 20v29c0 23-17 37-41 45C36 86 19 72 19 49V20L60 6Z" fill="currentColor"/><path d="M60 20 88 30v20c0 15-11 25-28 31-17-6-28-16-28-31V30L60 20Z" fill="#f3f3f5"/><path d="M60 34 75 40v12c0 9-6 15-15 19-9-4-15-10-15-19V40L60 34Z" fill="currentColor"/></svg>`,
+    ],
+    dodge: [
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><circle cx="82" cy="16" r="9" fill="currentColor"/><path d="M76 29 52 46l15 5-10 18 31-21-15-5 19-9Z" fill="currentColor"/><g stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"><path d="M57 38 36 32 20 38"/><path d="M80 34 96 26 108 30"/><path d="M58 68 40 82 22 78"/><path d="M74 56 92 68 106 84"/></g><path d="M8 24h26M4 36h20M8 48h16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M10 78c20-10 36-8 50 2 13 9 28 8 42-3M6 62c18-11 35-11 52-1" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M64 22c4-7 13-9 20-3l15 16c6 6 3 14-5 14H66c-11 0-17-6-15-14l6-15c3-5 8-4 11 1Z" fill="currentColor"/><path d="M61 42h28M56 48h36" stroke="#f3f3f5" stroke-width="3.2" stroke-linecap="round"/><path d="M30 18c10-7 22-8 34-4" stroke="currentColor" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M52 8c-16 0-27 11-27 25 0 9 4 15 12 21-14 5-23 15-23 30 21-7 38 2 57-2 21-4 33-19 33-38C104 24 82 8 52 8Z" fill="currentColor"/><path d="M37 36c6-6 13-6 19 0M56 36c6-6 13-6 19 0" stroke="#f3f3f5" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M31 82c8-9 19-12 31-9 11 3 21 0 28-9" stroke="#f3f3f5" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="106" cy="16" r="4" fill="currentColor"/><circle cx="115" cy="30" r="2.5" fill="currentColor"/><circle cx="102" cy="6" r="2" fill="currentColor"/></svg>`,
+    ],
+    crit: [
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><circle cx="54" cy="48" r="31" fill="none" stroke="currentColor" stroke-width="7"/><circle cx="54" cy="48" r="18" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="54" cy="48" r="6" fill="currentColor"/><path d="M54 6v18M54 72v18M10 48h18M80 48h18" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M108 6 64 44" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M110 4l-2 16-14-2Z" fill="currentColor"/></svg>`,
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M100 6 114 20 54 80 40 66Z" fill="currentColor"/><path d="M22 56 58 92" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/><path d="M48 72 28 92" stroke="currentColor" stroke-width="8" stroke-linecap="round"/><path d="M14 14l11 3-8 8ZM102 68l9-3-2 9Z" fill="currentColor"/><path d="M88 84l12 4M104 78l8 9" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M8 46c16-25 42-34 68-27 16 4 28 14 36 27-16 24-44 33-70 26-14-4-25-12-34-26Z" fill="currentColor"/><circle cx="60" cy="46" r="19" fill="#f3f3f5"/><circle cx="60" cy="46" r="11" fill="currentColor"/><circle cx="56" cy="42" r="4" fill="#f3f3f5"/><path d="M60 4v8M24 10l5 8M96 10l-5 8M6 24l8 5M114 24l-8 5" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`,
+    ],
+    break: [
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M68 4 28 52h23l-10 36 45-58H62l18-26Z" fill="currentColor"/><path d="M16 20l12 9M10 70l16-3M104 26l-14 9M104 72l-15-7M92 86l-8-8" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M6 76c15-4 23-14 28-29 5-13 16-20 28-16l22 9c10 4 11 16 3 23l-18 15c-9 8-22 11-34 7L6 76Z" fill="currentColor"/><path d="M68 34v18M80 40v17M92 48v13" stroke="#f3f3f5" stroke-width="4.2" stroke-linecap="round"/><path d="M96 18l12-6M100 28h14M8 52h12M12 40h8" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+      `<svg viewBox="0 0 120 92" aria-hidden="true"><path d="M60 6 101 20v29c0 23-17 37-41 45C36 86 19 72 19 49V20L60 6Z" fill="currentColor"/><path d="M64 6 49 34l14 10-12 15 8 15-9 16" fill="none" stroke="#f3f3f5" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M103 38l10-5-3 11 8 2-11 6ZM104 66l9 4-8 5 4 8-10-6Z" fill="currentColor"/></svg>`,
+    ],
+  };
+  function cardArt(card) {
+    const cat = CAT[card.tagId];
+    const custom = CARD_ART[card.name];
+    if (typeof custom === 'string') return custom;
+    const variants = (cat && CARD_ART[cat.key]) || CARD_ART.block;
+    return variants[Number(card.id) % variants.length];
+  }
   const TRAIT_ICON = {
     zoneLink: ICONS.link,
     zoneKnight: ICONS.knight,
@@ -122,9 +163,12 @@
   const solverStatus = $('solverStatus');
   const solverTarget = $('solverTarget');
   const solverMinStars = $('solverMinStars');
-  const solverPrioChar = $('solverPrioChar');
+  const solverLineup = $('solverLineup');
+  const solverPrioAttrs = $('solverPrioAttrs');
   const solverExclude = $('solverExclude');
   const traitSwitch = $('traitSwitch');
+  const solverOverlay = $('solverOverlay');
+  const solverOverlayMsg = $('solverOverlayMsg');
 
   /* ───────────── 状态 ───────────── */
   let state = loadState();
@@ -212,7 +256,8 @@
   const CAT_KEYS = ['block', 'dodge', 'crit', 'break']; // 与 CAT 的 key 一致
   const CHAR_ORDER = ['role1', 'role2', 'role3']; // 角色上场顺序即「位」的顺序（一号位 = 角色1）
   const MAIN_ATTR_KEYS = ['格挡值', '闪避值', '会心值', '破招值']; // 相邻心得卡结算给角色的四类主属性
-  let solver = { candidates: {}, target: 'slot1', minStars: 0, prioChar: '', exclude: { role1: [], role2: [], role3: [] } };
+  // lineup：勾选的上场角色（按 CHAR_ORDER 顺序全部上场求解；未勾选的不上场）。
+  let solver = { candidates: {}, target: 'slot1', minStars: 0, lineup: CHAR_ORDER.slice(), prioAttrs: { block: '', dodge: '', crit: '', break: '' }, exclude: { role1: [], role2: [], role3: [] } };
 
   function loadSolver() {
     try {
@@ -229,7 +274,12 @@
         }
         const target = parsed && parsed.target === 'total' ? 'total' : 'slot1';
         const minStars = Number.isFinite(Number(parsed && parsed.minStars)) ? Math.max(0, Math.floor(Number(parsed.minStars))) : 0;
-        const prioChar = CHAR_ORDER.includes(parsed && parsed.prioChar) ? parsed.prioChar : '';
+        const prioAttrs = { block: '', dodge: '', crit: '', break: '' };
+        if (parsed && parsed.prioAttrs && typeof parsed.prioAttrs === 'object') {
+          CAT_KEYS.forEach((k) => {
+            prioAttrs[k] = CHAR_ORDER.includes(parsed.prioAttrs[k]) ? parsed.prioAttrs[k] : '';
+          });
+        }
         const exclude = { role1: [], role2: [], role3: [] };
         if (parsed && parsed.exclude && typeof parsed.exclude === 'object') {
           CHAR_ORDER.forEach((cid) => {
@@ -238,12 +288,21 @@
               : [];
           });
         }
-        solver = { candidates, target, minStars, prioChar, exclude };
+        // 上场角色：旧存档没有该字段时默认三名角色全部勾选；显式保存的空数组表示一名都不勾选。
+        const lineup = parsed && Array.isArray(parsed.lineup)
+          ? CHAR_ORDER.filter((cid) => parsed.lineup.includes(cid))
+          : CHAR_ORDER.slice();
+        solver = { candidates, target, minStars, prioAttrs, exclude, lineup };
       }
     } catch (err) { /* ignore */ }
   }
   function saveSolver() {
     try { localStorage.setItem(SOLVER_KEY, JSON.stringify(solver)); } catch (e) { /* ignore */ }
+  }
+  /** 当前勾选的上场角色 id 列表（始终按 CHAR_ORDER 顺序，即 1/2/3 号位的出场顺序）。 */
+  function solverLineupIds() {
+    const l = Array.isArray(solver.lineup) ? solver.lineup : CHAR_ORDER;
+    return CHAR_ORDER.filter((cid) => l.includes(cid));
   }
 
   /** 旧版初始存档自带默认上场的「恬豆」；加载时自动迁移为当前的空棋盘初始状态。 */
@@ -773,7 +832,7 @@
   function hintForMode() {
     if (ui.mode === 'select') {
       return state.unlockPoints > 0
-        ? '点击 <b>粉色虚线格</b> 解锁（每格 −1）· 直接拖动角色或心得卡到棋盘即可放置/移动，点击卡片查看明细'
+        ? '点击 <b>品红框格（可解锁）</b> 解锁（每格 −1）· 直接拖动角色或心得卡到棋盘即可放置/移动，点击卡片查看明细'
         : '可解锁格子数已用完 · 直接拖动角色或心得卡到棋盘放置/移动，点击卡片查看明细，或在左上调整 <b>可解锁格子数</b>';
     }
     if (ui.mode === 'insight') {
@@ -841,6 +900,7 @@
 
         let icon = '';
         let label = '';
+        let cost = '';
         if (isPlaceable) {
           cls += ' placeable';
           if (ui.mode === 'char') {
@@ -855,7 +915,8 @@
           if (isUnlockable) {
             if (points > 0) {
               icon = `<span class="cell-icon">${ICONS.unlock}</span>`;
-              label = '解锁 −1';
+              label = '可解锁';
+              cost = '<span class="cell-cost" aria-hidden="true">−1</span>';
             } else {
               icon = `<span class="cell-icon">${ICONS.lock}</span>`;
               label = '点数不足';
@@ -873,7 +934,7 @@
           ? (unlocked ? '已解锁特殊格' : isUnlockable ? '可解锁特殊格' : '未解锁特殊格')
           : (unlocked ? '已解锁' : isUnlockable ? '可解锁' : '未解锁');
         const specialMark = special ? `<span class="special-mark" aria-hidden="true">${specialGlyph()}</span>` : '';
-        cellsHtml += `<button type="button" class="${cls}" data-idx="${idx}" data-r="${r}" data-c="${c}" data-anchor="${idx}" role="gridcell" aria-label="第${r + 1}行第${c + 1}列，${stateText}${isPlaceable ? '，可放置' : ''}"><span class="cell-face"><span class="cell-coord">${r + 1}·${c + 1}</span>${specialMark}${icon}${label ? `<span class="cell-label">${label}</span>` : ''}</span></button>`;
+        cellsHtml += `<button type="button" class="${cls}" data-idx="${idx}" data-r="${r}" data-c="${c}" data-anchor="${idx}" role="gridcell" aria-label="第${r + 1}行第${c + 1}列，${stateText}${isUnlockable && points > 0 ? '，解锁消耗1点' : ''}${isPlaceable ? '，可放置' : ''}"><span class="cell-face"><span class="cell-coord">${r + 1}·${c + 1}</span>${specialMark}${icon}${label ? `<span class="cell-label">${label}</span>` : ''}${cost}</span></button>`;
       }
     }
 
@@ -910,9 +971,9 @@
       const selected = ui.selected && ui.selected.kind === 'insight' && ui.selected.uid === ins.uid;
       const rl = rarityLabel(card);
       const aria = `心得卡 ${card.name}，${cat.name}，${rl}卡，Lv.${ins.level}，${ins.stars}星，上限${ins.starLimit}星${ins.capped ? '，已封顶' : ''}，位置 第${ins.r + 1}行第${ins.c + 1}列`;
-      tokenHtml.push(`<button type="button" class="token insight-token cat-${cat.key}${selected ? ' selected' : ''}${ins.capped ? ' capped' : ''}" data-kind="insight" data-uid="${esc(ins.uid)}" style="left:${pct(ins.c)};top:${pct(ins.r)};width:${pct(1)};height:${pct(1)};--rar:${card.rarityColor}" aria-label="${esc(aria)}">
+      tokenHtml.push(`<button type="button" class="token insight-token cat-${cat.key}${selected ? ' selected' : ''}${ins.capped ? ' capped' : ''}" data-kind="insight" data-uid="${esc(ins.uid)}" data-rarity="${card.rarityId}" style="left:${pct(ins.c)};top:${pct(ins.r)};width:${pct(1)};height:${pct(1)};--rar:${card.rarityColor}" aria-label="${esc(aria)}">
         <span class="token-face insight-face">
-          <span class="ic-top"><span class="ic-cat-ico">${ICONS[cat.key]}</span><span class="ic-rarity">${rl}</span>${ins.capped ? '<span class="ic-max">MAX</span>' : ''}</span>
+          <span class="ic-top"><span class="ic-cat-ico">${cardArt(card)}</span><span class="ic-rarity">${rl}</span>${ins.capped ? '<span class="ic-max">MAX</span>' : ''}</span>
           <span class="ic-name">${esc(card.name)}</span>
           <span class="ic-bottom"><span class="ic-star ${ins.stars === 0 ? 'zero' : ''}">${ICONS.star}${ins.stars}</span><span class="ic-limit">/${ins.starLimit}</span></span>
         </span>
@@ -1020,12 +1081,12 @@
         return ch ? (ch.meta.shortName || ch.meta.name) : '';
       }).filter(Boolean);
       const levelButtons = Array.from({ length: E.MAX_CARD_LEVEL }, (_, i) => i + 1).map((n) => {
-        const lvGain = E.cardGainAt(card, n, ins.stars);
+        const lvGain = E.cardGainAt(card, n, gain.mainStars);
         return `<button type="button" class="level-btn${n === level ? ' active' : ''}" data-action="set-level" data-uid="${esc(ins.uid)}" data-level="${n}" aria-pressed="${n === level}" title="Lv.${n} · ${esc(lvGain.mainAttr)} +${fmtNum(lvGain.mainValue)}">${n}</button>`;
       }).join('');
       const gainBox = `
         <div class="ins-gain">
-          <div class="gain-head"><span>相邻角色获得</span><em>Lv.${level} · ${ins.stars}★</em></div>
+          <div class="gain-head"><span>相邻角色获得</span><em>Lv.${level} · 全局总星 ${gain.mainStars}★</em></div>
           ${gainMainHtml(gain)}
           ${gainAttrsHtml(gain)}
           ${gainTraitHtml(gain.trait)}
@@ -1109,7 +1170,7 @@
               ${gains.attrs.length ? `<div class="cg-attrs">${gains.attrs.map((a) => `<span class="cg-attr">${esc(a.name)} <b>+${fmtPct(a.percent)}</b></span>`).join('')}</div>` : ''}
             </div>
             <div class="cg-sources">${gainSourcesHtml}</div>` : '<div class="cg-empty">角色 2×2 占地上下左右紧邻的 8 格（斜对角不算）还没有心得卡。把心得卡放到相邻格后，这里会汇总它们提供的固定主属性、百分比词条与特性。</div>'}
-          <div class="cg-note">以上来自相邻心得卡的等级与最终星级，只展示在角色面板，不改变意志 / 逻辑 / 感知，也不参与卡星计算。</div>
+          <div class="cg-note">以上来自相邻心得卡的等级与全局总星级（固定主属性 = 等级基础值 + 全局总星级 × 每★增加），只展示在角色面板，不改变意志 / 逻辑 / 感知，也不参与卡星计算。</div>
         </div>`;
       inspector.innerHTML = `
         <div class="char-detail" style="--char:${meta.color};--char-accent:${meta.accent}">
@@ -1283,7 +1344,7 @@
     const counts = {};
     DATA.cards.forEach((c) => { const k = CAT[c.tagId].key; counts[k] = (counts[k] || 0) + 1; });
     const items = [{ key: 'all', name: '全部', count: DATA.cards.length }].concat(CAT_LIST.map((c) => ({ key: c.key, name: c.name, count: counts[c.key] || 0 })));
-    filterRow.innerHTML = items.map((it) => `<button class="filter-chip ${it.key === 'all' ? 'active' : ''}" type="button" role="tab" aria-selected="${it.key === 'all'}" data-filter="${it.key}"><i></i>${it.name}<em>${it.count}</em></button>`).join('');
+    filterRow.innerHTML = items.map((it) => `<button class="filter-chip ${it.key === 'all' ? 'active' : ''}" type="button" role="tab" aria-selected="${it.key === 'all'}" data-filter="${it.key}" title="${it.name} ${it.count} 张"><span class="fc-ico">${it.key === 'all' ? ICONS.all : ICONS[it.key]}</span><span class="fc-txt">${it.name}</span><em>${it.count}</em></button>`).join('');
   }
   function syncFilterChips() {
     filterRow.querySelectorAll('.filter-chip').forEach((chip) => {
@@ -1313,8 +1374,9 @@
       const rl = rarityLabel(c);
       const selected = ui.mode === 'insight' && !ui.movingInsightUid && ui.selectedCardId === c.id;
       const count = counts.get(c.id) || 0;
-      return `<button type="button" class="card-btn cat-${cat.key}${selected ? ' selected' : ''}" data-card-id="${c.id}" style="--rar:${c.rarityColor}" aria-pressed="${selected}">
+      return `<button type="button" class="card-btn cat-${cat.key}${selected ? ' selected' : ''}" data-card-id="${c.id}" data-rarity="${c.rarityId}" style="--rar:${c.rarityColor}" aria-pressed="${selected}" title="${esc(`${c.name} · ${cat.name} · ${rl}卡 · 上限 ${c.starLimit}★`)}&#10;${esc(c.text)}">
         <span class="cb-top"><span class="cb-grip" data-drag-handle title="拖动到棋盘（手机端按住此处）">${ICONS.grip}</span><span class="cb-cat">${ICONS[cat.key]}${cat.name}</span>${count ? `<span class="cb-count">场上 ${count}</span>` : ''}<span class="cb-rar">${rl}</span></span>
+        <span class="cb-art" aria-hidden="true">${cardArt(c)}</span>
         <span class="cb-name">${esc(c.name)}</span>
         <span class="cb-text">${esc(c.text)}</span>
         <span class="cb-stars">${ICONS.star}<b>上限 ${c.starLimit}★</b><span class="max">#${c.id}</span></span>
@@ -1461,7 +1523,7 @@
       return;
     }
     if (!state.unlocked.includes(idx)) {
-      toast('只能放在已解锁的格子上；粉色虚线格需先切到「浏览」模式解锁', 'warn');
+      toast('只能放在已解锁的格子上；品红框格需先切到「浏览」模式解锁', 'warn');
       return;
     }
     if (!E.validInsightCells(state).includes(idx)) {
@@ -1650,9 +1712,11 @@
         foot = `<span class="dg-star dg-cap">${ICONS.star}上限 ${card.starLimit}</span>`;
       }
       el.className = `drag-ghost dg-insight cat-${cat.key}`;
+      el.dataset.rarity = String(card.rarityId);
       el.style.setProperty('--rar', card.rarityColor);
       el.innerHTML = `<span class="dg-insight-face">
         <span class="dg-top"><span class="dg-cat">${ICONS[cat.key]}${cat.name}</span><span class="dg-rar">${rl}</span></span>
+        <span class="dg-art" aria-hidden="true">${cardArt(card)}</span>
         <span class="dg-name">${esc(card.name)}</span>
         <span class="dg-bottom">${foot}<span class="dg-float">拖动到棋盘</span></span>
       </span>`;
@@ -2225,20 +2289,48 @@
     renderCandidateList();
     renderSolverTarget();
     renderSolverMinStars();
-    renderSolverPrioChar();
+    renderSolverLineup();
+    renderSolverPrioAttrs();
     renderSolverExclude();
   }
 
   function renderSolverTarget() {
     if (solverTarget) solverTarget.value = solver.target || 'slot1';
+    // 一号位 = 勾选角色中排在最前的一位（求解器按 CHAR_ORDER 顺序部署）。
+    const opt = solverTarget && solverTarget.querySelector('option[value="slot1"]');
+    if (opt) {
+      opt.textContent = '一号位（一号位总属性最高）';
+    }
   }
 
   function renderSolverMinStars() {
     if (solverMinStars) solverMinStars.value = String(solver.minStars || 0);
   }
 
-  function renderSolverPrioChar() {
-    if (solverPrioChar) solverPrioChar.value = solver.prioChar || '';
+  function renderSolverLineup() {
+    if (!solverLineup) return;
+    const ids = solverLineupIds();
+    solverLineup.innerHTML = CHAR_ORDER.map((cid) => {
+      const meta = CHAR_MAP.get(cid);
+      const checked = ids.includes(cid);
+      return `<label class="exclude-chip lineup-chip${checked ? ' checked' : ''}" style="--char:${meta.color}" title="勾选后求解器会让「${esc(meta.name)}」上场"><input type="checkbox" data-lineup-char="${cid}"${checked ? ' checked' : ''}>${esc(meta.name)}</label>`;
+    }).join('');
+  }
+
+  function renderSolverPrioAttrs() {
+    if (!solverPrioAttrs) return;
+    const pa = solver.prioAttrs || { block: '', dodge: '', crit: '', break: '' };
+    const attrNames = { block: '格挡', dodge: '闪避', crit: '会心', break: '破招' };
+    const opts = ['', 'role1', 'role2', 'role3'];
+    const lineupIds = solverLineupIds();
+    const labels = { '': '不选', role1: '角色1', role2: '角色2', role3: '角色3' };
+    solverPrioAttrs.innerHTML = CAT_KEYS.map((k) => {
+      const sel = opts.map((v) => {
+        const suffix = v && !lineupIds.includes(v) ? '（未上场）' : '';
+        return `<option value="${v}"${pa[k] === v ? ' selected' : ''}>${labels[v]}${suffix}</option>`;
+      }).join('');
+      return `<label class="prio-row cat-${k}"><span class="prio-name">${ICONS[k]}${attrNames[k]}</span><select class="solver-select" data-prio-attr="${k}" aria-label="属性优先 · ${attrNames[k]}">${sel}</select></label>`;
+    }).join('');
   }
 
   function renderSolverExclude() {
@@ -2257,6 +2349,8 @@
   function setSolverStatus(msg, type) {
     solverStatus.textContent = msg || '';
     solverStatus.className = 'solver-status' + (type === 'ok' ? ' ok' : type === 'warn' ? ' warn' : '');
+    // 求解遮罩同步进度（仅在遮罩可见时刷新副标题，避免重复更新隐藏节点）。
+    if (solverOverlay && !solverOverlay.hidden && solverOverlayMsg) solverOverlayMsg.textContent = msg || '';
   }
 
   function candidateAdd() {
@@ -2287,7 +2381,171 @@
     setSolverStatus('已清空候选区', '');
   }
 
-  /* 截图识别/外部写入：向候选区批量加入心得卡（保留原有候选，可重复累加） */
+  /* ───────────── 导入心得卡：AI 识别结果「名称×数量;名称×数量;…」→ 候选库 ───────────── */
+  const importModal = $('importModal');
+  const importInput = $('importInput');
+  const importPreview = $('importPreview');
+  const importSummary = $('importSummary');
+  const importApply = $('importApply');
+  const importMsg = $('importMsg');
+  const importPromptText = $('importPromptText');
+  const IMPORT_NAME_MAP = new Map(DATA.cards.map((c) => [normImportName(c.name), c]));
+  let importLastFocus = null;
+  let importCopyTimer = 0;
+
+  function normImportName(v) {
+    return String(v == null ? '' : v).replace(/[\s\u3000]+/g, '');
+  }
+
+  /** 解析 AI 识别结果「名称×数量;名称×数量;…」。
+   *  返回 { items:[{id,count}], unknown:[{name,count}], bad:[{raw,reason}], total }；
+   *  同名条目自动合并计数，数量须为正整数（1–999）；中文分号与换行同样视为分隔符。 */
+  function parseImportText(text) {
+    const src = String(text == null ? '' : text).replace(/[;；\n\r]+/g, ';');
+    const items = []; const unknown = []; const bad = [];
+    const byId = new Map();
+    const byUnknown = new Map();
+    let total = 0;
+    src.split(';').forEach((segment) => {
+      const seg = String(segment == null ? '' : segment).replace(/^[\s\u3000"'“”‘’`]+|[\s\u3000"'“”‘’`]+$/g, '');
+      if (!seg) return;
+      const m = seg.match(/^(.+?)\s*[×xX*＊]\s*(\d+)\s*$/);
+      if (!m) { bad.push({ raw: seg, reason: '格式应为「名称×数量」' }); return; }
+      const name = normImportName(m[1]);
+      const count = parseInt(m[2], 10);
+      if (!name) { bad.push({ raw: seg, reason: '缺少卡片名称' }); return; }
+      if (!Number.isFinite(count) || count <= 0) { bad.push({ raw: seg, reason: '数量应为正整数' }); return; }
+      if (count > 999) { bad.push({ raw: seg, reason: '数量过大（单条最多 999）' }); return; }
+      const card = IMPORT_NAME_MAP.get(name);
+      if (!card) {
+        const prev = byUnknown.get(name);
+        if (prev) prev.count += count;
+        else { const u = { name, count }; byUnknown.set(name, u); unknown.push(u); }
+        return;
+      }
+      const hit = byId.get(card.id);
+      if (hit) hit.count += count;
+      else { const it = { id: card.id, count }; byId.set(card.id, it); items.push(it); }
+      total += count;
+    });
+    return { items, unknown, bad, total };
+  }
+
+  function setImportMsg(msg, type) {
+    if (!importMsg) return;
+    if (!msg) { importMsg.hidden = true; importMsg.textContent = ''; importMsg.className = 'import-msg'; return; }
+    importMsg.hidden = false;
+    importMsg.textContent = msg;
+    importMsg.className = 'import-msg' + (type === 'warn' ? ' warn' : type === 'ok' ? ' ok' : '');
+  }
+
+  function renderImportPreview() {
+    if (!importInput || !importPreview) return;
+    const text = importInput.value;
+    const parsed = parseImportText(text);
+    if (!text.trim()) {
+      importSummary.textContent = '等待输入';
+      importSummary.className = 'import-summary';
+      importPreview.innerHTML = '<div class="import-empty">粘贴 AI 的识别结果后，这里会显示匹配到的心得卡与数量。</div>';
+      importApply.disabled = true;
+      setImportMsg('');
+      return;
+    }
+    const parts = [];
+    if (parsed.items.length) parts.push(`匹配到 ${parsed.items.length} 种、共 ${parsed.total} 张`);
+    if (parsed.unknown.length) parts.push(`未匹配 ${parsed.unknown.length} 条`);
+    if (parsed.bad.length) parts.push(`格式有误 ${parsed.bad.length} 条`);
+    importSummary.textContent = parts.join(' · ') || '没有可导入的内容';
+    importSummary.className = 'import-summary' + (parsed.items.length ? ' ok' : (parsed.unknown.length || parsed.bad.length) ? ' warn' : '');
+    let html = '';
+    if (parsed.items.length) {
+      html += '<div class="import-list">' + parsed.items.map((it) => {
+        const card = CARD_MAP.get(it.id);
+        const cat = CAT[card.tagId];
+        return `<div class="import-item cat-${cat.key}" style="--rar:${card.rarityColor}"><span class="import-item-cat">${ICONS[cat.key]}${cat.name}</span><span class="import-item-name">${esc(card.name)}</span><span class="import-item-rar">${rarityLabel(card)}</span><span class="import-item-count">×${it.count}</span></div>`;
+      }).join('') + '</div>';
+    }
+    if (parsed.unknown.length) {
+      html += '<div class="import-issues"><div class="import-issues-title">卡库中没有这些名称（不会导入）</div>' + parsed.unknown.map((u) => `<div class="import-issue"><span class="import-issue-raw">${esc(u.name)}×${u.count}</span><span class="import-issue-reason">未在卡库中找到</span></div>`).join('') + '</div>';
+    }
+    if (parsed.bad.length) {
+      html += '<div class="import-issues"><div class="import-issues-title">格式有误（不会导入）</div>' + parsed.bad.map((b) => `<div class="import-issue bad"><span class="import-issue-raw">${esc(b.raw)}</span><span class="import-issue-reason">${esc(b.reason)}</span></div>`).join('') + '</div>';
+    }
+    importPreview.innerHTML = html || '<div class="import-empty">没有可导入的内容。</div>';
+    importApply.disabled = parsed.total <= 0;
+    const warn = [];
+    if (parsed.unknown.length) warn.push(`${parsed.unknown.length} 条名称未匹配`);
+    if (parsed.bad.length) warn.push(`${parsed.bad.length} 条格式有误`);
+    setImportMsg(warn.length ? warn.join('，') + '，已忽略；请核对卡片名称与「名称×数量」格式。' : '', 'warn');
+  }
+
+  function openImport() {
+    if (!importModal) return;
+    hideCardHover();
+    importLastFocus = document.activeElement;
+    importInput.value = '';
+    renderImportPreview();
+    importModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { try { importInput.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }, 30);
+  }
+
+  function closeImport() {
+    if (!importModal || importModal.hidden) return;
+    importModal.hidden = true;
+    document.body.style.overflow = '';
+    importInput.value = '';
+    renderImportPreview();
+    if (importLastFocus && typeof importLastFocus.focus === 'function') {
+      try { importLastFocus.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    }
+  }
+
+  function copyImportPrompt() {
+    const text = String((importPromptText && importPromptText.textContent) || '').trim();
+    if (!text) return;
+    const btn = $('importCopyPrompt');
+    const markCopied = () => {
+      if (!btn) return;
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = '已复制 ✓';
+      btn.classList.add('copied');
+      clearTimeout(importCopyTimer);
+      importCopyTimer = setTimeout(() => { btn.textContent = btn.dataset.label; btn.classList.remove('copied'); }, 1600);
+    };
+    const fallback = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      ta.remove();
+      if (ok) markCopied(); else toast('复制失败，请手动选中提示词复制', 'warn');
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(markCopied).catch(fallback);
+    } else fallback();
+  }
+
+  /** 把解析出的卡片按数量累加进求解器候选库（候选区），保留原有候选与棋盘 */
+  function applyImport() {
+    if (!importInput) return;
+    const parsed = parseImportText(importInput.value);
+    if (!parsed.items.length) {
+      setImportMsg('没有可导入的心得卡：请检查输入是否为「名称×数量;名称×数量;…」格式，且名称与卡库一致。', 'warn');
+      return;
+    }
+    parsed.items.forEach((it) => {
+      solver.candidates[it.id] = (solver.candidates[it.id] || 0) + it.count;
+    });
+    saveSolver();
+    renderSolver();
+    setSolverStatus(`导入：已添加 ${parsed.total} 张心得卡到候选区（原有候选保留）`, 'ok');
+    toast(`已导入 ${parsed.items.length} 种、共 ${parsed.total} 张心得卡到候选库`, 'success');
+    closeImport();
+  }
+
+  /* 外部写入：向候选区批量加入心得卡（每张 +1，保留原有候选） */
   function addCardsToCandidates(ids) {
     const list = (Array.isArray(ids) ? ids : [ids])
       .map((id) => Number(id))
@@ -2298,34 +2556,10 @@
     });
     saveSolver();
     renderSolver();
-    setSolverStatus(`截图识别：已添加 ${list.length} 张心得卡到候选区（原有候选保留）`, 'ok');
+    setSolverStatus(`导入：已添加 ${list.length} 张心得卡到候选区（原有候选保留）`, 'ok');
     return list.length;
   }
 
-  /* 截图识别/外部写入：将意志 / 逻辑 / 感知写入指定角色（其余属性不变） */
-  function addCharacterAttrs(charId, attrs) {
-    if (!CHAR_MAP.has(charId) || !attrs) return false;
-    const patch = {};
-    ATTRS.forEach((a) => {
-      if (attrs[a] === null || attrs[a] === undefined || attrs[a] === '') return;
-      const n = Number(attrs[a]);
-      if (!Number.isFinite(n)) return;
-      patch[a] = clamp(Math.round(n), 0, 9999);
-    });
-    if (!Object.keys(patch).length) return false;
-    let changed = false;
-    commit((d) => {
-      if (!d.roster[charId]) d.roster[charId] = { ...state.roster[charId] };
-      ATTRS.forEach((a) => {
-        if (patch[a] === undefined) return;
-        if (d.roster[charId][a] !== patch[a]) {
-          d.roster[charId][a] = patch[a];
-          changed = true;
-        }
-      });
-    });
-    return changed;
-  }
   function setSolverTarget(key) {
     solver.target = key === 'total' ? 'total' : 'slot1';
     saveSolver();
@@ -2339,10 +2573,23 @@
     renderSolverMinStars();
   }
 
-  function setSolverPrioChar(v) {
-    solver.prioChar = CHAR_ORDER.includes(v) ? v : '';
+  function setSolverPrioAttr(attrKey, v) {
+    if (!CAT_KEYS.includes(attrKey)) return;
+    if (!solver.prioAttrs) solver.prioAttrs = { block: '', dodge: '', crit: '', break: '' };
+    solver.prioAttrs[attrKey] = CHAR_ORDER.includes(v) ? v : '';
     saveSolver();
-    renderSolverPrioChar();
+  }
+
+  /** 勾选/取消「上场角色」：勾选的角色会全部上场求解，未勾选的不上场。 */
+  function setSolverLineup(charId, checked) {
+    if (!CHAR_ORDER.includes(charId)) return;
+    const cur = solverLineupIds();
+    const next = checked ? cur.concat([charId]) : cur.filter((cid) => cid !== charId);
+    solver.lineup = CHAR_ORDER.filter((cid) => next.includes(cid));
+    saveSolver();
+    renderSolverLineup();
+    renderSolverTarget();
+    renderSolverPrioAttrs();
   }
 
   function toggleExclude(charId, catKey, checked) {
@@ -2419,11 +2666,205 @@
     return { cost: dmin + (fpCells.length - 1), unlocked: [...result].sort((a, b) => a - b) };
   }
 
+  /** 联合解锁多个 2×2 占地：枚举解锁先后顺序（最多 3 个角色 → 至多 6 种），
+   *  每一步都从「当前已解锁集合」出发按 unlockFootprint 计算，因此共享路径只计一次；
+   *  返回总消耗最小的 { cost, unlocked }。用于多角色布局的预算筛选与放置。 */
+  function jointUnlock(baseUnlocked, fpList) {
+    const baseArr = baseUnlocked instanceof Set ? [...baseUnlocked] : baseUnlocked.slice();
+    const n = fpList.length;
+    if (!n) return { cost: 0, unlocked: baseArr.slice().sort((a, b) => a - b) };
+    let best = null;
+    const used = new Array(n).fill(false);
+    const order = [];
+    const walk = () => {
+      if (order.length === n) {
+        const unlocked = new Set(baseArr);
+        let cost = 0;
+        for (const i of order) {
+          const r = unlockFootprint([...unlocked], fpList[i]);
+          r.unlocked.forEach((k) => unlocked.add(k));
+          cost += r.cost;
+        }
+        if (!best || cost < best.cost) best = { cost, unlocked: [...unlocked].sort((a, b) => a - b) };
+        return;
+      }
+      for (let i = 0; i < n; i += 1) {
+        if (used[i]) continue;
+        used[i] = true; order.push(i);
+        walk();
+        order.pop(); used[i] = false;
+      }
+    };
+    walk();
+    return best;
+  }
+
   /** 求解（星星）：先重置已解锁格子/角色/心得卡，再自动开格并放置候选卡，使总星最高；
    *  至少放置一名角色（角色通过共鸣与芯盒特性影响总星，也参与搜索）。
    *  预算按「当前剩余点 + 已多开格数」重构，重复点击结果一致。 */
-  let starSolving = false;
-  function runSolver() {
+  // 分片执行：按时间片处理大量布局，每片之间让出主线程（避免候选较多时页面卡死），
+  // 同时通过 onProgress 更新状态提示。所有求解器共用。
+  const yieldUI = () => new Promise((resolve) => setTimeout(resolve, 0));
+  async function processWithYield(items, fn, onProgress) {
+    let i = 0;
+    const DEADLINE = 80; // 每片最长占用主线程毫秒数
+    while (i < items.length) {
+      const t0 = Date.now();
+      while (i < items.length && Date.now() - t0 < DEADLINE) {
+        fn(items[i], i);
+        i += 1;
+      }
+      if (onProgress) onProgress(i, items.length);
+      if (i < items.length) await yieldUI();
+    }
+  }
+
+  // 求解遮罩：求解期间覆盖整页，阻止重复点击与修改棋盘；on=true 显示，on=false 隐藏。
+  function setSolvingOverlay(on, msg) {
+    if (!solverOverlay) return;
+    if (on) {
+      solverOverlayMsg.textContent = msg || '正在计算最优方案，请稍候';
+      solverOverlay.hidden = false;
+    } else {
+      solverOverlay.hidden = true;
+    }
+  }
+
+   // ===== 性能统计与求解缓存 =====
+   // 求解器性能统计：评分（规则引擎）次数与耗时、布局生成次数与耗时、候选预筛、结果缓存命中/未命中。
+   const perf = {
+     evalCalls: 0, evalTimeMs: 0,
+     layoutCalls: 0, layoutTimeMs: 0,
+     layoutCacheHits: 0, layoutCacheMisses: 0,
+     planCacheHits: 0, planCacheMisses: 0,
+     screenCandidates: 0, screenKept: 0,
+   };
+   function resetPerf() { Object.keys(perf).forEach((k) => { perf[k] = 0; }); }
+   function perfNote() {
+     const screen = perf.screenCandidates ? ` · 预筛保留 ${perf.screenKept}/${perf.screenCandidates}` : '';
+     return ` · 评分 ${perf.evalCalls} 次/${Math.round(perf.evalTimeMs)}ms${screen}`;
+   }
+
+   // 逐状态评分：直接调用规则引擎，不做逐状态缓存。
+   // 实测拼规范化签名 + 查/改 Map 的成本与一次 evaluate 相当，而束搜索内部已有状态去重、逐状态命中率极低；
+   // 因此缓存只保留在「结果层」（完整输入签名 → 最终方案，见 PLAN_CACHE）与「布局层」（sortedLayouts）。
+   function scoreState(st) {
+     perf.evalCalls += 1;
+     const t0 = performance.now();
+     const res = E.evaluate(st, DATA);
+     perf.evalTimeMs += performance.now() - t0;
+     return res;
+   }
+
+   // 布局缓存：按「模式 + 预算 + 角色数 + 目标模式」生成并排序全部可负担角色布局，
+   // 供星星求解与属性求解共用，避免重复枚举与重复排序。目标模式：'all' 用所有角色占地邻居，
+   // 'first' 只用一号位角色占地邻居（属性求解一号位目标）。
+   const LAYOUT_CACHE = new Map();
+   function sortedLayouts(baseSet, specialSet, budget, K, targetMode) {
+     const key = `${normalizeMode(state.traitMode)}|${budget}|${K}|${targetMode}`;
+     const hit = LAYOUT_CACHE.get(key);
+     if (hit) { perf.layoutCacheHits += 1; return hit; }
+     perf.layoutCacheMisses += 1;
+     perf.layoutCalls += 1;
+     const t0 = performance.now();
+     const cellOf = (idx) => ({ r: Math.floor(idx / 6), c: idx % 6 });
+     const fpKeys = (r, c) => [E.keyOf(r, c), E.keyOf(r, c + 1), E.keyOf(r + 1, c), E.keyOf(r + 1, c + 1)];
+     const anchors = [];
+     for (let r = 0; r <= 4; r += 1) for (let c = 0; c <= 4; c += 1) {
+       const cells = fpKeys(r, c);
+       anchors.push({ r, c, cost: unlockFootprint(baseSet, cells).cost, cells });
+     }
+     const overlaps = (a, b) => a.cells.some((k) => b.cells.includes(k));
+     const targetCellsFor = (chars) => {
+       const t = targetMode === 'first' ? chars.slice(0, 1) : chars;
+       const allFoot = new Set(chars.flatMap((ch) => fpKeys(ch.r, ch.c)));
+       const out = new Set();
+       t.forEach((ch) => fpKeys(ch.r, ch.c).forEach((k) => {
+         const { r, c } = cellOf(k);
+         [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
+           const nr = r + dr; const nc = c + dc;
+           if (!E.inBounds(nr, nc)) return;
+           const nk = E.keyOf(nr, nc);
+           if (!allFoot.has(nk)) out.add(nk);
+         });
+       }));
+       return Array.from(out);
+     };
+     const tcScore = (tc) => tc.length * 1000 + tc.filter((k) => specialSet.has(k)).length * 100;
+     const jointMemo = new Map();
+     const jointFor = (list) => {
+       const k = list.map((a) => a.r * 6 + a.c).sort((x, y) => x - y).join(',');
+       let v = jointMemo.get(k);
+       if (v === undefined) {
+         v = jointUnlock(baseSet, list.map((a) => fpKeys(a.r, a.c))).cost;
+         jointMemo.set(k, v);
+       }
+       return v;
+     };
+     const g1 = []; const g2 = []; const g3 = [];
+     for (const a of anchors) if (a.cost <= budget) g1.push({ chars: [{ r: a.r, c: a.c }], cost: a.cost, tc: targetCellsFor([{ r: a.r, c: a.c }]) });
+     for (const a of anchors) for (const b of anchors) {
+       if (a === b || overlaps(a, b)) continue;
+       const cost = jointFor([a, b]); if (cost > budget) continue;
+       g2.push({ chars: [{ r: a.r, c: a.c }, { r: b.r, c: b.c }], cost, tc: targetCellsFor([{ r: a.r, c: a.c }, { r: b.r, c: b.c }]) });
+     }
+     for (const a of anchors) for (const b of anchors) for (const c of anchors) {
+       if (a === b || b === c || a === c || overlaps(a, b) || overlaps(b, c) || overlaps(a, c)) continue;
+       const cost = jointFor([a, b, c]); if (cost > budget) continue;
+       g3.push({ chars: [{ r: a.r, c: a.c }, { r: b.r, c: b.c }, { r: c.r, c: c.c }], cost, tc: targetCellsFor([{ r: a.r, c: a.c }, { r: b.r, c: b.c }, { r: c.r, c: c.c }]) });
+     }
+     const sort = (x, y) => tcScore(y.tc) - tcScore(x.tc) || x.cost - y.cost;
+     g1.sort(sort); g2.sort(sort); g3.sort(sort);
+     const result = { g1, g2, g3 };
+     perf.layoutTimeMs += performance.now() - t0;
+     LAYOUT_CACHE.set(key, result);
+     return result;
+   }
+
+   // 结果缓存：完整求解输入签名 → 最终方案（重复点击求解时直接命中，不再搜索）。
+   // 签名覆盖影响求解结果的全部输入：模式（含原始 traitMode）、预算（剩余点 + 已额外开格）、
+   // 上场角色、候选池（卡 × 数量）、排除选项；属性求解另含目标、最低星星、属性优先角色；
+   // 同时纳入角色三维（意志/逻辑/感知，影响阈值类条目与共鸣）。
+   const PLAN_VERSION = 5; // 求解算法/评分口径变更时递增，使旧结果失效。
+   const PLAN_CACHE = new Map();
+   const PLAN_CACHE_CAP = 64;
+   function planSignature(kind, avail) {
+     const baseSet = new Set(modeInitialCells());
+     const extraUnlocked = state.unlocked.filter((k) => !baseSet.has(k)).length;
+     const budget = state.unlockPoints + extraUnlocked;
+     const roster = CHAR_ORDER.map((cid) => {
+       const ch = (state.roster && state.roster[cid]) || {};
+       return `${ch.will || 0},${ch.logic || 0},${ch.perception || 0}`;
+     }).join('|');
+     const lineup = solverLineupIds().join(',');
+     const cand = avail.slice().sort((a, b) => a - b).map((id) => `${id}x${solver.candidates[id]}`).join(',');
+     const ex = solver.exclude || {};
+     const exSig = CHAR_ORDER.map((cid) => `${cid}:${((ex[cid] || []).slice()).sort().join('+')}`).join('|');
+     const parts = [PLAN_VERSION, kind, String(state.traitMode), normalizeMode(state.traitMode), budget, lineup, roster, cand, exSig];
+     if (kind === 'attr') {
+       const pa = solver.prioAttrs || {};
+       parts.push(solver.target || 'slot1', solver.minStars || 0, CAT_KEYS.map((k) => pa[k] || '').join(','));
+     }
+     return parts.join('#');
+   }
+   function planCacheGet(key) {
+     const v = PLAN_CACHE.get(key);
+     if (v) { perf.planCacheHits += 1; return v; }
+     perf.planCacheMisses += 1;
+     return null;
+   }
+   function planCacheSet(key, value) {
+     PLAN_CACHE.delete(key);
+     PLAN_CACHE.set(key, value);
+     if (PLAN_CACHE.size > PLAN_CACHE_CAP) PLAN_CACHE.delete(PLAN_CACHE.keys().next().value);
+   }
+   function clearSolverCaches() {
+     LAYOUT_CACHE.clear();
+     PLAN_CACHE.clear();
+   }
+
+   let starSolving = false;
+   function runSolver() {
     if (starSolving) return;
     resetInteraction();
     const avail = Object.keys(solver.candidates).map(Number).filter((id) => CARD_MAP.has(id) && solver.candidates[id] > 0);
@@ -2433,14 +2874,67 @@
       return;
     }
     starSolving = true;
+    resetPerf();
     setSolverStatus('求解中…', '');
-    setTimeout(() => {
-      try { solveStarsNow(avail); }
-      finally { starSolving = false; }
+    setSolvingOverlay(true, '求解中…');
+    setTimeout(async () => {
+      try { await solveStarsNow(avail); }
+      finally { starSolving = false; setSolvingOverlay(false); }
     }, 30);
   }
 
-  function solveStarsNow(avail) {
+  /** 精确穷举填卡（仅用于候选卡数极少时）：在单个角色布局上，把候选卡放到所有「已解锁且空」与「可解锁」格，
+   *  逐卡 DFS，并按「已放卡集合 + 已解锁格 + 剩余点数」的规范签名去重，找到确定最优（不漏解）。
+   *  evalLeaf(st) 返回比较对象；betterLeaf(a, b) 表示 a 是否优于 b；nodeCap 兜底防爆（超限置 aborted）。 */
+  function exactFill(base, pool, totalCards, cellAllowed, evalLeaf, betterLeaf, nodeCap) {
+    const uidRef = { c: 0 };
+    let best = null;
+    let aborted = false;
+    let nodes = 0;
+    const seen = new Set();
+    const mkState = (st) => ({ ...st, unlocked: st.unlocked.slice(), chars: st.chars.slice(), insights: st.insights.slice() });
+    const sig = (st) => {
+      const ins = st.insights.map((x) => (x.cardId * 100 + x.r * 6 + x.c)).sort((a, b) => a - b).join(',');
+      const unl = st.unlocked.slice().sort((a, b) => a - b).join(',');
+      return `${ins}|${unl}|${st.unlockPoints}`;
+    };
+    const dfs = (st, pool, placed) => {
+      if (aborted) return;
+      if (++nodes > nodeCap) { aborted = true; return; }
+      const key = sig(st);
+      if (seen.has(key)) return;
+      seen.add(key);
+      const m = evalLeaf(st);
+      if (!best || betterLeaf(m, best.m)) best = { m, st: mkState(st) };
+      const types = Object.keys(pool).map(Number).filter((id) => pool[id] > 0);
+      if (!types.length || placed >= totalCards) return;
+      const valid = E.validInsightCells(st);
+      const unlockable = st.unlockPoints > 0 ? E.unlockableCells(st) : [];
+      const cells = Array.from(new Set(valid.concat(unlockable)));
+      for (const id of types) {
+        const card = CARD_MAP.get(id);
+        for (const idx of cells) {
+          if (!cellAllowed(st, idx, card)) continue;
+          const needsUnlock = !valid.includes(idx);
+          if (needsUnlock && st.unlockPoints <= 0) continue;
+          const ch = mkState(st);
+          if (needsUnlock) { ch.unlocked.push(idx); ch.unlockPoints = Math.max(0, ch.unlockPoints - 1); }
+          ch.insights.push({ uid: '__x' + (uidRef.c++), cardId: id, r: Math.floor(idx / 6), c: idx % 6, level: 1 });
+          const np = { ...pool }; np[id] -= 1;
+          dfs(ch, np, placed + 1);
+        }
+      }
+    };
+    dfs(base, pool, 0);
+    return { best, aborted };
+  }
+
+  /** 星星求解核心：按勾选的上场角色（lineup，CHAR_ORDER 顺序对应 1/2/3 号位）枚举角色布局。
+   *  候选卡数 ≤3 且预算 ≤5 时，对全部可负担布局做逐卡 DFS 精确穷举（见 exactFill），返回确定最优；
+   *  否则对头部布局做束搜索（正确性优先），其余布局贪心兜底，并对最优结果做「卡牌种类交换」局部优化。
+   *  返回总星最高的方案 { st, stars }；勾选角色无法全部部署时返回 null。 */
+  async function computeStarPlan(avail, lineup, onProgress) {
+    const K = lineup.length;
     const baseSet = new Set(modeInitialCells());
     const extraUnlocked = state.unlocked.filter((k) => !baseSet.has(k)).length;
     const budget = state.unlockPoints + extraUnlocked;
@@ -2448,47 +2942,15 @@
     const cellOf = (idx) => ({ r: Math.floor(idx / 6), c: idx % 6 });
     const fpKeys = (r, c) => [E.keyOf(r, c), E.keyOf(r, c + 1), E.keyOf(r + 1, c), E.keyOf(r + 1, c + 1)];
     const footprintOf = (ch) => E.charFootprintKeys(ch);
+    const ex = solver.exclude || { role1: [], role2: [], role3: [] };
 
-    const anchors = [];
-    for (let r = 0; r <= 4; r += 1) for (let c = 0; c <= 4; c += 1) {
-      const cells = fpKeys(r, c);
-      anchors.push({ r, c, cost: unlockFootprint(baseSet, cells).cost, cells });
-    }
-    const overlaps = (a, b) => a.cells.some((k) => b.cells.includes(k));
-
-    // 布局覆盖率评分：目标相邻格（正交邻居，排除角色占地）越多、落在特殊格越多越好。
-    const targetCellsFor = (chars) => {
-      const allFoot = new Set(chars.flatMap((ch) => fpKeys(ch.r, ch.c)));
-      const out = new Set();
-      chars.forEach((ch) => fpKeys(ch.r, ch.c).forEach((k) => {
-        const { r, c } = cellOf(k);
-        [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
-          const nr = r + dr; const nc = c + dc;
-          if (!E.inBounds(nr, nc)) return;
-          const nk = E.keyOf(nr, nc);
-          if (!allFoot.has(nk)) out.add(nk);
-        });
-      }));
-      return Array.from(out);
-    };
-    const tcScore = (tc) => tc.length * 1000 + tc.filter((k) => SPECIAL.has(k)).length * 100;
-    const cfgScore = (cfg) => tcScore(targetCellsFor(cfg.chars));
-
-    const g1 = []; const g2 = []; const g3 = [];
-    for (const a of anchors) if (a.cost <= budget) g1.push({ chars: [{ r: a.r, c: a.c }], cost: a.cost });
-    for (const a of anchors) for (const b of anchors) {
-      if (a === b || overlaps(a, b)) continue;
-      const cost = a.cost + b.cost; if (cost > budget) continue;
-      g2.push({ chars: [{ r: a.r, c: a.c }, { r: b.r, c: b.c }], cost });
-    }
-    for (const a of anchors) for (const b of anchors) for (const c of anchors) {
-      if (a === b || b === c || a === c || overlaps(a, b) || overlaps(b, c) || overlaps(a, c)) continue;
-      const cost = a.cost + b.cost + c.cost; if (cost > budget) continue;
-      g3.push({ chars: [{ r: a.r, c: a.c }, { r: b.r, c: b.c }, { r: c.r, c: c.c }], cost });
-    }
-    g3.sort((x, y) => cfgScore(y) - cfgScore(x) || x.cost - y.cost);
-    g2.sort((x, y) => cfgScore(y) - cfgScore(x) || x.cost - y.cost);
-    const configs = [...g3.slice(0, 30), ...g2.slice(0, 20), ...g1];
+    // 布局生成/排序已缓存（sortedLayouts），按目标格覆盖排序后取头部，避免「全枚举 × 逐布局束搜索」耗时爆炸。
+    // K=1 只有 ≤25 个锚点全部保留；K=2/K=3 只保留覆盖分靠前的一批（束搜索仅用于头部布局，其余贪心兜底）。
+    const { g1, g2, g3 } = sortedLayouts(baseSet, SPECIAL, budget, K, 'all');
+    const allConfigs = K === 1 ? g1 : K === 2 ? g2 : g3;
+    const LAYOUT_CAP = K === 1 ? 25 : K === 2 ? 200 : 300;
+    const configs = allConfigs.slice(0, LAYOUT_CAP);
+    if (!configs.length) return null;
 
     const pool = {};
     avail.forEach((id) => { pool[id] = solver.candidates[id]; });
@@ -2496,63 +2958,269 @@
     const mk = (st) => ({ ...st, unlocked: st.unlocked.slice(), chars: st.chars.slice(), insights: st.insights.slice() });
     let uidC = 0;
 
-    // 单布局：贪心填卡，每步取总星最高者（开格优先特殊格，平手取更小 cardId、更小格）。
-    const solveConfig = (cfg) => {
-      const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: CHAR_ORDER[i], r: a.r, c: a.c }));
-      const unlocked = new Set(baseSet);
-      let spent = 0;
-      cfg.chars.forEach((a) => {
-        const r = unlockFootprint([...unlocked], fpKeys(a.r, a.c));
-        r.unlocked.forEach((k) => unlocked.add(k));
-        spent += r.cost;
-      });
-      const rem = budget - spent;
+    // 排除选项：角色上下左右紧邻的 8 个正交格不放被排除分类的心得卡（与属性求解同一判定）。
+    const charNeighborsOf = (st, idx) => {
+      const { r, c } = cellOf(idx);
+      return st.chars.filter((ch) => footprintOf(ch).some((k) => {
+        const rr = Math.floor(k / 6); const cc = k % 6;
+        return Math.abs(rr - r) + Math.abs(cc - c) === 1;
+      }));
+    };
+    const cellAllowed = (st, idx, card) => {
+      const catKey = CAT[card.tagId].key;
+      return charNeighborsOf(st, idx).every((ch) => !(ex[ch.charId] && ex[ch.charId].includes(catKey)));
+    };
+
+    // 卡牌交换优化：在束搜索结果上反复尝试交换两张不同种类卡牌的位置（角色、开格、占用的格子都不变），
+    // 每步取总星提升最大的交换，直到没有能提升总星的交换为止；每次交换后重新调用规则引擎评分。
+    const optimizeSwaps = (st) => {
+      let cur = st;
+      let curStars = scoreState(cur).totalStars;
+      let guard = 0;
+      while (guard < 30) {
+        guard += 1;
+        const ins = cur.insights;
+        let bestNext = null;
+        let bestStars = curStars;
+        for (let i = 0; i < ins.length; i += 1) {
+          for (let j = i + 1; j < ins.length; j += 1) {
+            const a = ins[i]; const b = ins[j];
+            if (a.cardId === b.cardId) continue;
+            const cardA = CARD_MAP.get(a.cardId); const cardB = CARD_MAP.get(b.cardId);
+            if (!cardA || !cardB) continue;
+            const idxA = E.keyOf(a.r, a.c); const idxB = E.keyOf(b.r, b.c);
+            // 交换后种类必须仍满足排除选项（角色相邻格不放被排除分类的卡）。
+            if (!cellAllowed(cur, idxB, cardA) || !cellAllowed(cur, idxA, cardB)) continue;
+            const next = { ...cur, insights: ins.map((x, k) => (k === i ? { ...x, cardId: b.cardId } : k === j ? { ...x, cardId: a.cardId } : x)) };
+            const ts = scoreState(next).totalStars;
+            if (ts > bestStars) { bestStars = ts; bestNext = next; }
+          }
+        }
+        if (!bestNext) break;
+        cur = bestNext; curStars = bestStars;
+      }
+      return { st: cur, stars: curStars };
+    };
+
+    // 布局进度 + 内层（逐卡）进度：外层报告「布局 x/y」，内层报告「卡 z」，都写进状态栏（遮罩同步显示）。
+    const totalL = configs.length;
+    let curDone = 0;
+    let lastLayerReport = 0;
+    const reportLayer = (li, totalLi) => {
+      const now = Date.now();
+      if (now - lastLayerReport < 60) return;
+      lastLayerReport = now;
+      setSolverStatus(`求解中… 已评估 ${curDone}/${totalL} 个布局 · 卡 ${li}/${totalLi}`, '');
+    };
+
+    // 束宽随角色数收窄，并按卡数自适应：卡数少（≤8 张）时用满束宽保证正确性（正是 21★→22★、22★→25★ 的修复关键），
+    // 卡数多时收窄束宽控制总耗时（配合布局上限与贪心兜底）；候选格优先特殊格/角色相邻格，再截断到上限。
+    const B = totalCards <= 8 ? (K === 1 ? 24 : K === 2 ? 8 : 4) : (K === 1 ? 6 : K === 2 ? 4 : 3);
+    const MAX_CELLS = 12;
+    const cellPriority = (chars, idx) => {
+      const { r, c } = cellOf(idx);
+      const near = chars.some((ch) => footprintOf(ch).some((k) => {
+        const rr = Math.floor(k / 6); const cc = k % 6;
+        return Math.abs(rr - r) + Math.abs(cc - c) === 1;
+      }));
+      return SPECIAL.has(idx) ? 0 : near ? 1 : 2;
+    };
+    const orderCells = (chars, valid, unlockable) => {
+      let cells = Array.from(new Set(valid.concat(unlockable)));
+      cells.sort((x, y) => cellPriority(chars, x) - cellPriority(chars, y) || x - y);
+      if (cells.length > MAX_CELLS) cells = cells.slice(0, MAX_CELLS);
+      return cells;
+    };
+
+    // 单布局：束搜索填卡——每层保留总星最高的 B 个分支（去重后），并对每个卡种分别保留候选，
+    // 避免单张高星卡挤占整束、把「单卡低星但组合高协同」的卡种过早剪掉；全程记录峰值状态，
+    // 最后在「峰值状态」与「束终点最优」上分别做卡牌种类交换优化并取更高者。用于头部布局（正确性优先）。
+    const solveConfigBeam = (cfg) => {
+      const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: lineup[i], r: a.r, c: a.c }));
+      const ju = jointUnlock(baseSet, cfg.chars.map((a) => fpKeys(a.r, a.c)));
+      const unlocked = new Set(ju.unlocked);
+      const rem = budget - ju.cost;
       const unlockedArr = [...unlocked].sort((a, b) => a - b);
-      let st = { ...state, unlockPoints: rem, unlocked: unlockedArr, chars, insights: [] };
-      let p = { ...pool };
+      const base = { ...state, unlockPoints: rem, unlocked: unlockedArr, chars, insights: [] };
+      let beam = [{ st: base, pool: { ...pool }, stars: scoreState(base).totalStars }];
+      let peak = { st: base, stars: beam[0].stars };
+      const stateSig = (s) => {
+        const ins = s.insights.map((x) => (x.cardId * 100 + x.r * 6 + x.c)).sort((a, b) => a - b).join(',');
+        const unl = s.unlocked.slice().sort((a, b) => a - b).join(',');
+        return `${ins}|${unl}|${s.unlockPoints}`;
+      };
+      for (let layer = 0; layer < totalCards; layer += 1) {
+        const cands = [];
+        for (const node of beam) {
+          const s = node.st;
+          const types = Object.keys(node.pool).map(Number).filter((id) => node.pool[id] > 0);
+          if (!types.length) continue;
+          const valid = E.validInsightCells(s);
+          const unlockable = s.unlockPoints > 0 ? E.unlockableCells(s) : [];
+          const cells = orderCells(chars, valid, unlockable);
+          for (const id of types) {
+            const card = CARD_MAP.get(id);
+            if (!card) continue;
+            for (const idx of cells) {
+              if (!cellAllowed(s, idx, card)) continue;
+              const needsUnlock = !valid.includes(idx);
+              if (needsUnlock && s.unlockPoints <= 0) continue;
+              const ch = mk(s);
+              if (needsUnlock) { ch.unlocked.push(idx); ch.unlockPoints = Math.max(0, ch.unlockPoints - 1); }
+              ch.insights.push({ uid: '__s' + (uidC++), cardId: id, r: Math.floor(idx / 6), c: idx % 6, level: 1 });
+              const np = { ...node.pool }; np[id] -= 1;
+              const ts = scoreState(ch).totalStars;
+              cands.push({ st: ch, pool: np, stars: ts, cardId: id, cell: idx });
+              if (ts > peak.stars) peak = { st: ch, stars: ts };
+            }
+          }
+        }
+        reportLayer(layer + 1, totalCards);
+        if (!cands.length) break;
+        const seen = new Set();
+        const uniq = [];
+        for (const c of cands) {
+          const sig = stateSig(c.st);
+          if (seen.has(sig)) continue;
+          seen.add(sig);
+          uniq.push(c);
+        }
+        uniq.sort((a, b) => b.stars - a.stars || a.cardId - b.cardId || a.cell - b.cell);
+        const distinctTypes = new Set(uniq.map((c) => c.cardId)).size;
+        const perType = Math.max(1, Math.ceil(B / distinctTypes));
+        const sel = [];
+        const perTypeCnt = new Map();
+        for (const c of uniq) {
+          const cnt = perTypeCnt.get(c.cardId) || 0;
+          if (cnt >= perType) continue;
+          sel.push(c);
+          perTypeCnt.set(c.cardId, cnt + 1);
+          if (sel.length >= B) break;
+        }
+        beam = sel.map((c) => ({ st: c.st, pool: c.pool, stars: c.stars }));
+      }
+      let out = optimizeSwaps(peak.st);
+      if (beam.length && beam[0].st !== peak.st) {
+        const end = optimizeSwaps(beam[0].st);
+        if (end.stars > out.stars) out = end;
+      }
+      return out;
+    };
+
+    // 单布局：贪心填卡（每步取总星最高者，全程记录峰值）——用于非头部布局的快速兜底（不含卡牌交换优化，
+    // 交换优化仅对能超过当前最优的贪心结果与最终最优结果执行，避免对每个布局都跑一遍）。
+    const solveConfigGreedy = (cfg) => {
+      const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: lineup[i], r: a.r, c: a.c }));
+      const ju = jointUnlock(baseSet, cfg.chars.map((a) => fpKeys(a.r, a.c)));
+      const rem = budget - ju.cost;
+      const unlockedArr = [...new Set(ju.unlocked)].sort((a, b) => a - b);
+      const base = { ...state, unlockPoints: rem, unlocked: unlockedArr, chars, insights: [] };
+      let node = { st: base, pool: { ...pool } };
+      let peak = { st: base, stars: scoreState(base).totalStars };
       let guard = 0;
       while (guard < totalCards) {
         guard += 1;
-        const types = Object.keys(p).map(Number).filter((id) => p[id] > 0);
+        const s = node.st;
+        const types = Object.keys(node.pool).map(Number).filter((id) => node.pool[id] > 0);
         if (!types.length) break;
-        const valid = E.validInsightCells(st);
-        const unlockable = st.unlockPoints > 0 ? E.unlockableCells(st) : [];
-        const cells = Array.from(new Set(valid.concat(unlockable)));
-        cells.sort((x, y) => (SPECIAL.has(y) ? 1 : 0) - (SPECIAL.has(x) ? 1 : 0) || x - y);
-        let bc = null;
+        const valid = E.validInsightCells(s);
+        const unlockable = s.unlockPoints > 0 ? E.unlockableCells(s) : [];
+        const cells = orderCells(chars, valid, unlockable);
+        let bestNext = null; let bestStars = -Infinity;
         for (const id of types) {
+          const card = CARD_MAP.get(id);
+          if (!card) continue;
           for (const idx of cells) {
+            if (!cellAllowed(s, idx, card)) continue;
             const needsUnlock = !valid.includes(idx);
-            if (needsUnlock && st.unlockPoints <= 0) continue;
-            const ch = mk(st);
+            if (needsUnlock && s.unlockPoints <= 0) continue;
+            const ch = mk(s);
             if (needsUnlock) { ch.unlocked.push(idx); ch.unlockPoints = Math.max(0, ch.unlockPoints - 1); }
             ch.insights.push({ uid: '__s' + (uidC++), cardId: id, r: Math.floor(idx / 6), c: idx % 6, level: 1 });
-            const np = { ...p }; np[id] -= 1;
-            const ts = E.evaluate(ch, DATA).totalStars;
-            const cand = { st: ch, pool: np, ts, cardId: id, cell: idx };
-            if (!bc || cand.ts > bc.ts || (cand.ts === bc.ts && cand.cardId < bc.cardId) ||
-                (cand.ts === bc.ts && cand.cardId === bc.cardId && cand.cell < bc.cell)) bc = cand;
+            const np = { ...node.pool }; np[id] -= 1;
+            const ts = scoreState(ch).totalStars;
+            if (ts > bestStars) { bestStars = ts; bestNext = { st: ch, pool: np, stars: ts }; }
           }
         }
-        if (!bc) break;
-        st = bc.st; p = bc.pool;
+        reportLayer(guard, totalCards);
+        if (!bestNext) break;
+        node = { st: bestNext.st, pool: bestNext.pool };
+        if (bestNext.stars > peak.stars) peak = { st: bestNext.st, stars: bestNext.stars };
       }
-      return { st, pool: p };
+      return peak;
     };
 
-    let best = null;
-    for (const cfg of configs) {
-      const r = solveConfig(cfg);
-      const stars = E.evaluate(r.st, DATA).totalStars;
-      if (!best || stars > best.stars) best = { st: r.st, pool: r.pool, stars };
+    // 精确穷举：候选卡数极少（≤3 张）且预算较小时，束搜索 + 卡种交换无法保证全局最优（正是 40★→42★ 漏解的关键），
+    // 这里对全部可负担布局做逐卡 DFS 穷举（去重），返回确定最优；预算或卡数超限则回退到下面的束搜索/贪心。
+    const EXACT_MAX_CARDS = 3;
+    const EXACT_MAX_BUDGET = 5;
+    if (totalCards >= 1 && totalCards <= EXACT_MAX_CARDS && budget <= EXACT_MAX_BUDGET) {
+      const NODE_CAP = 200000;
+      let exactBest = null;
+      let exactAborted = false;
+      const exactEval = (st) => scoreState(st).totalStars;
+      const exactBetter = (a, b) => a > b;
+      await processWithYield(configs, (cfg) => {
+        if (exactAborted) return;
+        const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: lineup[i], r: a.r, c: a.c }));
+        const ju = jointUnlock(baseSet, cfg.chars.map((a) => fpKeys(a.r, a.c)));
+        const unlockedArr = [...new Set(ju.unlocked)].sort((a, b) => a - b);
+        const base = { ...state, unlockPoints: budget - ju.cost, unlocked: unlockedArr, chars, insights: [] };
+        const res = exactFill(base, pool, totalCards, cellAllowed, exactEval, exactBetter, NODE_CAP);
+        if (res.aborted) { exactAborted = true; return; }
+        if (res.best && (!exactBest || res.best.m > exactBest.m)) exactBest = res.best;
+      }, onProgress);
+      if (!exactAborted && exactBest) {
+        return { st: exactBest.st, stars: exactBest.m };
+      }
     }
 
-    if (!best || !best.st.chars.length) {
-      toast('未能求解（棋盘已满或点数不足）', 'warn');
-      setSolverStatus('无方案', 'warn');
+    let best = null;
+    // 头部布局用束搜索（正确性优先），其余布局用贪心兜底（速度优先）；贪心结果只在能超过当前最优时才做交换优化。
+    const BEAM_TOP = K === 1 ? 25 : K === 2 ? 48 : 48;
+    await processWithYield(configs, (cfg, i) => {
+      curDone = i + 1;
+      let r = i < BEAM_TOP ? solveConfigBeam(cfg) : solveConfigGreedy(cfg);
+      if (i >= BEAM_TOP && (!best || r.stars > best.stars)) {
+        const opt = optimizeSwaps(r.st);
+        if (opt.stars > r.stars) r = opt;
+      }
+      if (!best || r.stars > best.stars) best = { st: r.st, stars: r.stars };
+    }, onProgress);
+    if (best) {
+      const opt = optimizeSwaps(best.st);
+      if (opt.stars > best.stars) best = { st: opt.st, stars: opt.stars };
+    }
+    return best;
+  }
+
+  async function solveStarsNow(avail) {
+    const lineup = solverLineupIds();
+    if (!lineup.length) {
+      toast('请先勾选至少一名上场角色', 'warn');
+      setSolverStatus('未勾选上场角色', 'warn');
       return;
     }
-
+    // 结果缓存：同一组求解输入重复点击时直接复用上次方案，不再重新搜索。
+    const planKey = planSignature('star', avail);
+    let best = null;
+    let fromCache = false;
+    const cached = planCacheGet(planKey);
+    if (cached) {
+      best = cached.best;
+      fromCache = true;
+    } else {
+      best = await computeStarPlan(avail, lineup, (done, total) => {
+        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局`, '');
+      });
+      planCacheSet(planKey, { best });
+    }
+    if (!best) {
+      toast('未能求解：勾选的上场角色无法全部部署（可解锁点数不足）', 'warn');
+      setSolverStatus('无方案 · 勾选的上场角色无法全部部署', 'warn');
+      return;
+    }
+    const baseSet = new Set(modeInitialCells());
     const finalUnlocked = best.st.unlocked.slice().sort((a, b) => a - b);
     const charPlaced = best.st.chars.map((ch) => ({ charId: ch.charId, r: ch.r, c: ch.c }));
     const placements = best.st.insights.map((ins) => ({ cardId: ins.cardId, r: ins.r, c: ins.c }));
@@ -2565,18 +3233,26 @@
       placements.forEach((p) => { d.insights.push({ uid: nextUid('ins', d), cardId: p.cardId, r: p.r, c: p.c, level: 1 }); });
     });
     if (!ok) {
-      toast('求解未生效（棋盘无变化）', 'warn');
+      if (fromCache) {
+        // 重复点击同一次求解：棋盘已经就是该方案（commit 判定无变化）。
+        setSolverStatus(`结果缓存命中 · 当前棋盘已是该方案 · 总星 ${ev ? ev.totalStars : 0}★${perfNote()}`, 'ok');
+        toast('结果缓存命中：当前棋盘已是该求解方案', 'info');
+      } else {
+        toast('求解未生效（棋盘无变化）', 'warn');
+      }
       return;
     }
     const ts = ev ? ev.totalStars : 0;
-    setSolverStatus(`已开 ${finalUnlocked.length - baseSet.size} 格 · 角色 ${charPlaced.length} · 卡 ${placements.length} · 总星 ${ts}★`, 'ok');
+    setSolverStatus(`已开 ${finalUnlocked.length - baseSet.size} 格 · 角色 ${charPlaced.length} · 卡 ${placements.length} · 总星 ${ts}★${fromCache ? ' · 结果缓存命中' : ''}${perfNote()}`, 'ok');
     toast(`求解完成：放置 ${charPlaced.length} 名角色 + ${placements.length} 张心得卡，当前总星 ${ts}★`, 'success');
   }
 
   /** 求解（属性）：清空当前角色与心得卡，依据「可解锁格子数」开格，并重新放置角色与心得卡，
    *  在「满足最低星星」的前提下，使「一号位」（或总和）角色获得的 会心值+格挡值+闪避值+破招值 最高；
    *  尊重排除选项与「属性优先角色」相邻偏好。
-   *  算法：确定性分阶段搜索——枚举角色布局 → beam 填目标相邻格 → 贪心补支援格。
+   *  算法：确定性分阶段搜索——枚举角色布局（多角色解锁成本按联合解锁取最优顺序，共享路径只计一次）
+   *  → beam 填卡（未设最低星星时只填目标相邻格；设了最低星星时在全部可放/可解锁格上搜索，
+   *  这样不贴角色但靠同行/同列联动凑星的布局也能进入候选）→ 贪心补支援格。
    *  预算按「当前剩余点 + 已多开的格数」重构，因此重复点击结果完全一致。 */
   let attrSolving = false;
   function runAttrSolver() {
@@ -2589,22 +3265,33 @@
       return;
     }
     attrSolving = true;
+    resetPerf();
     setSolverStatus('求解中…', '');
-    // 先让状态渲染，再执行同步搜索（约 1–3 秒）。
-    setTimeout(() => {
+    setSolvingOverlay(true, '求解中…');
+    // 先让状态渲染，再分片异步搜索（约 1–3 秒，期间不阻塞页面）。
+    setTimeout(async () => {
       try {
-        solveAttrNow(avail);
+        await solveAttrNow(avail);
       } finally {
         attrSolving = false;
+        setSolvingOverlay(false);
       }
     }, 30);
   }
 
-  function solveAttrNow(avail) {
+  async function solveAttrNow(avail) {
     const ex = solver.exclude || { role1: [], role2: [], role3: [] };
     const totalTarget = solver.target === 'total';
     const minStars = solver.minStars || 0;
-    const prioChar = solver.prioChar || '';
+    const prioAttrs = solver.prioAttrs || { block: '', dodge: '', crit: '', break: '' };
+    // 上场角色：勾选的角色全部上场（按 CHAR_ORDER 顺序对应 1/2/3 号位），不再由算法决定上场人数。
+    const lineup = solverLineupIds();
+    if (!lineup.length) {
+      toast('请先勾选至少一名上场角色', 'warn');
+      setSolverStatus('未勾选上场角色', 'warn');
+      return;
+    }
+    const K = lineup.length;
 
     // 预算重构：剩余点 + 已额外开放格数 = 可支配总点数（保证重复求解一致）。
     const baseSet = new Set(modeInitialCells());
@@ -2616,22 +3303,83 @@
     const footprintOf = (ch) => E.charFootprintKeys(ch);
     const SPECIAL = modeSpecialSet();
 
-    // 属性优先角色相邻偏好：索引格是否与 prioChar 角色 2×2 占地正交相邻（用于平手判定）。
-    const prioCellBonus = (st, idx) => {
-      if (!prioChar) return 0;
-      const { r, c } = cellOf(idx);
-      return st.chars.some((ch) => ch.charId === prioChar && footprintOf(ch).some((k) => {
-        const rr = Math.floor(k / 6); const cc = k % 6;
-        return Math.abs(rr - r) + Math.abs(cc - c) === 1;
-      })) ? 1 : 0;
+    // 属性优先：每个属性可指定一名角色，求解时让该角色此项全场最高（未勾选的优先角色仅作为不可达成目标显示）。
+    const ATTR_NAME_BY_KEY = { block: '格挡值', dodge: '闪避值', crit: '会心值', break: '破招值' };
+    const prioKeys = CAT_KEYS.filter((k) => CHAR_ORDER.includes(prioAttrs[k]));
+    const prioCharIds = new Set(prioKeys.map((k) => prioAttrs[k]));
+    const leaderStats = (res) => {
+      const chars = res && res.effectiveChars ? res.effectiveChars : [];
+      let satisfied = 0; let strict = 0; let goals = 0;
+      CAT_KEYS.forEach((k) => {
+        const want = prioAttrs[k];
+        if (!CHAR_ORDER.includes(want)) return;
+        goals += 1;
+        const valOf = (cid) => {
+          const ch = chars.find((x) => x.charId === cid);
+          return ch && ch.gains && ch.gains.mainStats ? (Number(ch.gains.mainStats[ATTR_NAME_BY_KEY[k]]) || 0) : null;
+        };
+        const wantVal = valOf(want);
+        if (wantVal === null) return; // 未部署该角色
+        const others = chars.filter((x) => x.charId !== want).map((x) => (x.gains && x.gains.mainStats ? (Number(x.gains.mainStats[ATTR_NAME_BY_KEY[k]]) || 0) : 0));
+        // 「全场最高」按严格领先判定：该角色数值 > 其他已上场角色最大值（仅部署该角色时视为达成）；
+        // 并列只作为次级偏好（lead），尽量不让优先角色低于别人。
+        if (!others.length || wantVal > Math.max.apply(null, others)) { satisfied += 1; strict += 1; }
+        else if (wantVal >= Math.max.apply(null, others)) strict += 1;
+      });
+      return { satisfied, lead: strict, goals };
     };
 
-    // 目标相邻格：目标角色 2×2 占地的正交邻居（排除所有角色占地）。
-    const targetCellsFor = (chars) => {
-      const t = totalTarget ? chars : chars.slice(0, 1);
+    // 收尾（提交棋盘 + 状态/提示文案）：搜索与结果缓存命中共用同一段逻辑。
+    const finishAttrSolve = (best, fallbackUsed, maxStarsFound, fromCache) => {
+      if (!best || !best.st.chars.length) {
+        toast('未能求解出可放置的角色', 'warn');
+        setSolverStatus('无方案', 'warn');
+        return;
+      }
+      if (minStars > 0 && best.sat === 0) {
+        toast(`本次搜索未找到满足最低星星 ${minStars}★ 的方案（搜索中出现的最高总星为 ${maxStarsFound}★；搜索不穷尽，不代表不存在）`, 'warn');
+        setSolverStatus(`未找到满足最低星星 ${minStars}★ 的方案 · 本次搜索最高 ${maxStarsFound}★`, 'warn');
+        return;
+      }
+      const { st: finalDraft, score: finalScore, stars: finalStars, satGoals: finalSatGoals } = best;
+      const sortedUnlocked = finalDraft.unlocked.slice().sort((a, b) => a - b);
+      const charPlaced = finalDraft.chars.map((ch) => ({ charId: ch.charId, r: ch.r, c: ch.c }));
+      const placements = finalDraft.insights.map((ins) => ({ cardId: ins.cardId, r: ins.r, c: ins.c }));
+      const ok = commit((d) => {
+        d.chars = [];
+        d.insights = [];
+        d.unlocked = sortedUnlocked;
+        d.unlockPoints = finalDraft.unlockPoints;
+        charPlaced.forEach((p) => { d.chars.push({ uid: nextUid('char', d), charId: p.charId, r: p.r, c: p.c }); });
+        placements.forEach((p) => { d.insights.push({ uid: nextUid('ins', d), cardId: p.cardId, r: p.r, c: p.c, level: 1 }); });
+      });
+      if (!ok) {
+        if (fromCache) {
+          setSolverStatus(`结果缓存命中 · 当前棋盘已是该方案 · ${totalTarget ? '总和' : '一号位'}属性 ${finalScore}${perfNote()}`, 'ok');
+          toast('结果缓存命中：当前棋盘已是该求解方案', 'info');
+        } else {
+          toast('求解未生效（棋盘无变化）', 'warn');
+        }
+        return;
+      }
+      const targetLabel = totalTarget ? '总和' : '一号位';
+      const starNote = minStars > 0 ? ` · 总星 ${finalStars}★（≥${minStars}★）` : ` · 总星 ${finalStars}★`;
+      const prioNote = prioKeys.length ? ` · 属性优先 ${finalSatGoals}/${prioKeys.length}` : '';
+      const fallbackNote = fallbackUsed ? ' · 由星星求解保底' : '';
+      const cacheNote = fromCache ? ' · 结果缓存命中' : '';
+      setSolverStatus(`已部署 ${charPlaced.length} 名角色 + ${placements.length} 张心得卡 · ${targetLabel}属性 ${finalScore}${starNote}${prioNote}${fallbackNote}${cacheNote}${perfNote()}`, prioKeys.length && finalSatGoals < prioKeys.length ? 'warn' : 'ok');
+      if (prioKeys.length && finalSatGoals < prioKeys.length) {
+        toast(`求解完成：${targetLabel}会心/格挡/闪避/破招合计 ${finalScore}（属性优先仅达成 ${finalSatGoals}/${prioKeys.length}${fallbackUsed ? '，结果由星星求解保底' : ''}）`, 'warn');
+      } else {
+        toast(`求解完成：${targetLabel}会心/格挡/闪避/破招合计 ${finalScore}${fallbackUsed ? '（由星星求解保底）' : ''}`, 'success');
+      }
+    };
+
+    // 任意角色占地集合的正交邻居格（排除角色占地本身）。用于求解时把「属性优先角色」的相邻格也纳入填卡范围。
+    const adjacentCellsOf = (chars) => {
       const allFoot = new Set(chars.flatMap((ch) => footprintOf(ch)));
       const out = new Set();
-      t.forEach((ch) => {
+      chars.forEach((ch) => {
         footprintOf(ch).forEach((k) => {
           const { r, c } = cellOf(k);
           [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
@@ -2657,91 +3405,78 @@
       return charNeighborsOf(st, idx).every((ch) => !(ex[ch.charId] && ex[ch.charId].includes(catKey)));
     };
 
-    // 全部 2×2 锚点（含解锁成本）。
-    const anchors = [];
-    for (let r = 0; r <= 4; r += 1) {
-      for (let c = 0; c <= 4; c += 1) {
-        const cells = fpKeys(r, c);
-        anchors.push({ r, c, cost: unlockFootprint(baseSet, cells).cost, cells });
-      }
-    }
-    const overlaps = (a, b) => a.cells.some((k) => b.cells.includes(k));
-
-    // 生成角色布局配置（chars 为 {r,c} 列表，charId 按 CHAR_ORDER 顺序推导）。
+    // 生成角色布局配置（按「模式 + 预算 + 角色数 + 目标模式」缓存）：只生成与勾选人数 K 一致的布局，
+    // 按目标格覆盖（格数优先、特殊格次之）排序后取头部。一号位目标只统计一号位占地邻居。
+    const { g1, g2, g3 } = sortedLayouts(baseSet, SPECIAL, budget, K, totalTarget ? 'all' : 'first');
     const configs = [];
     if (!totalTarget) {
-      // 一号位：枚举角色1位置；角色2/3 取「不阻挡角色1目标格」的最小成本位（K=2/3 用于触发当前芯盒特性，如区域骑士或合锋破阵）。
-      for (const a of anchors) {
-        if (a.cost > budget) continue;
-        const t1 = new Set(targetCellsFor([{ r: a.r, c: a.c }]));
-        configs.push({ chars: [{ r: a.r, c: a.c }], cost: a.cost, tc: targetCellsFor([{ r: a.r, c: a.c }]) });
-        let b2 = null;
-        for (const b of anchors) {
-          if (b === a || overlaps(a, b) || b.cells.some((k) => t1.has(k))) continue;
-          if (a.cost + b.cost > budget) continue;
-          if (!b2 || b.cost < b2.cost || (b.cost === b2.cost && (b.r < b2.r || (b.r === b2.r && b.c < b2.c)))) b2 = b;
-        }
-        if (b2) configs.push({ chars: [{ r: a.r, c: a.c }, { r: b2.r, c: b2.c }], cost: a.cost + b2.cost, tc: targetCellsFor([{ r: a.r, c: a.c }, { r: b2.r, c: b2.c }]) });
-        let b3 = null; let c3 = null;
-        for (const b of anchors) {
-          if (b === a || overlaps(a, b) || b.cells.some((k) => t1.has(k))) continue;
-          for (const c of anchors) {
-            if (c === a || c === b || overlaps(a, c) || overlaps(b, c) || c.cells.some((k) => t1.has(k))) continue;
-            const cost = a.cost + b.cost + c.cost;
-            if (cost > budget) continue;
-            if (!b3 || b.cost + c.cost < b3.cost + c3.cost) { b3 = b; c3 = c; }
-          }
-        }
-        if (b3 && c3) configs.push({ chars: [{ r: a.r, c: a.c }, { r: b3.r, c: b3.c }, { r: c3.r, c: c3.c }], cost: a.cost + b3.cost + c3.cost, tc: targetCellsFor([{ r: a.r, c: a.c }, { r: b3.r, c: b3.c }, { r: c3.r, c: c3.c }]) });
-      }
+      if (K === 3) g3.slice(0, 400).forEach((c) => configs.push(c));
+      else if (K === 2) g2.slice(0, 120).forEach((c) => configs.push(c));
+      else g1.forEach((c) => configs.push(c));
     } else {
-      // 总和：K=3 / K=2 按目标格覆盖（格数优先、特殊格次之）排序取头部，K=1 全部保留。
-      const tcScore = (tc) => tc.length * 1000 + tc.filter((k) => SPECIAL.has(k)).length * 100;
-      const g1 = []; const g2 = []; const g3 = [];
-      for (const a of anchors) if (a.cost <= budget) g1.push({ chars: [{ r: a.r, c: a.c }], cost: a.cost, tc: targetCellsFor([{ r: a.r, c: a.c }]) });
-      for (const a of anchors) for (const b of anchors) {
-        if (a === b || overlaps(a, b)) continue;
-        const cost = a.cost + b.cost; if (cost > budget) continue;
-        g2.push({ chars: [{ r: a.r, c: a.c }, { r: b.r, c: b.c }], cost, tc: targetCellsFor([{ r: a.r, c: a.c }, { r: b.r, c: b.c }]) });
-      }
-      for (const a of anchors) for (const b of anchors) for (const c of anchors) {
-        if (a === b || b === c || a === c || overlaps(a, b) || overlaps(b, c) || overlaps(a, c)) continue;
-        const cost = a.cost + b.cost + c.cost; if (cost > budget) continue;
-        g3.push({ chars: [{ r: a.r, c: a.c }, { r: b.r, c: b.c }, { r: c.r, c: c.c }], cost, tc: targetCellsFor([{ r: a.r, c: a.c }, { r: b.r, c: b.c }, { r: c.r, c: c.c }]) });
-      }
-      g3.sort((x, y) => tcScore(y.tc) - tcScore(x.tc) || x.cost - y.cost);
-      g2.sort((x, y) => tcScore(y.tc) - tcScore(x.tc) || x.cost - y.cost);
-      g3.slice(0, 30).forEach((c) => configs.push(c));
-      g2.slice(0, 20).forEach((c) => configs.push(c));
-      g1.forEach((c) => configs.push(c));
+      if (K === 3) g3.slice(0, 36).forEach((c) => configs.push(c));
+      else if (K === 2) g2.slice(0, 24).forEach((c) => configs.push(c));
+      else g1.forEach((c) => configs.push(c));
+    }
+    if (!configs.length) {
+      toast(`未能求解：勾选的 ${K} 名上场角色无法全部部署（可解锁点数不足）`, 'warn');
+      setSolverStatus('无方案 · 勾选的上场角色无法全部部署', 'warn');
+      return;
     }
 
     const pool = {};
     avail.forEach((id) => { pool[id] = solver.candidates[id]; });
     const totalCards = avail.reduce((sum, id) => sum + solver.candidates[id], 0);
     const mk = (st) => ({ ...st, unlocked: st.unlocked.slice(), chars: st.chars.slice(), insights: st.insights.slice() });
-    const scOf = (st) => attrTotal(E.evaluate(st, DATA));
+    // 本次搜索中出现过的最高总星：只是搜索样本的最大值，不代表全局最高或已证明的上界。
+    let maxStarsFound = 0;
+    // 综合评分：① 是否满足最低星星（硬约束，搜索中途也保留满足约束的分支） ② 属性优先目标达成数 ③ 目标属性合计 ④ 总星数（越大越好）。
+    const metricsOf = (st) => {
+      const res = scoreState(st);
+      const ls = leaderStats(res);
+      const stars = res.totalStars;
+      if (stars > maxStarsFound) maxStarsFound = stars;
+      return { sat: minStars > 0 && stars < minStars ? 0 : 1, satGoals: ls.satisfied, leadGoals: ls.lead, goals: ls.goals, score: attrTotal(res), stars };
+    };
+    // cmpMetrics(a,b) < 0 表示 a 更优：满足最低星星 → 严格达成数 → 不低于对方的目标数 → 目标属性 → 总星。
+    // 与 betterThan 口径一致：满足最低星星后按「属性优先达成数 → 领先数 → 目标属性 → 总星」，
+    // 未满足最低星星时（sat=0）优先抬总星（尽量靠近最低星星），再比目标属性合计。
+    const cmpMetrics = (a, b) => {
+      if (a.sat !== b.sat) return b.sat - a.sat;
+      if (a.sat === 1) return (b.satGoals - a.satGoals) || (b.leadGoals - a.leadGoals) || (b.score - a.score) || (b.stars - a.stars);
+      return (b.stars - a.stars) || (b.score - a.score);
+    };
+    const cmpNode = (a, b) => cmpMetrics(a, b) || (a.cardId - b.cardId) || (a.cell - b.cell);
     let uidC = 0;
 
-    // 单布局求解：Phase A beam 填目标相邻格，Phase B 贪心补支援格（抬总星 → 共鸣/骑士 → 相邻卡星级）。
+    // 单布局求解：Phase A beam 填卡，Phase B 贪心补支援格（抬总星 → 共鸣/骑士 → 相邻卡星级）。
+    // 不限最低星星时 Phase A 只填「目标相邻格 + 属性优先角色相邻格」；设置了最低星星时改为在全部可放/可解锁格上做束搜索，
+    // 这样「不贴角色、但靠同行/同列联动凑星」的布局也能进入候选并按最低星星约束保留下来。
     const solveConfig = (cfg) => {
-      const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: CHAR_ORDER[i], r: a.r, c: a.c }));
-      const unlocked = new Set(baseSet);
-      let spent = 0;
-      cfg.chars.forEach((a) => {
-        const r = unlockFootprint([...unlocked], fpKeys(a.r, a.c));
-        r.unlocked.forEach((k) => unlocked.add(k));
-        spent += r.cost;
-      });
+      const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: lineup[i], r: a.r, c: a.c }));
+      const ju = jointUnlock(baseSet, cfg.chars.map((a) => fpKeys(a.r, a.c)));
+      const unlocked = new Set(ju.unlocked);
+      const spent = ju.cost;
       const rem = budget - spent;
       const unlockedArr = [...unlocked].sort((a, b) => a - b);
       const base = { ...state, unlockPoints: rem, unlocked: unlockedArr, chars, insights: [] };
-      const targetSet = new Set(cfg.tc);
+      // 填卡范围：目标相邻格 ∪ 属性优先角色的相邻格（保证优先角色的属性可以被抬起来）。
+      const fillSet = new Set(cfg.tc);
+      if (prioKeys.length) {
+        const prioChars = chars.filter((ch) => prioCharIds.has(ch.charId));
+        adjacentCellsOf(prioChars).forEach((k) => fillSet.add(k));
+      }
       const B = totalTarget ? 2 : 3;
+      const wide = minStars > 0;
+      const layers = wide ? totalCards : Math.min(fillSet.size, totalCards);
       let beam = [{ st: base, pool: { ...pool } }];
+      // Phase A 峰值快照：保留整个逐层束搜索过程中评估过的最优节点。
+      // 加卡不保证综合评分单调上升（新卡可能降星跌破最低星星，或给其他角色加成破坏「属性优先」的严格领先），
+      // 只看最后一层 beam 会丢掉更早出现的好状态；这里与 Phase B 的峰值保留对齐。
+      let peakA = null;
 
-      // Phase A：beam 填目标相邻格，最大化目标属性。
-      for (let d = 0; d < Math.min(targetSet.size, totalCards); d += 1) {
+      // Phase A：beam 填卡，按综合评分保留头部（最低星星优先保留满足约束的分支）。
+      for (let d = 0; d < layers; d += 1) {
         const cands = [];
         for (const node of beam) {
           const s = node.st;
@@ -2749,7 +3484,7 @@
           if (!types.length) continue;
           const valid = E.validInsightCells(s);
           const unlockable = s.unlockPoints > 0 ? E.unlockableCells(s) : [];
-          const cells = Array.from(new Set(valid.concat(unlockable))).filter((idx) => targetSet.has(idx));
+          const cells = Array.from(new Set(valid.concat(unlockable))).filter((idx) => wide || fillSet.has(idx));
           cells.sort((x, y) => (SPECIAL.has(y) ? 1 : 0) - (SPECIAL.has(x) ? 1 : 0) || x - y);
           for (const id of types) {
             const card = CARD_MAP.get(id);
@@ -2761,110 +3496,162 @@
               if (needsUnlock) { ch.unlocked.push(idx); ch.unlockPoints = Math.max(0, ch.unlockPoints - 1); }
               ch.insights.push({ uid: '__s' + (uidC++), cardId: id, r: Math.floor(idx / 6), c: idx % 6, level: 1 });
               const np = { ...node.pool }; np[id] -= 1;
-              const res = E.evaluate(ch, DATA);
-              cands.push({ st: ch, pool: np, score: attrTotal(res), ts: res.totalStars, prio: prioCellBonus(ch, idx), cardId: id, cell: idx });
+              const m = metricsOf(ch);
+              const cand = { st: ch, pool: np, sat: m.sat, satGoals: m.satGoals, leadGoals: m.leadGoals, score: m.score, stars: m.stars, cardId: id, cell: idx };
+              cands.push(cand);
+              if (!peakA || cmpMetrics(cand, peakA) < 0) peakA = cand;
             }
           }
         }
         if (!cands.length) break;
-        cands.sort((a, b) => b.score - a.score || b.ts - a.ts || b.prio - a.prio || a.cardId - b.cardId || a.cell - b.cell);
-        beam = cands.slice(0, B).map((c) => ({ st: c.st, pool: c.pool }));
-      }
-      let core = beam[0];
-      for (const n of beam) if (scOf(n.st) > scOf(core.st)) core = n;
-      let best = { st: mk(core.st), pool: { ...core.pool }, score: scOf(core.st) };
-
-      // Phase B：贪心补支援格，优先抬总星（目标属性相同则取总星更高者）。
-      // 四属性合计随加卡单调不减，故最后返回填满的 node（比 best 更满、属性不更低），
-      // 把剩余可解锁格与卡都用满，避免留下「可解锁却不放置」的空格。
-      let node = { st: mk(best.st), pool: { ...best.pool }, score: best.score };
-      let guard = 0;
-      while (guard < totalCards) {
-        guard += 1;
-        const s = node.st;
-        const types = Object.keys(node.pool).map(Number).filter((id) => node.pool[id] > 0);
-        if (!types.length) break;
-        const valid = E.validInsightCells(s);
-        const unlockable = s.unlockPoints > 0 ? E.unlockableCells(s) : [];
-        const cells = Array.from(new Set(valid.concat(unlockable)));
-        cells.sort((x, y) => (SPECIAL.has(y) ? 1 : 0) - (SPECIAL.has(x) ? 1 : 0) || x - y);
-        let bc = null;
-        for (const id of types) {
-          const card = CARD_MAP.get(id);
-          for (const idx of cells) {
-            if (!cellAllowed(s, idx, card)) continue;
-            const needsUnlock = !valid.includes(idx);
-            if (needsUnlock && s.unlockPoints <= 0) continue;
-            const ch = mk(s);
-            if (needsUnlock) { ch.unlocked.push(idx); ch.unlockPoints = Math.max(0, ch.unlockPoints - 1); }
-            ch.insights.push({ uid: '__s' + (uidC++), cardId: id, r: Math.floor(idx / 6), c: idx % 6, level: 1 });
-            const np = { ...node.pool }; np[id] -= 1;
-            const res = E.evaluate(ch, DATA);
-            const cand = { st: ch, pool: np, score: attrTotal(res), ts: res.totalStars, prio: prioCellBonus(ch, idx), cardId: id, cell: idx };
-            if (!bc || cand.score > bc.score ||
-                (cand.score === bc.score && cand.ts > bc.ts) ||
-                (cand.score === bc.score && cand.ts === bc.ts && cand.prio > bc.prio) ||
-                (cand.score === bc.score && cand.ts === bc.ts && cand.prio === bc.prio && cand.cardId < bc.cardId)) bc = cand;
-          }
+        // 束搜索去重：同一状态（已放卡集合 + 已解锁格 + 剩余点数）经不同顺序到达会产生重复节点，
+        // 合并它们，避免束宽被重复状态占据、漏掉不同方向的分支。
+        const stateSig = (st) => {
+          const ins = st.insights.map((x) => (x.cardId * 100 + x.r * 6 + x.c)).sort((a, b) => a - b).join(',');
+          const unl = st.unlocked.slice().sort((a, b) => a - b).join(',');
+          return `${ins}|${unl}|${st.unlockPoints}`;
+        };
+        const seen = new Set();
+        const uniq = [];
+        for (const c of cands) {
+          const sig = stateSig(c.st);
+          if (seen.has(sig)) continue;
+          seen.add(sig);
+          uniq.push(c);
         }
-        if (!bc) break;
-        node = { st: bc.st, pool: bc.pool, score: bc.score };
-        if (bc.score > best.score) best = { st: bc.st, pool: bc.pool, score: bc.score };
+        uniq.sort(cmpNode);
+        beam = uniq.slice(0, B).map((c) => ({ st: c.st, pool: c.pool }));
       }
-      // best 是本条贪心路径上的目标属性峰值；若走到最后仍不劣于峰值（四属性持平），
-      // 返回更满的 node 用尽剩余格与卡，否则返回峰值避免“相邻没有心得卡”类负面联动被覆盖。
-      return node.score >= best.score ? node : best;
+      // Phase B 的起点：Phase A 的跨层峰值状态，以及最后一层 beam 的最优状态（两者可能不同，去重后都跑一遍贪心补卡）。
+      const starts = [];
+      if (peakA) starts.push({ st: peakA.st, pool: peakA.pool });
+      if (beam.length) {
+        let bn = beam[0];
+        let bm = metricsOf(bn.st);
+        for (const n of beam) {
+          const m = metricsOf(n.st);
+          if (cmpMetrics(m, bm) < 0) { bn = n; bm = m; }
+        }
+        if (!peakA || bn.st !== peakA.st) starts.push(bn);
+      }
+      if (!starts.length) starts.push({ st: base, pool: { ...pool } });
+      const core = starts[0];
+      const coreM = metricsOf(core.st);
+      let best = { st: mk(core.st), pool: { ...core.pool }, sat: coreM.sat, satGoals: coreM.satGoals, leadGoals: coreM.leadGoals, score: coreM.score, stars: coreM.stars };
+
+      // Phase B：贪心补支援格，按综合评分取最优；若加卡会破坏属性优先目标或降星跌破最低星星，则保留峰值方案。
+      for (const start of starts) {
+        let node = { st: mk(start.st), pool: { ...start.pool } };
+        let guard = 0;
+        while (guard < totalCards) {
+          guard += 1;
+          const s = node.st;
+          const types = Object.keys(node.pool).map(Number).filter((id) => node.pool[id] > 0);
+          if (!types.length) break;
+          const valid = E.validInsightCells(s);
+          const unlockable = s.unlockPoints > 0 ? E.unlockableCells(s) : [];
+          const cells = Array.from(new Set(valid.concat(unlockable)));
+          cells.sort((x, y) => (SPECIAL.has(y) ? 1 : 0) - (SPECIAL.has(x) ? 1 : 0) || x - y);
+          let bc = null;
+          for (const id of types) {
+            const card = CARD_MAP.get(id);
+            for (const idx of cells) {
+              if (!cellAllowed(s, idx, card)) continue;
+              const needsUnlock = !valid.includes(idx);
+              if (needsUnlock && s.unlockPoints <= 0) continue;
+              const ch = mk(s);
+              if (needsUnlock) { ch.unlocked.push(idx); ch.unlockPoints = Math.max(0, ch.unlockPoints - 1); }
+              ch.insights.push({ uid: '__s' + (uidC++), cardId: id, r: Math.floor(idx / 6), c: idx % 6, level: 1 });
+              const np = { ...node.pool }; np[id] -= 1;
+              const m = metricsOf(ch);
+              const cand = { st: ch, pool: np, sat: m.sat, satGoals: m.satGoals, leadGoals: m.leadGoals, score: m.score, stars: m.stars, cardId: id, cell: idx };
+              if (!bc || cmpNode(cand, bc) < 0) bc = cand;
+            }
+          }
+          if (!bc) break;
+          node = { st: bc.st, pool: bc.pool };
+          if (cmpMetrics(bc, best) < 0) best = { st: bc.st, pool: bc.pool, sat: bc.sat, satGoals: bc.satGoals, leadGoals: bc.leadGoals, score: bc.score, stars: bc.stars };
+        }
+      }
+      return best;
     };
 
-    // 横向比较所有布局：先满足「最低星星」，再取目标属性最高；未满足时取可达最高星。
+    // 横向比较两个候选：先满足「最低星星」，再优先达成更多「属性优先」目标，再取目标属性最高，最后比总星。
+    const betterThan = (cand, cur) => {
+      if (!cur) return true;
+      if (cand.sat !== cur.sat) return cand.sat > cur.sat;
+      if (cand.sat === 1) {
+        return (cand.satGoals > cur.satGoals) ||
+          (cand.satGoals === cur.satGoals && (cand.leadGoals > cur.leadGoals ||
+            (cand.leadGoals === cur.leadGoals && (cand.score > cur.score || (cand.score === cur.score && cand.stars > cur.stars)))));
+      }
+      return cand.stars > cur.stars || (cand.stars === cur.stars && cand.score > cur.score);
+    };
+
+    let fallbackUsed = false;
     let best = null;
-    let maxStarsSeen = 0;
-    for (const cfg of configs) {
-      const r = solveConfig(cfg);
-      const stars = E.evaluate(r.st, DATA).totalStars;
-      if (stars > maxStarsSeen) maxStarsSeen = stars;
-      const sat = stars >= minStars ? 1 : 0;
-      const cand = { st: r.st, pool: r.pool, score: r.score, stars, sat };
-      if (!best) { best = cand; continue; }
-      let better = false;
-      if (cand.sat !== best.sat) better = cand.sat > best.sat;
-      else if (cand.sat === 1) better = cand.score > best.score || (cand.score === best.score && cand.stars > best.stars);
-      else better = cand.stars > best.stars || (cand.stars === best.stars && cand.score > best.score);
-      if (better) best = cand;
-    }
 
-    if (!best || !best.st.chars.length) {
-      toast('未能求解出可放置的角色', 'warn');
-      setSolverStatus('无方案', 'warn');
+    // 结果缓存：同一组求解输入重复点击时直接复用上次方案，不再重新搜索。
+    const planKey = planSignature('attr', avail);
+    const cachedPlan = planCacheGet(planKey);
+    if (cachedPlan) {
+      finishAttrSolve(cachedPlan.best, cachedPlan.fallbackUsed, cachedPlan.maxStarsFound, true);
       return;
     }
 
-    if (minStars > 0 && best.sat === 0) {
-      toast(`无法达到最低星星 ${minStars}★（当前候选与点数最高可达 ${maxStarsSeen}★）`, 'warn');
-      setSolverStatus(`最低星星 ${minStars}★ 未满足 · 最高可达 ${maxStarsSeen}★`, 'warn');
-      return;
+    // 精确穷举：候选卡数极少（≤3 张）且预算较小时，属性束搜索（束宽 2~3）无法保证最优（正是 207→210 次优的关键），
+    // 这里对全部可负担布局做逐卡 DFS 穷举（去重），用与下面完全一致的评分标准选出确定最优。
+    const EXACT_MAX_CARDS = 3;
+    const EXACT_MAX_BUDGET = 5;
+    if (totalCards >= 1 && totalCards <= EXACT_MAX_CARDS && budget <= EXACT_MAX_BUDGET) {
+      const NODE_CAP = 200000;
+      let exactBest = null;
+      let exactAborted = false;
+      await processWithYield(configs, (cfg) => {
+        if (exactAborted) return;
+        const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: lineup[i], r: a.r, c: a.c }));
+        const ju = jointUnlock(baseSet, cfg.chars.map((a) => fpKeys(a.r, a.c)));
+        const unlockedArr = [...new Set(ju.unlocked)].sort((a, b) => a - b);
+        const base = { ...state, unlockPoints: budget - ju.cost, unlocked: unlockedArr, chars, insights: [] };
+        const res = exactFill(base, pool, totalCards, cellAllowed, metricsOf, (a, b) => cmpMetrics(a, b) < 0, NODE_CAP);
+        if (res.aborted) { exactAborted = true; return; }
+        if (res.best) {
+          const m = res.best.m;
+          const cand = { st: res.best.st, pool: null, sat: m.sat, satGoals: m.satGoals, leadGoals: m.leadGoals, score: m.score, stars: m.stars };
+          if (betterThan(cand, exactBest)) exactBest = cand;
+        }
+      }, (done, total) => {
+        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局`, '');
+      });
+      if (!exactAborted && exactBest) best = exactBest;
     }
 
-    const { st: finalDraft, score: finalScore, stars: finalStars } = best;
-    const sortedUnlocked = finalDraft.unlocked.slice().sort((a, b) => a - b);
-    const charPlaced = finalDraft.chars.map((ch) => ({ charId: ch.charId, r: ch.r, c: ch.c }));
-    const placements = finalDraft.insights.map((ins) => ({ cardId: ins.cardId, r: ins.r, c: ins.c }));
-    const ok = commit((d) => {
-      d.chars = [];
-      d.insights = [];
-      d.unlocked = sortedUnlocked;
-      d.unlockPoints = finalDraft.unlockPoints;
-      charPlaced.forEach((p) => { d.chars.push({ uid: nextUid('char', d), charId: p.charId, r: p.r, c: p.c }); });
-      placements.forEach((p) => { d.insights.push({ uid: nextUid('ins', d), cardId: p.cardId, r: p.r, c: p.c, level: 1 }); });
-    });
-    if (!ok) {
-      toast('求解未生效（棋盘无变化）', 'warn');
-      return;
+    if (!best) {
+      await processWithYield(configs, (cfg) => {
+        const r = solveConfig(cfg);
+        const cand = { st: r.st, pool: r.pool, satGoals: r.satGoals, leadGoals: r.leadGoals, score: r.score, stars: r.stars, sat: r.sat };
+        if (betterThan(cand, best)) best = cand;
+      }, (done, total) => {
+        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局`, '');
+      });
+
+      // 保底按需触发：仅在还没有可部署方案，或设置了最低星星约束时才跑一次星星求解并取更优者。
+      // 设了最低星星时，属性搜索的最优可能在「星星」这一首要比较项上仍低于星星求解能找到的方案
+      // （例如只满足了下限却没拿到更高星），因此保留保底；minStars=0 且已有方案时硬约束已满足，跳过可省下约一半属性求解耗时。
+      if (!best || minStars > 0) {
+        const starBest = await computeStarPlan(avail, lineup, (done, total) => {
+          setSolverStatus(`星星求解保底中… 已评估 ${done}/${total} 个布局`, '');
+        });
+        if (starBest) {
+          const m = metricsOf(starBest.st);
+          const cand = { st: starBest.st, pool: null, sat: m.sat, satGoals: m.satGoals, leadGoals: m.leadGoals, score: m.score, stars: m.stars };
+          if (betterThan(cand, best)) { best = cand; fallbackUsed = true; }
+        }
+      }
     }
-    const targetLabel = totalTarget ? '总和' : '一号位';
-    const starNote = minStars > 0 ? ` · 总星 ${finalStars}★（≥${minStars}★）` : ` · 总星 ${finalStars}★`;
-    setSolverStatus(`已部署 ${charPlaced.length} 名角色 + ${placements.length} 张心得卡 · ${targetLabel}属性 ${finalScore}${starNote}`, 'ok');
-    toast(`求解完成：${targetLabel}会心/格挡/闪避/破招合计 ${finalScore}`, 'success');
+
+    planCacheSet(planKey, { best, fallbackUsed, maxStarsFound });
+    finishAttrSolve(best, fallbackUsed, maxStarsFound, false);
   }
 
   /** 重置（心得卡）：只清空场上已放置的心得卡，角色、格子与候选区都保持不变。 */
@@ -3061,12 +3848,45 @@
     solverTarget.addEventListener('change', () => setSolverTarget(solverTarget.value));
     solverMinStars.addEventListener('change', () => setSolverMinStars(solverMinStars.value));
     solverMinStars.addEventListener('input', () => { solverMinStars.value = solverMinStars.value.replace(/[^0-9]/g, ''); });
-    solverPrioChar.addEventListener('change', () => setSolverPrioChar(solverPrioChar.value));
+    solverPrioAttrs.addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-prio-attr]');
+      if (!sel) return;
+      setSolverPrioAttr(sel.dataset.prioAttr, sel.value);
+    });
+    solverLineup.addEventListener('change', (e) => {
+      const cb = e.target.closest('[data-lineup-char]');
+      if (!cb) return;
+      setSolverLineup(cb.dataset.lineupChar, cb.checked);
+    });
     solverExclude.addEventListener('change', (e) => {
       const cb = e.target.closest('[data-exclude-char][data-exclude-cat]');
       if (!cb) return;
       toggleExclude(cb.dataset.excludeChar, cb.dataset.excludeCat, cb.checked);
     });
+
+    /* 导入心得卡（AI 识别结果） */
+    const btnImport = $('btnImport');
+    if (btnImport) btnImport.addEventListener('click', openImport);
+    if (importModal) {
+      importModal.addEventListener('click', (e) => {
+        if (e.target.closest('[data-import-close]')) closeImport();
+      });
+    }
+    const importCopyBtn = $('importCopyPrompt');
+    if (importCopyBtn) importCopyBtn.addEventListener('click', copyImportPrompt);
+    if (importInput) importInput.addEventListener('input', renderImportPreview);
+    if (importApply) importApply.addEventListener('click', applyImport);
+    const importClearBtn = $('importClear');
+    if (importClearBtn) importClearBtn.addEventListener('click', () => {
+      importInput.value = '';
+      renderImportPreview();
+      try { importInput.focus({ preventScroll: true }); } catch (e) { /* ignore */ }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !importModal || importModal.hidden) return;
+      e.preventDefault(); e.stopPropagation();
+      closeImport();
+    }, true);
 
     /* 悬浮预览：棋盘上的心得卡 / 卡库中的心得卡 */
     window.addEventListener('pointerover', handleHoverOver);
@@ -3158,7 +3978,10 @@
     getSolver: () => solver,
     addCandidate: candidateAdd,
     addCardsToCandidates,
-    addCharacterAttrs,
+    parseImportText,
+    openImport,
+    closeImport,
+    applyImport,
     toast,
     solve: runSolver,
     solveAttr: runAttrSolver,
@@ -3167,7 +3990,11 @@
     renderSolver,
     setSolverTarget,
     setSolverMinStars,
-    setSolverPrioChar,
+    setSolverPrioAttr,
+    setSolverLineup,
+    getPerf: () => perf,
+    resetPerf,
+    clearSolverCaches,
     engine: E,
     data: DATA,
   };

@@ -16,6 +16,9 @@
   const MAX_CHARS = 3;
   const MAX_UNLOCK_POINTS = 99;
   const SPECIAL_CARD_STARS = 4;
+  // 新版游戏规则（2026-12-28 截图核对）：每张心得卡摆放到芯盒中即刻获得的基础星级，默认 +1★。
+  // 卡牌数据可用 placeStar 覆盖，缺省取 PLACE_STAR_DEFAULT。
+  const PLACE_STAR_DEFAULT = 1;
   // 区域联动：角色 2×2 占地覆盖特殊格时，该角色获得 20%「驻场增伤」。
   // 这是独立的增伤乘区，不再放大意志 / 逻辑 / 感知，也不参与心得卡星级判定。
   const GARRISON_PCT = 20;
@@ -242,10 +245,12 @@
   const round2 = (v) => Math.round(v * 100) / 100;
 
   /**
-   * 单张心得卡在指定等级、指定最终星级下的「相邻角色获得」。
-   *  固定主属性 = 等级基础值(0★) + 星级 × 每★增加
+   * 单张心得卡在指定等级、指定「星级基数」下的「相邻角色获得」。
+   *  固定主属性 = 等级基础值(0★) + 星级基数 × 每★增加
    *  百分比词条 = 等级对应档位（不随星级变化）
    *  特性 = 卡面特性名称 / 简述 / 触发时机（无数值，仅展示）
+   *  @param {number} stars 星级基数：已放置卡传入「全局总星级」（不是该卡自身星级，也不受该卡稀有度上限限制）；
+   *                        卡库预览可传 0。
    */
   function cardGainAt(card, level, stars) {
     if (!card || !Array.isArray(card.levels) || card.levels.length === 0) return null;
@@ -576,6 +581,18 @@
         return Math.abs(r - ins.r) + Math.abs(c - ins.c) === 1;
       });
     const adjChars = (ins) => effectiveChars.filter((ch) => isAdjacentToFootprint(ins, ch));
+    // 周围8格：以目标格为中心的 3×3 区域（含斜对角，不含目标格自身所在的心得卡）。
+    const ring8Ins = (ins) =>
+      insights.filter((other) => other.uid !== ins.uid && Math.abs(other.r - ins.r) <= 1 && Math.abs(other.c - ins.c) <= 1);
+    const ring8Tag = (ins, tag) => ring8Ins(ins).filter((other) => other.tag === tag);
+    // 周围8格内的角色：角色 2×2 占地中任意一格落在目标格的 8 邻域内。
+    const isWithin8OfFootprint = (ins, ch) =>
+      ch.footprint.some((k) => {
+        const r = Math.floor(k / COLS);
+        const c = k % COLS;
+        return Math.abs(r - ins.r) <= 1 && Math.abs(c - ins.c) <= 1;
+      });
+    const ring8Chars = (ins) => effectiveChars.filter((ch) => isWithin8OfFootprint(ins, ch));
     const rowChars = (ins) => effectiveChars.filter((ch) => ch.r <= ins.r && ins.r <= ch.r + 1);
     const colChars = (ins) => effectiveChars.filter((ch) => ch.c <= ins.c && ins.c <= ch.c + 1);
     const maxAttr = (list, attr) => list.reduce((m, item) => Math.max(m, item.attrs[attr]), 0);
@@ -591,6 +608,9 @@
       rowOtherTag,
       colOtherTag,
       adjChars,
+      ring8Ins,
+      ring8Tag,
+      ring8Chars,
       rowChars,
       colChars,
       maxAttr,
@@ -746,13 +766,14 @@
       },
 
       // ───────── 紫色 · 上限 25★ ─────────
+      // 抱头蹲防（新版截图）：本卡及相邻格挡卡★+2；相邻角色逻辑不低于400时本卡及相邻格挡卡再★+3。
       93101(ins) {
         const targets = adjTag(ins, '格挡');
-        h.self(ins, 3, '本卡');
-        targets.forEach((t) => h.to(t, 3, '相邻「抱头蹲防」'));
-        if (maxAttr(adjChars(ins), 'logic') >= 480) {
-          h.self(ins, 1, '相邻最高逻辑≥480');
-          targets.forEach((t) => h.to(t, 1, '相邻「抱头蹲防」·逻辑≥480'));
+        h.self(ins, 2, '本卡');
+        targets.forEach((t) => h.to(t, 2, '相邻「抱头蹲防」'));
+        if (maxAttr(adjChars(ins), 'logic') >= 400) {
+          h.self(ins, 3, '相邻最高逻辑≥400');
+          targets.forEach((t) => h.to(t, 3, '相邻「抱头蹲防」·逻辑≥400'));
         }
       },
       93102(ins) {
@@ -766,15 +787,17 @@
           .filter((t) => t.tag === '格挡')
           .forEach((t) => h.to(t, 3, '同列「同社情」'));
       },
+      // 钓鱼（新版截图）：相邻无格挡卡本卡★+4；相邻角色最高意志每满350本卡★+1。
       93104(ins) {
-        if (adjTag(ins, '格挡').length === 0) h.self(ins, 6, '相邻没有格挡');
-        const n = floorDiv(maxAttr(adjChars(ins), 'will'), 150);
-        if (n > 0) h.self(ins, n, `相邻最高意志每满150（×${n}）`);
+        if (adjTag(ins, '格挡').length === 0) h.self(ins, 4, '相邻没有格挡');
+        const n = floorDiv(maxAttr(adjChars(ins), 'will'), 350);
+        if (n > 0) h.self(ins, n, `相邻最高意志每满350（×${n}）`);
       },
+      // 提前待机（新版截图）：相邻有角色本卡★+4；相邻角色最高逻辑每满300本卡★+1。
       93105(ins) {
-        if (adjChars(ins).length > 0) h.self(ins, 5, '相邻有角色');
-        const n = floorDiv(maxAttr(adjChars(ins), 'logic'), 150);
-        if (n > 0) h.self(ins, n, `相邻最高逻辑每满150（×${n}）`);
+        if (adjChars(ins).length > 0) h.self(ins, 4, '相邻有角色');
+        const n = floorDiv(maxAttr(adjChars(ins), 'logic'), 300);
+        if (n > 0) h.self(ins, n, `相邻最高逻辑每满300（×${n}）`);
       },
       93201(ins) {
         const row = rowIns(ins);
@@ -790,11 +813,17 @@
             .forEach((t) => h.to(t, 1, '同行闪避「掌控节奏」·逻辑≥480'));
         }
       },
+      // 连吃带拿（新版截图）：周围8格有闪避卡时，本卡及周围8格心得卡★+2；
+      // 本卡★+2，全队总感知每满700再★+1。
       93203(ins) {
-        if (adjTag(ins, '闪避').length > 0) {
-          h.self(ins, 2, '周围有闪避');
-          adjIns(ins).forEach((t) => h.to(t, 2, '周围「连吃带拿」'));
+        const around = ring8Ins(ins);
+        if (ring8Tag(ins, '闪避').length > 0) {
+          h.self(ins, 2, '周围8格有闪避');
+          around.forEach((t) => h.to(t, 2, '周围8格「连吃带拿」'));
         }
+        h.self(ins, 2, '本卡');
+        const k = floorDiv(team.perception, 700);
+        if (k > 0) h.self(ins, k, `全队总感知每满700（×${k}）`);
       },
       93204(ins) {
         const targets = adjIns(ins);
@@ -803,14 +832,13 @@
           h.to(targets[0], 4, '相邻「小巧思」');
         }
       },
+      // 贴贴（新版截图）：相邻1名角色本卡★+3，至少2名时★+8；相邻角色最高感知每满400本卡★+1。
       93205(ins) {
         const n = adjChars(ins).length;
         if (n === 1) h.self(ins, 3, '相邻恰好1名角色');
-        if (n >= 2) {
-          h.self(ins, 8, '相邻至少两名角色');
-          const k = floorDiv(maxAttr(adjChars(ins), 'perception'), 150);
-          if (k > 0) h.self(ins, k, `相邻最高感知每满150（×${k}）`);
-        }
+        if (n >= 2) h.self(ins, 8, '相邻至少两名角色');
+        const k = floorDiv(maxAttr(adjChars(ins), 'perception'), 400);
+        if (k > 0) h.self(ins, k, `相邻最高感知每满400（×${k}）`);
       },
       93206(ins) {
         if (adjTag(ins, '闪避').length > 0) h.self(ins, 5, '相邻有闪避');
@@ -825,10 +853,12 @@
           if (col.length > 1) h.self(ins, 2, '同列有其他会心');
         }
       },
+      // 高能时刻（新版截图）：相邻有角色时本卡及周围8格心得卡★+2；
+      // 相邻角色意志不低于480时本卡及相邻（上下左右）心得卡★+1。
       93302(ins) {
         if (adjChars(ins).length > 0) {
           h.self(ins, 2, '相邻有角色');
-          adjIns(ins).forEach((t) => h.to(t, 2, '周围「高能时刻」'));
+          ring8Ins(ins).forEach((t) => h.to(t, 2, '周围8格「高能时刻」'));
         }
         if (maxAttr(adjChars(ins), 'will') >= 480) {
           h.self(ins, 1, '相邻最高意志≥480');
@@ -841,11 +871,13 @@
           row.forEach((t) => h.to(t, 3, '同行至少3张会心'));
         }
       },
+      // 联动（新版截图）：周围8格有会心卡时本卡及周围8格心得卡★+3；相邻有角色本卡★+2。
       93304(ins) {
-        if (adjTag(ins, '会心').length > 0) {
-          h.self(ins, 2, '周围有会心');
-          adjIns(ins).forEach((t) => h.to(t, 2, '周围「联动」'));
+        if (ring8Tag(ins, '会心').length > 0) {
+          h.self(ins, 3, '周围8格有会心');
+          ring8Ins(ins).forEach((t) => h.to(t, 3, '周围8格「联动」'));
         }
+        if (adjChars(ins).length > 0) h.self(ins, 2, '相邻有角色');
       },
       93305(ins) {
         h.self(ins, 3, '本卡');
@@ -853,11 +885,17 @@
           .filter((t) => t.uid !== ins.uid && t.tag === '会心')
           .forEach((t) => h.to(t, 3, '同行「先手必胜」'));
       },
+      // 暴言（新版截图）：本卡★+2，每相邻1张心得卡再★+2；
+      // 相邻角色最高逻辑每满350时本卡及相邻破招卡★+1。
       93401(ins) {
-        const targets = adjIns(ins).filter((t) => t.tag !== '破招');
-        if (targets.length > 0) h.self(ins, targets.length * 3, `相邻非破招（×${targets.length}）`);
-        const n = floorDiv(maxAttr(adjChars(ins), 'logic'), 400);
-        if (n > 0) targets.forEach((t) => h.to(t, n, `相邻「暴言」·逻辑每满400（×${n}）`));
+        h.self(ins, 2, '本卡');
+        const adj = adjIns(ins);
+        if (adj.length > 0) h.self(ins, adj.length * 2, `每相邻1张心得卡（×${adj.length}）`);
+        const n = floorDiv(maxAttr(adjChars(ins), 'logic'), 350);
+        if (n > 0) {
+          h.self(ins, n, `相邻最高逻辑每满350（×${n}）`);
+          adjTag(ins, '破招').forEach((t) => h.to(t, n, `相邻破招「暴言」·逻辑每满350（×${n}）`));
+        }
       },
       93402(ins) {
         h.self(ins, 2, '本卡');
@@ -865,29 +903,31 @@
           .filter((t) => t.uid !== ins.uid)
           .forEach((t) => h.to(t, 2, '同列「中门对狙」'));
       },
+      // 鲸落（新版截图）：本卡及周围8格心得卡★+2；
+      // 相邻角色最高感知每满500时本卡及周围8格破招卡★+1。
       93403(ins) {
-        if (adjChars(ins).length > 0) {
-          h.self(ins, 2, '相邻有角色');
-          adjIns(ins).forEach((t) => h.to(t, 2, '周围「鲸落」'));
-        }
-        if (maxAttr(adjChars(ins), 'logic') >= 480) {
-          adjIns(ins)
-            .filter((t) => t.tag !== '破招')
-            .forEach((t) => h.to(t, 1, '周围非破招「鲸落」·逻辑≥480'));
+        h.self(ins, 2, '本卡');
+        ring8Ins(ins).forEach((t) => h.to(t, 2, '周围8格「鲸落」'));
+        const n = floorDiv(maxAttr(adjChars(ins), 'perception'), 500);
+        if (n > 0) {
+          h.self(ins, n, `相邻最高感知每满500（×${n}）`);
+          ring8Tag(ins, '破招').forEach((t) => h.to(t, n, `周围8格破招「鲸落」·感知每满500（×${n}）`));
         }
       },
       93404(ins) {
         const col = colIns(ins);
         if (col.length === 2) col.forEach((t) => h.to(t, 4, '同列恰好2张心得卡'));
       },
+      // 年功序列（新版截图）：相邻有角色时全盘破招卡★+1；
+      // 全队感知达到600时全盘心得卡★+1；达到1500时全盘心得卡再★+1。
       93405(ins) {
         if (adjChars(ins).length > 0) {
           insights
             .filter((t) => t.tag === '破招')
             .forEach((t) => h.to(t, 1, '全盘破招「年功序列」'));
         }
-        const n = floorDiv(team.perception, 600);
-        if (n > 0) insights.forEach((t) => h.to(t, n, `全队总感知每满600（×${n}）`));
+        if (team.perception >= 600) insights.forEach((t) => h.to(t, 1, '全队感知≥600「年功序列」'));
+        if (team.perception >= 1500) insights.forEach((t) => h.to(t, 1, '全队感知≥1500「年功序列」'));
       },
 
       // ───────── 橙色 · 上限 30★ ─────────
@@ -896,45 +936,53 @@
         const n = floorDiv(maxAttr(adjChars(ins), 'will'), 300);
         if (n > 0) rowIns(ins).forEach((t) => h.to(t, n, `同行「那咋了」·意志每满300（×${n}）`));
       },
+      // 受击反馈：本卡和周围8格内的格挡心得卡各★+5；
+      // 相邻角色最高逻辑每满300，本卡和周围8格内的格挡心得卡各再★+1。
       94102(ins) {
         h.self(ins, 5, '本卡');
-        adjTag(ins, '格挡').forEach((t) => h.to(t, 5, '周围格挡「受击反馈」'));
+        ring8Tag(ins, '格挡').forEach((t) => h.to(t, 5, '周围8格格挡「受击反馈」'));
         const n = floorDiv(maxAttr(adjChars(ins), 'logic'), 300);
         if (n > 0) {
           h.self(ins, n, `相邻最高逻辑每满300（×${n}）`);
-          adjTag(ins, '格挡').forEach((t) => h.to(t, n, `周围格挡「受击反馈」·逻辑每满300（×${n}）`));
+          ring8Tag(ins, '格挡').forEach((t) => h.to(t, n, `周围8格格挡「受击反馈」·逻辑每满300（×${n}）`));
         }
       },
+      // 闪闪发光：本卡和周围8格内的心得卡各★+4；周围8格内有其他闪避心得卡时，
+      // 该范围内角色最高感知每满150，本卡和周围8格内的心得卡各再★+1。
       94201(ins) {
         h.self(ins, 4, '本卡');
-        adjIns(ins).forEach((t) => h.to(t, 4, '周围「闪闪发光」'));
-        if (adjTag(ins, '闪避').length > 0) {
-          const n = floorDiv(maxAttr(adjChars(ins), 'perception'), 150);
+        ring8Ins(ins).forEach((t) => h.to(t, 4, '周围8格「闪闪发光」'));
+        if (ring8Tag(ins, '闪避').length > 0) {
+          const n = floorDiv(maxAttr(ring8Chars(ins), 'perception'), 150);
           if (n > 0) {
-            h.self(ins, n, `周围有闪避·最高感知每满150（×${n}）`);
-            adjIns(ins).forEach((t) => h.to(t, n, `周围「闪闪发光」·感知每满150（×${n}）`));
+            h.self(ins, n, `周围8格有闪避·范围内最高感知每满150（×${n}）`);
+            ring8Ins(ins).forEach((t) => h.to(t, n, `周围8格「闪闪发光」·感知每满150（×${n}）`));
           }
         }
       },
+      // 加厚钢板：相邻没有其他心得卡时本卡★+12；相邻恰好一张其他心得卡时本卡★+10；
+      // 相邻没有其他心得卡时，周围8格内角色最高逻辑每满150，本卡再★+2。
       94202(ins) {
         const count = adjIns(ins).length;
         if (count === 0) {
           h.self(ins, 12, '相邻没有其他心得卡');
-          const n = floorDiv(maxAttr(adjChars(ins), 'logic'), 150);
-          if (n > 0) h.self(ins, n * 2, `相邻无其他·最高逻辑每满150（×${n}）`);
+          const n = floorDiv(maxAttr(ring8Chars(ins), 'logic'), 150);
+          if (n > 0) h.self(ins, n * 2, `相邻无其他·周围8格最高逻辑每满150（×${n}）`);
         } else if (count === 1) {
           h.self(ins, 10, '相邻恰好1张心得卡');
         }
       },
+      // 热血组合技：周围8格内有破招心得卡时，本卡和周围8格内的会心、破招心得卡各★+5；
+      // 周围8格内角色最高意志每满200，本卡★+2。
       94301(ins) {
-        if (adjTag(ins, '破招').length > 0) {
-          h.self(ins, 5, '周围有破招');
-          adjIns(ins)
+        if (ring8Tag(ins, '破招').length > 0) {
+          h.self(ins, 5, '周围8格有破招');
+          ring8Ins(ins)
             .filter((t) => t.tag === '会心' || t.tag === '破招')
-            .forEach((t) => h.to(t, 5, '周围「热血组合技」'));
+            .forEach((t) => h.to(t, 5, '周围8格「热血组合技」'));
         }
-        const n = floorDiv(maxAttr(adjChars(ins), 'will'), 200);
-        if (n > 0) h.self(ins, n * 2, `周围最高意志每满200（×${n}）`);
+        const n = floorDiv(maxAttr(ring8Chars(ins), 'will'), 200);
+        if (n > 0) h.self(ins, n * 2, `周围8格最高意志每满200（×${n}）`);
       },
       94302(ins) {
         const row = rowIns(ins);
@@ -959,6 +1007,9 @@
 
     // 3) 逐张心得卡执行自身条目，并把加成写给目标卡。
     insights.forEach((ins) => {
+      // 3a) 新版游戏规则：摆放到芯盒中即刻获得基础星级（默认 +1★），所有卡牌都有。
+      const placeStar = Number.isFinite(Number(ins.card.placeStar)) ? Number(ins.card.placeStar) : PLACE_STAR_DEFAULT;
+      add(ins.uid, placeStar, '摆放到芯盒中', 'effect');
       const handler = HANDLERS[ins.cardId];
       if (handler) handler(ins);
     });
@@ -1192,7 +1243,7 @@
       effectiveChars.map((ch) => [ch.uid, { sources: [], mainStats: {}, attrs: [], byAttr: {} }])
     );
     evaluatedInsights.forEach((ins) => {
-      ins.gain = cardGainAt(ins.card, ins.level, ins.stars);
+      ins.gain = cardGainAt(ins.card, ins.level, totalStars);
       ins.adjacentChars = effectiveChars.filter((ch) => isAdjacentInsightToChar(ins, ch)).map((ch) => ch.uid);
       if (!ins.gain) return;
       ins.adjacentChars.forEach((uid) => {

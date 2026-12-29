@@ -2,6 +2,7 @@
    赛博斗蛐蛐 · 单回合推演 & 蒙特卡洛模拟
    - 纯函数引擎（Node 可直接 require）与页面 UI 一体
    - 参考 util/battle_sim.py 的克制链、触发判定顺序、伤害与连携值规则
+   - 四项属性的触发概率由「属性值」与全局「概率系数」共同换算
    ========================================================================== */
 (function (root, factory) {
   const api = factory();
@@ -21,7 +22,7 @@
   const SIDE_META = { A: { label: '我方', badge: 'A', tone: 'a' }, B: { label: '敌方', badge: 'B', tone: 'b' } };
 
   const ATTR_MIN = 0, ATTR_MAX = 9999;
-  const RATE_MIN = 0, RATE_MAX = 100;
+  const COEF_DEFAULT = 300, COEF_MIN = 0, COEF_MAX = 999999;
   const AP_MIN = 0, AP_MAX = 50;
   const SIMULATIONS = 10000;
   const SIM_MIN = 1, SIM_MAX = 100000;
@@ -44,12 +45,11 @@
   function defaultSide() {
     return {
       attrs: { crit: 100, dodge: 100, block: 100, counter: 100 },
-      rates: { crit: 25, dodge: 25, block: 25, counter: 25 },
       ap: 2
     };
   }
   function defaultConfig() {
-    return { A: defaultSide(), B: defaultSide() };
+    return { coef: COEF_DEFAULT, A: defaultSide(), B: defaultSide() };
   }
 
   function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
@@ -109,7 +109,17 @@
     };
   }
 
+  /* 触发概率：属性越高、概率系数越小，触发概率越高（只参与内部计算，不在页面展示公式）。 */
+  function triggerProbability(attr, coef) {
+    const a = Number(attr), k = Number(coef);
+    if (!Number.isFinite(a) || !Number.isFinite(k) || a <= 0) return 0;
+    const denom = a + k;
+    if (!(denom > 0)) return 0;
+    return clamp(a / denom, 0, RULES.probCap);
+  }
+
   function resolveRates(config, clash) {
+    const coef = Number(config.coef);
     const baseRates = {};
     const rates = {};
     const rateMods = { A: null, B: null };
@@ -117,7 +127,7 @@
       baseRates[side] = {};
       rates[side] = {};
       for (const attr of ATTRS) {
-        baseRates[side][attr] = clamp(Number(config[side].rates[attr]) / 100, 0, 1);
+        baseRates[side][attr] = triggerProbability(config[side].attrs[attr], coef);
         rates[side][attr] = baseRates[side][attr];
       }
     }
@@ -142,7 +152,7 @@
   function validateSide(sideKey, raw) {
     const who = sideLabel(sideKey);
     const errors = [];
-    const attrs = {}, rates = {};
+    const attrs = {};
     let ap = 0;
     const mark = (group, attr, text) => errors.push({
       id: group === 'ap' ? `cricket${sideKey}_ap` : `cricket${sideKey}_${group}_${attr}`, text
@@ -154,12 +164,6 @@
       else if (!Number.isInteger(aVal)) mark('attr', attr, `${who}「${attrLabel(attr)}」属性值必须是整数`);
       else if (aVal < ATTR_MIN || aVal > ATTR_MAX) mark('attr', attr, `${who}「${attrLabel(attr)}」属性值需在 ${ATTR_MIN}–${ATTR_MAX} 之间`);
       else attrs[attr] = aVal;
-
-      const rStr = String(raw.rates && raw.rates[attr] !== undefined ? raw.rates[attr] : '').trim();
-      const rVal = Number(rStr);
-      if (rStr === '' || !Number.isFinite(rVal)) mark('rate', attr, `${who}「${attrLabel(attr)}」触发率不能为空`);
-      else if (rVal < RATE_MIN || rVal > RATE_MAX) mark('rate', attr, `${who}「${attrLabel(attr)}」触发率需在 ${RATE_MIN}%–${RATE_MAX}% 之间`);
-      else rates[attr] = rVal;
     }
     const apStr = String(raw.ap !== undefined ? raw.ap : '').trim();
     const apVal = Number(apStr);
@@ -167,7 +171,17 @@
     else if (!Number.isInteger(apVal)) mark('ap', '', `${who}行动值必须是整数`);
     else if (apVal < AP_MIN || apVal > AP_MAX) mark('ap', '', `${who}行动值需在 ${AP_MIN}–${AP_MAX} 之间`);
     else ap = apVal;
-    return { ok: errors.length === 0, errors, value: { attrs, rates, ap } };
+    return { ok: errors.length === 0, errors, value: { attrs, ap } };
+  }
+
+  function validateCoef(raw) {
+    const str = String(raw === undefined || raw === null ? '' : raw).trim();
+    const n = Number(str);
+    const fail = (text) => ({ ok: false, errors: [{ id: 'cricketProbCoef', text }], value: COEF_DEFAULT });
+    if (str === '') return fail('概率系数不能为空');
+    if (!Number.isFinite(n)) return fail('概率系数必须是数字');
+    if (n < COEF_MIN || n > COEF_MAX) return fail(`概率系数需在 ${COEF_MIN}–${COEF_MAX} 之间`);
+    return { ok: true, errors: [], value: n };
   }
 
   function validateSimCount(raw) {
@@ -312,9 +326,10 @@
 
     return {
       seed: seed >>> 0,
+      coef: Number(config.coef),
       sides: {
-        A: { attrs: clone(a.attrs), baseRates: clone(a.rates), ap: a.ap, strategy: clash.aStrategy },
-        B: { attrs: clone(b.attrs), baseRates: clone(b.rates), ap: b.ap, strategy: clash.bStrategy }
+        A: { attrs: clone(a.attrs), ap: a.ap, strategy: clash.aStrategy },
+        B: { attrs: clone(b.attrs), ap: b.ap, strategy: clash.bStrategy }
       },
       clash,
       baseRates: rateInfo.baseRates,
@@ -463,6 +478,7 @@
     const L = [];
     L.push('════════ 一回合战斗记录 ════════');
     L.push(`回合种子：${report.seed}`);
+    L.push(`概率系数：${report.coef}`);
     L.push('');
     L.push('【策略对抗】');
     L.push(`我方：${attrLabel(report.clash.aStrategy)} ${a.attrs[report.clash.aStrategy]} ×2 = 对抗值 ${report.clash.aValue}`);
@@ -519,15 +535,10 @@
     const rows = ATTRS.map((attr) => {
       const label = attrLabel(attr);
       const aid = `cricket${sideKey}_attr_${attr}`;
-      const rid = `cricket${sideKey}_rate_${attr}`;
       return `
         <div class="cricket-row" data-attr="${attr}">
           <label for="${aid}"><i class="cricket-attr-dot dot-${attr}"></i>${label}</label>
           <input id="${aid}" data-side="${sideKey}" data-group="attr" data-attr="${attr}" type="number" inputmode="numeric" min="${ATTR_MIN}" max="${ATTR_MAX}" step="1" value="${def.attrs[attr]}" autocomplete="off" aria-label="${meta.label} ${label}属性值">
-          <div class="cricket-rate-wrap">
-            <input id="${rid}" data-side="${sideKey}" data-group="rate" data-attr="${attr}" type="number" inputmode="decimal" min="${RATE_MIN}" max="${RATE_MAX}" step="0.1" value="${def.rates[attr]}" autocomplete="off" aria-label="${meta.label} ${label}触发率（%）">
-            <span class="cricket-unit" aria-hidden="true">%</span>
-          </div>
         </div>`;
     }).join('');
     return `
@@ -535,11 +546,10 @@
         <span class="cricket-side-badge">${meta.badge}</span>
         <div class="cricket-side-title">
           <h3>${meta.label}<span class="cricket-side-sub">${sideKey === 'A' ? '挑战方' : '守擂方'}</span></h3>
-          <p>属性值决定策略对抗；触发率为面板基础概率。</p>
+          <p>属性值决定策略对抗；四项属性结合全局概率系数决定各自的触发概率。</p>
         </div>
       </div>
       <div class="cricket-fields">
-        <div class="cricket-row cricket-row-head" aria-hidden="true"><span>属性</span><span>属性值</span><span>触发率</span></div>
         ${rows}
         <div class="cricket-row cricket-row-ap">
           <label for="cricket${sideKey}_ap"><i class="cricket-attr-dot dot-ap"></i>行动值</label>
@@ -550,12 +560,11 @@
   }
 
   function readRawSide(sideKey) {
-    const raw = { attrs: {}, rates: {}, ap: '' };
+    const raw = { attrs: {}, ap: '' };
     const rootEl = sideKey === 'A' ? ui.sideA : ui.sideB;
     rootEl.querySelectorAll('input[data-group]').forEach((inp) => {
       const g = inp.dataset.group;
       if (g === 'attr') raw.attrs[inp.dataset.attr] = inp.value;
-      else if (g === 'rate') raw.rates[inp.dataset.attr] = inp.value;
       else if (g === 'ap') raw.ap = inp.value;
     });
     return raw;
@@ -663,14 +672,15 @@
   function runBattle() {
     if (!ui) return null;
     const checks = ['A', 'B'].map((side) => validateSide(side, readRawSide(side)));
+    const coefCheck = validateCoef(ui.coef ? ui.coef.value : COEF_DEFAULT);
     const simCheck = validateSimCount(ui.simCount ? ui.simCount.value : SIMULATIONS);
-    const errors = [...checks.flatMap((c) => c.errors), ...simCheck.errors];
+    const errors = [...coefCheck.errors, ...checks.flatMap((c) => c.errors), ...simCheck.errors];
     if (errors.length) {
       showError(errors);
       return null;
     }
     hideError();
-    const config = { A: checks[0].value, B: checks[1].value };
+    const config = { coef: coefCheck.value, A: checks[0].value, B: checks[1].value };
     const roundSeed = randomSeed();
     const simSeed = randomSeed();
     const round = simulateRound(config, roundSeed);
@@ -692,10 +702,11 @@
 
   function resetCricket() {
     if (!ui) return;
+    if (ui.coef) ui.coef.value = String(COEF_DEFAULT);
     ['A', 'B'].forEach((side) => {
       const rootEl = side === 'A' ? ui.sideA : ui.sideB;
       rootEl.querySelectorAll('input[data-group]').forEach((inp) => {
-        inp.value = inp.dataset.group === 'ap' ? defaultSide().ap : defaultSide()[inp.dataset.group === 'attr' ? 'attrs' : 'rates'][inp.dataset.attr];
+        inp.value = inp.dataset.group === 'ap' ? defaultSide().ap : defaultSide().attrs[inp.dataset.attr];
       });
     });
     if (ui.simCount) ui.simCount.value = String(SIMULATIONS);
@@ -714,6 +725,7 @@
     initialized = true;
     ui = {
       form,
+      coef: document.getElementById('cricketProbCoef'),
       sideA: document.getElementById('cricketSideA'),
       sideB: document.getElementById('cricketSideB'),
       error: document.getElementById('cricketError'),
@@ -741,7 +753,7 @@
     }
     form.addEventListener('submit', (e) => { e.preventDefault(); runBattle(); });
     form.addEventListener('input', (e) => {
-      if (e.target && e.target.matches && e.target.matches('input[data-group]')) {
+      if (e.target && e.target.matches && e.target.matches('input[data-group], #cricketProbCoef')) {
         e.target.removeAttribute('aria-invalid');
         if (!ui.error.hidden) { ui.error.hidden = true; ui.error.textContent = ''; }
       }
@@ -751,9 +763,9 @@
 
   return {
     ATTRS, ATTR_LABELS, COUNTERS, SIDE_META, HIDDEN, RULES, SIMULATIONS, SIM_MIN, SIM_MAX,
-    ATTR_MIN, ATTR_MAX, RATE_MIN, RATE_MAX, AP_MIN, AP_MAX,
+    ATTR_MIN, ATTR_MAX, COEF_DEFAULT, COEF_MIN, COEF_MAX, AP_MIN, AP_MAX,
     defaultSide, defaultConfig,
-    mulberry32, randomSeed, pickStrategy, resolveClash, resolveRates, validateSide, validateSimCount,
+    mulberry32, randomSeed, pickStrategy, resolveClash, triggerProbability, resolveRates, validateSide, validateCoef, validateSimCount,
     simulateRound, simulateMany, formatRoundLog,
     init, resetCricket, runBattle,
     getUI: () => ui

@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070a0f">
   <title>芯盒 · 战术棋盘模拟器</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261229b">
   <link rel="stylesheet" href="cricket.css">
 </head>
 <body>
@@ -42,9 +42,9 @@
       </div>
 
       <div class="top-actions">
-        <button id="btnOcr" class="ghost-btn ocr-open-btn" type="button" title="上传截图，识别右侧心得卡与角色属性" aria-label="截图识别">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8"/><path d="M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8"/><path d="M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16"/><path d="M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8" y="8" width="8" height="8" rx="1.4"/><path d="m8 14 2.2-2.2 1.8 1.8 1.6-1.6L16 14.2"/></svg>
-          <span class="ocr-btn-text">截图识别</span>
+        <button id="btnImport" class="ghost-btn import-open-btn" type="button" title="导入 AI 识别结果，批量加入候选库" aria-label="导入心得卡">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="m7.5 9.5 4.5 4.5 4.5-4.5"/><path d="M4 17.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-1.5"/></svg>
+          <span class="import-btn-text">导入</span>
         </button>
         <button id="btnUndo" class="icon-btn" type="button" title="撤销 (Ctrl+Z)" aria-label="撤销">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
@@ -94,22 +94,21 @@
             <div class="solver-block">
               <div class="solver-label">求解（属性）· 目标</div>
               <select id="solverTarget" class="solver-select" aria-label="属性求解目标">
-                <option value="slot1">一号位（角色1 会心/格挡/闪避/破招最高）</option>
+                <option value="slot1">一号位（一号位总属性最高）</option>
                 <option value="total">总和（已部署角色合计）</option>
               </select>
             </div>
             <div class="solver-block">
-              <div class="solver-label">最低星星（总星不低于该值才求解，0 表示不限）</div>
+              <div class="solver-label">上场角色（勾选的角色全部上场求解，未勾选的不上场）</div>
+              <div class="solver-lineup" id="solverLineup"></div>
+            </div>
+            <div class="solver-block">
+              <div class="solver-label">最低星星（硬约束：总星不低于该值才求解，0 表示不限）</div>
               <input id="solverMinStars" class="solver-select" type="number" min="0" step="1" value="0" aria-label="最低星星">
             </div>
             <div class="solver-block">
-              <div class="solver-label">属性优先角色（可选 · 选中后心得卡优先放在该角色相邻格）</div>
-              <select id="solverPrioChar" class="solver-select" aria-label="属性优先角色">
-                <option value="">不选</option>
-                <option value="role1">角色1</option>
-                <option value="role2">角色2</option>
-                <option value="role3">角色3</option>
-              </select>
+              <div class="solver-label">属性优先角色（每个属性可选一名角色，求解时尽量让该角色此项在已上场角色中最高；未上场的角色不计入达成）</div>
+              <div class="solver-prio-attrs" id="solverPrioAttrs"></div>
             </div>
             <div class="solver-block">
               <div class="solver-label">排除选项（角色相邻格不放对应分类的心得卡）</div>
@@ -122,6 +121,10 @@
               <button id="btnGridReset" class="btn danger-ghost solver-reset" type="button" title="清空已放置的心得卡，关闭额外开放的格子并退回可解锁格子数">重置（格子）</button>
             </div>
             <div class="solver-status" id="solverStatus" aria-live="polite"></div>
+            <div class="solver-algo" id="solverAlgoHint" role="note" aria-label="算法提示">
+              <span class="solver-algo-title">算法提示</span>
+              <p>星星求解：对排名靠前的布局（K1 为 25 个，K2 和 K3 各 48 个）做束搜索，每张卡种保留名额并记录峰值，其余布局用贪心兜底，最后做卡种交换优化。属性求解：同样先穷举小规模情形；否则按最低星、属性优先、目标属性、总星的顺序比较，对每个布局做束搜索并用贪心补卡，没有方案或设有最低星时，再用星星求解保底。</p>
+            </div>
           </div>
         </div>
       </aside>
@@ -154,8 +157,8 @@
             </div>
             <div class="board" id="board" role="grid" aria-label="6×6 芯盒棋盘"></div>
             <div class="shell-foot">
-              <span><i class="legend-dot legend-special"></i>特殊格（金纹星阵）</span>
-              <span><i class="legend-dot legend-can"></i>可解锁（粉虚线）</span>
+              <span><i class="legend-dot legend-special"></i>特殊格（灰纹剑影）</span>
+              <span><i class="legend-dot legend-can"></i>可解锁（品红框）</span>
               <span><i class="legend-dot legend-open"></i>已解锁</span>
               <span><i class="legend-dot legend-ok"></i>可放置</span>
             </div>
@@ -226,6 +229,13 @@
         </header>
 
         <form id="cricketForm" class="cricket-form" novalidate>
+          <div class="cricket-global" id="cricketGlobal">
+            <label class="cricket-global-field" for="cricketProbCoef">
+              <span class="cricket-global-label">概率系数</span>
+              <input id="cricketProbCoef" name="probCoef" type="number" inputmode="decimal" min="0" max="999999" step="any" value="300" autocomplete="off" aria-label="概率系数" aria-describedby="cricketProbCoefHint">
+            </label>
+            <p class="cricket-global-hint" id="cricketProbCoefHint"><b>提示</b>该概率系数模拟影响会心、闪避、破招、格挡的触发概率，值越大触发所需要的属性越多</p>
+          </div>
           <div class="cricket-setup">
             <div class="cricket-side side-a" id="cricketSideA"></div>
             <div class="cricket-side side-b" id="cricketSideB"></div>
@@ -289,40 +299,46 @@
     </div>
   </div>
 
-  <div class="modal ocr-modal" id="ocrModal" hidden>
-    <div class="modal-backdrop" data-ocr-close="backdrop"></div>
-    <div class="modal-dialog ocr-dialog" role="dialog" aria-modal="true" aria-labelledby="ocrTitle">
+  <div class="modal import-modal" id="importModal" hidden>
+    <div class="modal-backdrop" data-import-close="backdrop"></div>
+    <div class="modal-dialog import-dialog" role="dialog" aria-modal="true" aria-labelledby="importTitle">
       <div class="modal-head">
         <div>
-          <span class="modal-eyebrow">SCREENSHOT READER</span>
-          <h2 id="ocrTitle">截图识别</h2>
+          <span class="modal-eyebrow">AI IMPORT</span>
+          <h2 id="importTitle">导入心得卡</h2>
         </div>
-        <button class="icon-btn" id="ocrClose" type="button" aria-label="关闭截图识别" data-ocr-close="x">
+        <button class="icon-btn" id="importClose" type="button" aria-label="关闭导入" data-import-close="x">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
         </button>
       </div>
-      <div class="modal-body ocr-body">
-        <label class="ocr-drop" id="ocrDrop" for="ocrFiles">
-          <input type="file" id="ocrFiles" accept="image/*" multiple>
-          <span class="ocr-drop-icon">＋</span>
-          <strong>点击选择，或把截图拖到这里（支持多张）</strong>
-          <small>读取右侧「装备心得」中的卡牌 → 加入候选区并保留原有候选；读取「意志 / 逻辑 / 感知」→ 写入角色属性</small>
-        </label>
-        <div class="ocr-progress" id="ocrProgress" hidden>
-          <div class="ocr-progress-head"><span id="ocrProgressText">准备中…</span><span id="ocrProgressPct">0%</span></div>
-          <div class="ocr-progress-bar"><i id="ocrProgressFill"></i></div>
-        </div>
-        <div class="ocr-msg" id="ocrMsg" role="status" hidden></div>
-        <div class="ocr-results-head"><h3>识别结果</h3><span id="ocrSummary">尚未识别</span></div>
-        <div class="ocr-empty" id="ocrEmpty">上传截图后，这里会列出识别到的心得卡与角色属性。</div>
-        <div class="ocr-results" id="ocrResults"></div>
-        <div class="ocr-tip">提示：只读取「装备心得」页签右侧的白色方形卡牌。卡名通过卡库模糊匹配，写入前可取消勾选误识别的卡；多张截图的卡牌会累计加入候选区，同一角色多张截图以最后一张写入的属性为准。</div>
+      <div class="modal-body import-body">
+        <section class="import-prompt-box" aria-label="AI 识别提示词">
+          <div class="import-prompt-head">
+            <h3>让你的AI识别游戏截图：</h3>
+            <button class="mini-btn import-copy-btn" id="importCopyPrompt" type="button" title="复制提示词，连同游戏截图一起发给 AI">复制提示词</button>
+          </div>
+          <p class="import-prompt-text" id="importPromptText">请识别图片右侧「装备心得」面板中的所有卡片。要求：1. 只读取每张卡片下方的中文名称，忽略颜色、角标图标和按钮文字；2. 同名卡片合并计数；3. 严格按以下格式输出，不要任何解释、编号或换行：名称×数量;名称×数量;...</p>
+        </section>
+        <section class="import-input-box" aria-label="AI 识别结果输入">
+          <div class="import-input-head">
+            <h3>粘贴 AI 的识别结果</h3>
+            <span>格式：名称×数量;名称×数量;…</span>
+          </div>
+          <textarea id="importInput" class="import-textarea" rows="4" spellcheck="false" autocomplete="off" placeholder="例如：钢铁意志×2;逻辑防卫×1;…" aria-label="AI 识别结果输入框"></textarea>
+          <div class="import-msg" id="importMsg" role="status" hidden></div>
+          <div class="import-preview-head">
+            <h3>解析预览</h3>
+            <span class="import-summary" id="importSummary">等待输入</span>
+          </div>
+          <div class="import-preview" id="importPreview"><div class="import-empty">粘贴 AI 的识别结果后，这里会显示匹配到的心得卡与数量。</div></div>
+        </section>
       </div>
-      <div class="modal-foot ocr-foot">
-        <span class="ocr-foot-note">不会清空原有候选与棋盘</span>
-        <div class="ocr-foot-actions">
-          <button class="ghost-btn" id="ocrCancel" type="button" data-ocr-close="cancel">关闭</button>
-          <button class="btn primary" id="ocrApply" type="button" disabled>加入候选并写入属性</button>
+      <div class="modal-foot import-foot">
+        <span class="import-foot-note">不会清空原有候选与棋盘 · 同名卡片自动合并计数</span>
+        <div class="import-foot-actions">
+          <button class="ghost-btn" id="importClear" type="button">清空输入</button>
+          <button class="ghost-btn" id="importCancel" type="button" data-import-close="cancel">关闭</button>
+          <button class="btn primary" id="importApply" type="button" disabled>导入到候选库</button>
         </div>
       </div>
     </div>
@@ -331,11 +347,17 @@
   <div class="drag-remove-hint" id="dragRemoveHint" role="status" hidden></div>
   <div class="card-hover" id="cardHover" role="tooltip" hidden></div>
   <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="false"></div>
+  <div class="solver-overlay" id="solverOverlay" role="status" aria-live="assertive" hidden>
+    <div class="solver-overlay-box">
+      <span class="solver-spinner" aria-hidden="true"></span>
+      <div class="solver-overlay-title">求解中…</div>
+      <div class="solver-overlay-msg" id="solverOverlayMsg">正在计算最优方案，请稍候</div>
+    </div>
+  </div>
 
   <script src="cards-data.js"></script>
   <script src="engine.js"></script>
-  <script src="app.js"></script>
-  <script src="ocr.js"></script>
+  <script src="app.js?v=20261229b"></script>
   <script src="cricket.js"></script>
 </body>
 </html>
