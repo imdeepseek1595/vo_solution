@@ -555,15 +555,23 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--lime); outl
 }
 .char-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(7px, 1.5cqw, 12px); z-index: 1; display: flex; flex-direction: column; gap: clamp(3px, 0.8cqw, 6px); }
 .char-name { font-size: clamp(12px, 2.45cqw, 18px); font-weight: 800; color: #fff; letter-spacing: 0.02em; line-height: 1.1; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.char-attrs { display: flex; align-items: center; gap: clamp(3px, 0.8cqw, 6px); flex-wrap: nowrap; }
-.char-attrs span {
+.char-attrs, .char-main-stats { display: flex; align-items: center; gap: clamp(3px, 0.8cqw, 6px); flex-wrap: nowrap; }
+.char-attrs span, .char-main-stats span {
   display: inline-flex; align-items: center; gap: 3px; padding: clamp(2px, 0.5cqw, 4px) clamp(4px, 1cqw, 7px); border-radius: 5px;
   background: rgba(4, 8, 13, 0.58); border: 1px solid rgba(255, 255, 255, 0.11); color: #dbe7f4;
   font: 700 clamp(7px, 1.35cqw, 10px) / 1 var(--font-num); white-space: nowrap;
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 }
-.char-attrs span i { font-style: normal; font-family: var(--font-ui); color: var(--muted); font-size: 0.92em; font-weight: 600; }
+.char-attrs span i, .char-main-stats span i { font-style: normal; font-family: var(--font-ui); color: var(--muted); font-size: 0.92em; font-weight: 600; }
 .char-attrs span.special-up { color: var(--lime); border-color: rgba(212, 255, 79, 0.28); }
+/* 角色卡四维（格 / 闪 / 会 / 破）：按心得卡类别配色，零加成项淡化但仍保留占位 */
+.char-main-stats span { --attr: var(--muted); }
+.char-main-stats span[data-attr="block"] { --attr: var(--cat-block); }
+.char-main-stats span[data-attr="dodge"] { --attr: var(--cat-dodge); }
+.char-main-stats span[data-attr="crit"] { --attr: var(--cat-crit); }
+.char-main-stats span[data-attr="break"] { --attr: var(--cat-break); }
+.char-main-stats span i { color: var(--attr); font-weight: 700; }
+.char-main-stats span.is-zero { opacity: 0.55; }
 
 /* 模式栏 */
 .modebar {
@@ -1236,7 +1244,7 @@ body.drag-scroll-down::after { bottom: 0; background: linear-gradient(to top, rg
 @media (max-width: 400px) {
   .stage-top { flex-wrap: wrap; align-items: center; }
   .unlock-box { margin-left: auto; }
-  .char-attrs span { padding: 2px 3px; gap: 2px; }
+  .char-attrs span, .char-main-stats span { padding: 2px 3px; gap: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1664,15 +1672,25 @@ body { background: #202124; }
 }
 .char-link.assist { background: #5f9dff; border-color: #b9d2ff; color: #0d1730; }
 .char-link.counter { background: #ffd15c; border-color: #fff0bd; color: #2a1e03; }
-.char-bottom { padding: clamp(6px, 1.3cqw, 11px) clamp(6px, 1.3cqw, 11px) clamp(5px, 1.1cqw, 9px); gap: clamp(2px, 0.55cqw, 4px); }
+/* 底栏自带与 ::before 相同的紫色底：窄屏/小尺寸下三维 + 四维两行内容高于 36% 色带时，
+   紫色区域会随底栏向上延伸，避免角色名落在白底上不可读。 */
+.char-bottom { padding: clamp(6px, 1.3cqw, 11px) clamp(6px, 1.3cqw, 11px) clamp(5px, 1.1cqw, 9px); gap: clamp(2px, 0.55cqw, 4px); background: rgba(148, 118, 239, 0.96); }
 .char-name { color: #fff; font-size: clamp(11px, 2.25cqw, 17px); text-shadow: 0 1px 2px rgba(35, 20, 85, 0.6); }
-.char-attrs { gap: clamp(2px, 0.6cqw, 5px); }
-.char-attrs span {
+.char-attrs, .char-main-stats { gap: clamp(2px, 0.6cqw, 5px); }
+.char-attrs span, .char-main-stats span {
   border-radius: 1px; background: rgba(255, 255, 255, 0.92); border: 1px solid #d8ccff; color: #1b1c20;
   font-weight: 800; padding: clamp(2px, 0.4cqw, 3px) clamp(3px, 0.8cqw, 6px); backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-.char-attrs span i { color: #6f55c9; font-weight: 700; }
+.char-attrs span i, .char-main-stats span i { color: #6f55c9; font-weight: 700; }
 .char-attrs span.special-up { color: #223307; border-color: #b7e659; background: #e9ffb8; }
+/* 四维：白色纸感底上叠加对应类别的淡色，标签用加深后的类别色保证可读性 */
+.char-main-stats span {
+  background: color-mix(in srgb, var(--attr) 12%, #fff);
+  border-color: color-mix(in srgb, var(--attr) 48%, #d8ccff);
+}
+.char-main-stats span i { color: color-mix(in srgb, var(--attr) 45%, #1b1c20); }
+.char-main-stats span.has-val { border-color: color-mix(in srgb, var(--attr) 72%, #b9aee0); }
+.char-main-stats span.is-zero { opacity: 0.6; }
 
 /* ───────────── 模式栏 ───────────── */
 .modebar {

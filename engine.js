@@ -91,7 +91,8 @@
   // 棋盘四角格：2×2 角色占地覆盖其中任意一格即视为「位于角落」。
   const BOARD_CORNER_SET = new Set([keyOf(0, 0), keyOf(0, COLS - 1), keyOf(ROWS - 1, 0), keyOf(ROWS - 1, COLS - 1)]);
 
-  // 特殊格坐标（行、列均从 0 开始），按参考截图还原。
+  // 区域骑士特殊格坐标（行、列均从 0 开始），按游戏内实际棋盘还原。
+  // 最下面一行（第 6 行）的特殊格是中间两格 (5,2)(5,3)，不是靠右的 (5,5)。
   const SPECIAL_COORDS = [
     [0, 4],
     [1, 1],
@@ -102,7 +103,7 @@
     [3, 4],
     [4, 0],
     [5, 2],
-    [5, 5],
+    [5, 3],
   ];
   const SPECIAL_CELLS = Object.freeze(SPECIAL_COORDS.map(([r, c]) => keyOf(r, c)));
   const SPECIAL_SET = new Set(SPECIAL_CELLS);

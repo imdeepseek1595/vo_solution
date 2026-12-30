@@ -262,6 +262,7 @@
   const CHAR_ORDER = ['role1', 'role2', 'role3']; // 角色上场顺序即「位」的顺序（一号位 = 角色1）
   const MAIN_ATTR_KEYS = ['格挡值', '闪避值', '会心值', '破招值']; // 相邻心得卡结算给角色的四类主属性
   const MAIN_ATTR_NAME = { block: '格挡值', dodge: '闪避值', crit: '会心值', break: '破招值' }; // 四维 key → 主属性名
+  const MAIN_ATTR_SHORT = { block: '格', dodge: '闪', crit: '会', break: '破' }; // 棋盘角色卡上四维的紧凑标签（完整名称见悬浮提示与 aria-label）
   // lineup：勾选的上场角色（按 CHAR_ORDER 顺序全部上场求解；未勾选的不上场）。
   let solver = { candidates: {}, target: 'slot1', minStars: 0, lineup: CHAR_ORDER.slice(), prioAttrs: { block: '', dodge: '', crit: '', break: '' }, exclude: { role1: [], role2: [], role3: [] } };
 
@@ -1026,11 +1027,19 @@
         const up = ch.attrs[a] !== base[a];
         return `<span class="${up ? 'special-up' : ''}"><i>${ATTR_SHORT[a]}</i>${ch.attrs[a]}</span>`;
       }).join('');
+      // 四维（格挡值 / 闪避值 / 会心值 / 破招值）：由相邻心得卡结算到该角色的 gains.mainStats 提供；
+      // 与三维同屏展示，未获得加成的项显示 0 并淡化处理，保持四项位置稳定。
+      const mainStats = (ch.gains && ch.gains.mainStats) || {};
+      const mainVal = (k) => { const v = Number(mainStats[MAIN_ATTR_NAME[k]]); return Number.isFinite(v) ? v : 0; };
+      const mainHtml = CAT_KEYS.map((k) => {
+        const v = mainVal(k);
+        return `<span data-attr="${k}" class="${v > 0 ? 'has-val' : 'is-zero'}" title="${MAIN_ATTR_NAME[k]} ${fmtNum(v)}"><i>${MAIN_ATTR_SHORT[k]}</i>${fmtNum(v)}</span>`;
+      }).join('');
       const ariaFlags = [];
       if (ch.garrisonPct > 0) ariaFlags.push(`驻场增伤 +${ch.garrisonPct}%`);
       if (ch.assistPct > 0) ariaFlags.push(`援助增伤 +${ch.assistPct}%`);
       if (ch.counterPct > 0) ariaFlags.push(`克制对抗属性 +${ch.counterPct}%`);
-      const aria = `角色 ${meta.name}，位置 第${ch.r + 1}行第${ch.c + 1}列至第${ch.r + 2}行第${ch.c + 2}列，${ATTRS.map((a) => ATTR_NAME[a] + ch.attrs[a]).join(' ')}${ariaFlags.length ? '，' + ariaFlags.join('，') : ''}`;
+      const aria = `角色 ${meta.name}，位置 第${ch.r + 1}行第${ch.c + 1}列至第${ch.r + 2}行第${ch.c + 2}列，${ATTRS.map((a) => ATTR_NAME[a] + ch.attrs[a]).join(' ')}，四维 ${CAT_KEYS.map((k) => MAIN_ATTR_NAME[k] + fmtNum(mainVal(k))).join(' ')}${ariaFlags.length ? '，' + ariaFlags.join('，') : ''}`;
       const charBadges = [];
       if (ch.garrisonPct > 0) charBadges.push(`<span class="char-link" title="${garrisonSourceName() ? `${garrisonSourceName()} · 驻场增伤 +${ch.garrisonPct}%` : `驻场增伤 +${ch.garrisonPct}%`}">✦ 驻场增伤 +${ch.garrisonPct}%</span>`);
       if (ch.assistPct > 0) charBadges.push(`<span class="char-link assist" title="三位一体 · 全队援助增伤 +${ch.assistPct}%">▲ 援助增伤 +${ch.assistPct}%</span>`);
@@ -1039,7 +1048,7 @@
         <span class="token-face char-face">
           <span class="char-core" aria-hidden="true"><span class="char-core-num">${charOrder(meta)}</span><span class="char-core-role">${esc(meta.name)}</span></span>
           <span class="char-top"><span class="char-slot">SLOT 0${ch.slot}</span>${charBadges.join('')}</span>
-          <span class="char-bottom"><span class="char-name">${esc(meta.shortName)}</span><span class="char-attrs">${attrHtml}</span></span>
+          <span class="char-bottom"><span class="char-name">${esc(meta.shortName)}</span><span class="char-attrs">${attrHtml}</span><span class="char-main-stats" aria-label="角色四维">${mainHtml}</span></span>
         </span>
       </button>`);
     });
