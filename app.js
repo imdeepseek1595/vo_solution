@@ -3322,7 +3322,7 @@
       let exactAborted = false;
       const exactEval = (st) => scoreState(st).totalStars;
       const exactBetter = (a, b) => a > b;
-      await processWithYield(configs, (cfg) => {
+      await processWithYield(allConfigs, (cfg) => {
         if (exactAborted) return;
         const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: lineup[i], r: a.r, c: a.c }));
         const ju = jointUnlock(baseSet, cfg.chars.map((a) => fpKeys(a.r, a.c)));
@@ -3570,6 +3570,9 @@
     // 生成角色布局配置（按「模式 + 预算 + 角色数 + 目标模式」缓存）：只生成与勾选人数 K 一致的布局，
     // 按目标格覆盖（格数优先、特殊格次之）排序后取头部。一号位目标只统计一号位占地邻居。
     const { g1, g2, g3 } = sortedLayouts(baseSet, SPECIAL, budget, K, totalTarget ? 'all' : 'first');
+    // 全部可负担布局（不截断）：下面的精确穷举分支必须遍历全量布局，才能兑现「候选 ≤3 张 + 预算 ≤5 返回确定最优」；
+    // configs 的头部截断只用于启发式束搜索。
+    const allConfigs = K === 3 ? g3 : K === 2 ? g2 : g1;
     const configs = [];
     if (!totalTarget) {
       if (K === 3) g3.slice(0, 400).forEach((c) => configs.push(c));
@@ -3769,7 +3772,7 @@
       const NODE_CAP = 200000;
       let exactBest = null;
       let exactAborted = false;
-      await processWithYield(configs, (cfg) => {
+      await processWithYield(allConfigs, (cfg) => {
         if (exactAborted) return;
         const chars = cfg.chars.map((a, i) => ({ uid: '__c' + i, charId: lineup[i], r: a.r, c: a.c }));
         const ju = jointUnlock(baseSet, cfg.chars.map((a) => fpKeys(a.r, a.c)));

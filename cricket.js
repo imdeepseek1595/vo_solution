@@ -24,6 +24,7 @@
   const ATTR_MIN = 0, ATTR_MAX = 9999;
   const COEF_DEFAULT = 300, COEF_MIN = 0, COEF_MAX = 999999;
   const AP_MIN = 0, AP_MAX = 50;
+  const AGGR_DEFAULT = 100, AGGR_MIN = 0, AGGR_MAX = 9999;
   const SIMULATIONS = 10000;
   const SIM_MIN = 1, SIM_MAX = 100000;
 
@@ -36,8 +37,8 @@
     counterMult: 1.0,
     clashMult: 2.0,      // 拼点：优势方（克制方）的策略属性 ×2.0（仅对抗值，不改变战斗属性）
     suppress: 0.3,       // 触发概率：被压制方（被克制方）的策略属性降低 30%（属性 ×(1 − 0.3) = ×0.7）
-    apCost: 0.25,        // 每次攻击消耗 0.25 行动值
-    apPerTurn: 1,        // 行动值整数位每减少 1（消耗 1 点 = 4 次攻击）换对方行动
+    apCost: 0.25,        // 基础行动值消耗；实际每次消耗 = 0.25 / (1 + 积极/100)
+    apPerTurn: 1,        // 行动值整数位每减少 1（1 点行动力）换对方行动
     probCap: 1,
     comboBase: 20,       // 会心额外连携值：1 号位 +20（同时拆出 2 号位 +12、3 号位 +8）
     combo2: 12,
@@ -47,7 +48,8 @@
   function defaultSide() {
     return {
       attrs: { crit: 100, dodge: 100, block: 100, counter: 100 },
-      ap: 2
+      ap: 2,
+      aggr: AGGR_DEFAULT
     };
   }
   function defaultConfig() {
@@ -198,8 +200,9 @@
     const errors = [];
     const attrs = {};
     let ap = 0;
+    let aggr = AGGR_DEFAULT;
     const mark = (group, attr, text) => errors.push({
-      id: group === 'ap' ? `cricket${sideKey}_ap` : `cricket${sideKey}_${group}_${attr}`, text
+      id: (group === 'ap' || group === 'aggr') ? `cricket${sideKey}_${group}` : `cricket${sideKey}_${group}_${attr}`, text
     });
     for (const attr of ATTRS) {
       const aStr = String(raw.attrs && raw.attrs[attr] !== undefined ? raw.attrs[attr] : '').trim();
@@ -215,7 +218,13 @@
     else if (!Number.isInteger(apVal)) mark('ap', '', `${who}行动值必须是整数`);
     else if (apVal < AP_MIN || apVal > AP_MAX) mark('ap', '', `${who}行动值需在 ${AP_MIN}–${AP_MAX} 之间`);
     else ap = apVal;
-    return { ok: errors.length === 0, errors, value: { attrs, ap } };
+    const agStr = String(raw.aggr !== undefined && raw.aggr !== null ? raw.aggr : '').trim();
+    const agVal = Number(agStr);
+    if (agStr === '' || !Number.isFinite(agVal)) mark('aggr', '', `${who}「积极」不能为空`);
+    else if (!Number.isInteger(agVal)) mark('aggr', '', `${who}「积极」必须是整数`);
+    else if (agVal < AGGR_MIN || agVal > AGGR_MAX) mark('aggr', '', `${who}「积极」需在 ${AGGR_MIN}–${AGGR_MAX} 之间`);
+    else aggr = agVal;
+    return { ok: errors.length === 0, errors, value: { attrs, ap, aggr } };
   }
 
   function validateCoef(raw) {
@@ -258,22 +267,62 @@
     target.total += stress + viewers;
   }
 
-  /* 行动顺序：每次攻击消耗 0.25 行动值；拼点胜利者先行动；
-     行动值整数位每减少 1（消耗 1 点 = 4 次攻击）换对方行动；
-     一方行动值耗尽后由另一方继续，双方耗尽后结束。 */
-  function buildActionOrder(apA, apB, first) {
-    const units = { A: Math.round(Number(apA) * 4), B: Math.round(Number(apB) * 4) };
-    const perTurn = Math.max(1, Math.round(Number(RULES.apPerTurn) * 4)); // 1 点 = 4 次攻击
-    const order = [];
+  /* ───────────── 积极与行动顺序 ─────────────
+     每次行动消耗行动值 c = 0.25 / (1 + 积极/100) = 25 / (100 + 积极)；
+     每 1 点行动力可行动次数 K = ⌊1 / c⌋ = ⌊(100 + 积极) / 25⌋（向下取整）；
+     当行动值减去 c 会使整数位退位（小数部分不足一次消耗）时：只扣掉小数部分且不行动，
+     该点行动力结束并换对方行动；行动值用尽的一方跳过，双方耗尽后结束。 */
+  function normAggr(v) {
+    if (v === undefined || v === null || v === '') return AGGR_DEFAULT;
+    const n = Number(v);
+    if (!Number.isFinite(n)) return AGGR_DEFAULT;
+    return Math.max(AGGR_MIN, Math.min(AGGR_MAX, n));
+  }
+  function apCostFor(aggr) {
+    return 25 / (100 + normAggr(aggr)); // = 0.25 / (1 + 积极/100)
+  }
+  function actionsPerAp(aggr) {
+    return Math.floor((100 + normAggr(aggr)) / 25); // = floor(1 / 每次消耗)
+  }
+
+  function buildChunks(apA, apB, first, aggrA, aggrB) {
+    const aggr = { A: normAggr(aggrA), B: normAggr(aggrB) };
+    const units = {
+      A: Math.max(0, Math.round(Number(apA) || 0)),
+      B: Math.max(0, Math.round(Number(apB) || 0))
+    };
+    const k = { A: actionsPerAp(aggr.A), B: actionsPerAp(aggr.B) };
+    const cost = { A: apCostFor(aggr.A), B: apCostFor(aggr.B) };
+    const chunks = [];
     let actor = first === 'B' ? 'B' : 'A';
     let guard = 0;
     while ((units.A > 0 || units.B > 0) && guard < 100000) {
       guard += 1;
       if (units[actor] <= 0) { actor = actor === 'A' ? 'B' : 'A'; continue; }
-      const attacks = Math.min(perTurn, units[actor]);
-      for (let i = 0; i < attacks; i++) { units[actor] -= 1; order.push(actor); }
+      const den = 100 + aggr[actor];
+      const count = k[actor];
+      const remNum = den - 25 * count; // 该点行动力最后不足一次消耗的小数余量（分子，0 ≤ remNum < 25）
+      chunks.push({
+        actor, count,
+        apStart: units[actor],
+        apEnd: units[actor] - 1,
+        den,
+        cost: 25 / den,
+        leftover: remNum / den, // 退位时只扣掉的小数部分（0 表示刚好整除）
+        apAfterCount: units[actor] - 1 + remNum / den
+      });
+      units[actor] -= 1;
       actor = actor === 'A' ? 'B' : 'A';
     }
+    const totalActions = chunks.reduce((s, c) => s + c.count, 0);
+    return { chunks, aggr, actionsPerAp: k, apCost: cost, totalActions };
+  }
+
+  /* 完整行动顺序（每个元素为一次行动的行动方 A/B）。 */
+  function buildActionOrder(apA, apB, first, aggrA, aggrB) {
+    const plan = buildChunks(apA, apB, first, aggrA, aggrB);
+    const order = [];
+    for (const c of plan.chunks) for (let i = 0; i < c.count; i++) order.push(c.actor);
     return order;
   }
 
@@ -284,9 +333,10 @@
     const rateInfo = resolveRates(config, clash);
     const rng = mulberry32(seed >>> 0);
 
-    // 行动顺序由拼点胜者与行动值决定（不再随机排序）
-    const order = buildActionOrder(a.ap, b.ap, clash.first);
-    const apUnits = { A: Math.round(a.ap * 4), B: Math.round(b.ap * 4) }; // 以 0.25 为单位，避免浮点误差
+    // 行动顺序由拼点胜者、行动值与积极决定（不再随机排序）
+    const plan = buildChunks(a.ap, b.ap, clash.first, a.aggr, b.aggr);
+    const order = detail ? buildActionOrder(a.ap, b.ap, clash.first, a.aggr, b.aggr) : null;
+    const totalPlanned = plan.totalActions;
 
     const pools = {
       A: { stress: HIDDEN.stress, viewers: HIDDEN.viewers },
@@ -297,17 +347,23 @@
     let actionCount = 0;
     let aborted = false, battleOver = false, winner = null;
 
-    for (let i = 0; i < order.length; i++) {
-      const actor = order[i];
+    let chunkIndex = -1, stepInChunk = 0, chunk = null;
+    while (true) {
+      if (!chunk || stepInChunk >= chunk.count) {
+        chunkIndex += 1;
+        chunk = plan.chunks[chunkIndex] || null;
+        stepInChunk = 0;
+        if (!chunk) break;
+      }
+      const actor = chunk.actor;
       const target = actor === 'A' ? 'B' : 'A';
       const actorRates = rateInfo.rates[actor];
       const targetRates = rateInfo.rates[target];
       const before = { stress: pools[target].stress, viewers: pools[target].viewers };
-      const apCostUnits = Math.max(1, Math.round(Number(RULES.apCost) * 4));
-      const apBeforeUnits = apUnits[actor];
-      apUnits[actor] = Math.max(0, apUnits[actor] - apCostUnits);
-      const apBefore = apBeforeUnits / 4;
-      const apAfter = apUnits[actor] / 4;
+      const den = chunk.den;
+      const apBefore = (chunk.apStart * den - 25 * stepInChunk) / den;
+      const apAfter = (chunk.apStart * den - 25 * (stepInChunk + 1)) / den;
+      stepInChunk += 1;
       actionCount += 1;
 
       let dodged = false, blocked = false, crit = false, counter = false;
@@ -356,18 +412,20 @@
       const defeated = after.viewers <= 0;
       if (detail) {
         actions.push({
-          index: i + 1, actor, target, outcome,
+          index: actionCount, actor, target, outcome,
           dodged, blocked, crit, counter,
           raw, stressDamage, normalViewers, counterViewers, viewerDamage, combo,
           before, after, defeated,
-          apBefore, apAfter
+          apBefore, apAfter,
+          chunkIndex, chunkLast: stepInChunk === chunk.count,
+          chunkLeftover: chunk.leftover, chunkApBase: chunk.apEnd, chunkCost: chunk.cost
         });
       }
 
       if (defeated) {
         battleOver = true;
         winner = actor;
-        aborted = i < order.length - 1;
+        aborted = actionCount < totalPlanned;
         break;
       }
     }
@@ -392,8 +450,8 @@
       seed: seed >>> 0,
       coef: Number(config.coef),
       sides: {
-        A: { attrs: clone(a.attrs), ap: a.ap, strategy: clash.aStrategy },
-        B: { attrs: clone(b.attrs), ap: b.ap, strategy: clash.bStrategy }
+        A: { attrs: clone(a.attrs), ap: a.ap, aggr: plan.aggr.A, apCost: plan.apCost.A, actionsPerAp: plan.actionsPerAp.A, strategy: clash.aStrategy },
+        B: { attrs: clone(b.attrs), ap: b.ap, aggr: plan.aggr.B, apCost: plan.apCost.B, actionsPerAp: plan.actionsPerAp.B, strategy: clash.bStrategy }
       },
       clash,
       first: clash.first,
@@ -401,6 +459,8 @@
       rates: rateInfo.rates,
       rateMods: rateInfo.rateMods,
       order,
+      plannedActions: totalPlanned,
+      chunks: plan.chunks,
       actions,
       actionCount,
       summary,
@@ -488,6 +548,11 @@
     if (Number.isInteger(n)) return String(n);
     return String(Math.round(n * 100) / 100);
   }
+  function fmtAp(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return String(v);
+    return String(Math.round(n * 10000) / 10000);
+  }
 
   function formatRateLine(report, side) {
     const mod = report.rateMods[side];
@@ -505,7 +570,7 @@
 
   function formatActionLog(act) {
     const actor = sideLabel(act.actor), target = sideLabel(act.target);
-    const apNote = act.apBefore === undefined ? '' : `（${actor}行动值 ${fmtAttrNum(act.apBefore)} → ${fmtAttrNum(act.apAfter)}）`;
+    const apNote = act.apBefore === undefined ? '' : `（${actor}行动值 ${fmtAp(act.apBefore)} → ${fmtAp(act.apAfter)}）`;
     const head = `[${String(act.index).padStart(2, '0')}] ${actor} → ${target}${apNote}：`;
     if (act.dodged) {
       return `${head}闪避！本次伤害完全无效（${target} 抗压 ${fmtDamage(act.before.stress)} / 同接 ${fmtViewer(act.before.viewers)} 不变）`;
@@ -554,6 +619,7 @@
     L.push('════════ 一回合战斗记录 ════════');
     L.push(`回合种子：${report.seed}`);
     L.push(`概率系数：${report.coef}`);
+    L.push(`积极：我方 ${fmtAttrNum(a.aggr)} / 敌方 ${fmtAttrNum(b.aggr)}`);
     L.push('');
     const clash = report.clash;
     L.push('【策略对抗（拼点）】');
@@ -576,14 +642,18 @@
     L.push(`敌方：${formatRateLine(report, 'B')}`);
     L.push('');
     L.push('【行动顺序】');
-    L.push(`行动值：我方 ${a.ap} / 敌方 ${b.ap}；每次攻击 -${RULES.apCost} 行动值，行动值整数位每减少 1（${Math.round(RULES.apPerTurn / RULES.apCost)} 次攻击）换对方行动`);
+    L.push(`行动值：我方 ${a.ap} / 敌方 ${b.ap}`);
+    L.push(`每次行动消耗 = 0.25 / (1 + 积极/100)：我方 ${fmtAp(a.apCost)} 行动值（0.25/(1+${fmtAttrNum(a.aggr)}/100)）；敌方 ${fmtAp(b.apCost)} 行动值（0.25/(1+${fmtAttrNum(b.aggr)}/100)）`);
+    L.push(`每 1 点行动力行动次数 = ⌊1 ÷ 每次消耗⌋（向下取整）：我方 ${a.actionsPerAp} 次（⌊1 ÷ ${fmtAp(a.apCost)}⌋）；敌方 ${b.actionsPerAp} 次（⌊1 ÷ ${fmtAp(b.apCost)}⌋）`);
+    L.push('行动值减去每次消耗会使整数位退位时：只扣掉小数部分且不行动（该点行动力结束并换对方行动）');
     L.push(`先手：${sideLabel(report.first)}（${clash.tie ? '拼点平手' : '拼点胜利'}）`);
+    const orderList = report.order || [];
     const runs = [];
-    for (const s of report.order) {
+    for (const s of orderList) {
       if (runs.length && runs[runs.length - 1].side === s) runs[runs.length - 1].n += 1;
       else runs.push({ side: s, n: 1 });
     }
-    L.push(`共 ${report.order.length} 次行动：${runs.length ? runs.map((r) => `${sideLabel(r.side)}×${r.n}`).join(' → ') : '无'}`);
+    L.push(`共 ${orderList.length} 次行动：${runs.length ? runs.map((r) => `${sideLabel(r.side)}×${r.n}`).join(' → ') : '无'}`);
     L.push('');
     L.push('【逐次行动】');
     if (!report.actions.length) {
@@ -592,9 +662,12 @@
       let prev = null;
       for (const act of report.actions) {
         if (prev && prev.actor !== act.actor) {
-          L.push(`—— 换 ${sideLabel(act.actor)} 行动（${sideLabel(prev.actor)}行动值 ${fmtAttrNum(prev.apAfter)}）——`);
+          L.push(`—— 换 ${sideLabel(act.actor)} 行动（${sideLabel(prev.actor)}行动值 ${fmtAp(prev.apAfter)}）——`);
         }
         L.push(formatActionLog(act));
+        if (act.chunkLast && act.chunkLeftover > 0) {
+          L.push(`　　└ ${sideLabel(act.actor)}行动值 ${fmtAp(act.apAfter)} 的小数部分 ${fmtAp(act.chunkLeftover)} 不足一次消耗（${fmtAp(act.chunkLeftover)} < ${fmtAp(act.chunkCost)}），只扣掉小数部分且不行动 → 行动值 ${fmtAp(act.chunkApBase)}，换${sideLabel(act.actor === 'A' ? 'B' : 'A')}行动`);
+        }
         prev = act;
       }
     }
@@ -610,9 +683,10 @@
     L.push('【回合结果】');
     if (report.battleOver) {
       const loser = report.winner === 'A' ? 'B' : 'A';
-      const left = report.order.length - report.actions.length;
+      const totalPlanned = report.plannedActions !== undefined ? report.plannedActions : orderList.length;
+      const left = Math.max(0, totalPlanned - report.actions.length);
       L.push(`${sideLabel(report.winner)} 将 ${sideLabel(loser)} 同接打至 0，战斗提前结束${left > 0 ? `；剩余 ${left} 次行动作废` : ''}。`);
-    } else if (!report.order.length) {
+    } else if (!orderList.length) {
       L.push('双方行动值均为 0，本回合未发生战斗。');
     } else {
       L.push('本回合结束，双方同接均未归零，未分胜负。');
@@ -623,6 +697,23 @@
   /* ───────────── 页面 UI ───────────── */
   let initialized = false;
   let ui = null;
+
+  function aggrHintText(raw) {
+    const str = String(raw === undefined || raw === null ? '' : raw).trim();
+    const n = Number(str);
+    if (str === '' || !Number.isFinite(n) || !Number.isInteger(n) || n < AGGR_MIN || n > AGGR_MAX) {
+      return '每 1 点行动力行动 ⌊1 ÷ (0.25/(1+积极/100))⌋ 次（向下取整）';
+    }
+    return `每次消耗 ${fmtAp(apCostFor(n))} 行动值 · 1 点行动力行动 ${actionsPerAp(n)} 次（向下取整）`;
+  }
+
+  function updateAggrHint(sideKey) {
+    if (!ui) return;
+    const rootEl = sideKey === 'A' ? ui.sideA : ui.sideB;
+    const inp = rootEl.querySelector('input[data-group="aggr"]');
+    const hint = rootEl.querySelector('[data-aggr-hint]');
+    if (inp && hint) hint.textContent = aggrHintText(inp.value);
+  }
 
   function inputHtml(sideKey) {
     const meta = SIDE_META[sideKey];
@@ -646,21 +737,27 @@
       </div>
       <div class="cricket-fields">
         ${rows}
+        <div class="cricket-row cricket-row-aggr">
+          <label for="cricket${sideKey}_aggr"><i class="cricket-attr-dot dot-aggr"></i>积极</label>
+          <input id="cricket${sideKey}_aggr" data-side="${sideKey}" data-group="aggr" type="number" inputmode="numeric" min="${AGGR_MIN}" max="${AGGR_MAX}" step="1" value="${def.aggr}" autocomplete="off" aria-label="${meta.label} 积极">
+          <span class="cricket-ap-hint" data-aggr-hint="${sideKey}">${aggrHintText(def.aggr)}</span>
+        </div>
         <div class="cricket-row cricket-row-ap">
           <label for="cricket${sideKey}_ap"><i class="cricket-attr-dot dot-ap"></i>行动值</label>
           <input id="cricket${sideKey}_ap" data-side="${sideKey}" data-group="ap" type="number" inputmode="numeric" min="${AP_MIN}" max="${AP_MAX}" step="1" value="${def.ap}" autocomplete="off" aria-label="${meta.label} 行动值">
-          <span class="cricket-ap-hint">每次攻击 -0.25 行动值（1 点 = 4 次攻击）</span>
+          <span class="cricket-ap-hint">每次消耗 0.25/(1+积极/100) · 退位时只扣小数、不行动</span>
         </div>
       </div>`;
   }
 
   function readRawSide(sideKey) {
-    const raw = { attrs: {}, ap: '' };
+    const raw = { attrs: {}, ap: '', aggr: '' };
     const rootEl = sideKey === 'A' ? ui.sideA : ui.sideB;
     rootEl.querySelectorAll('input[data-group]').forEach((inp) => {
       const g = inp.dataset.group;
       if (g === 'attr') raw.attrs[inp.dataset.attr] = inp.value;
       else if (g === 'ap') raw.ap = inp.value;
+      else if (g === 'aggr') raw.aggr = inp.value;
     });
     return raw;
   }
@@ -788,9 +885,15 @@
     ui.placeholder.hidden = true;
     ui.results.hidden = false;
     ui.last = { config, round, sim };
+    // 根据本回合生成的战斗记录文本，驱动火柴人战斗动画（约 10 秒 / 回合）
+    if (window.CricketAnim && typeof window.CricketAnim.load === 'function') {
+      try { window.CricketAnim.load(ui.log.textContent); } catch (animErr) { if (typeof console !== 'undefined' && console.warn) console.warn('[CricketAnim]', animErr); }
+    }
     const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (typeof ui.results.scrollIntoView === 'function') {
-      try { ui.results.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (_) { /* 忽略 */ }
+    const animCard = document.getElementById('cricketAnimCard');
+    const scrollTarget = animCard && !animCard.hidden ? animCard : ui.results;
+    if (typeof scrollTarget.scrollIntoView === 'function') {
+      try { scrollTarget.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (_) { /* 忽略 */ }
     }
     return ui.last;
   }
@@ -801,8 +904,10 @@
     ['A', 'B'].forEach((side) => {
       const rootEl = side === 'A' ? ui.sideA : ui.sideB;
       rootEl.querySelectorAll('input[data-group]').forEach((inp) => {
-        inp.value = inp.dataset.group === 'ap' ? defaultSide().ap : defaultSide().attrs[inp.dataset.attr];
+        const g = inp.dataset.group;
+        inp.value = g === 'ap' ? defaultSide().ap : g === 'aggr' ? AGGR_DEFAULT : defaultSide().attrs[inp.dataset.attr];
       });
+      updateAggrHint(side);
     });
     if (ui.simCount) ui.simCount.value = String(SIMULATIONS);
     hideError();
@@ -811,6 +916,9 @@
     ui.log.textContent = '';
     ui.summary.innerHTML = '';
     ui.last = null;
+    if (window.CricketAnim && typeof window.CricketAnim.reset === 'function') {
+      try { window.CricketAnim.reset(); } catch (animErr2) { /* 忽略动画重置失败 */ }
+    }
   }
 
   function init() {
@@ -850,6 +958,7 @@
     form.addEventListener('input', (e) => {
       if (e.target && e.target.matches && e.target.matches('input[data-group], #cricketProbCoef')) {
         e.target.removeAttribute('aria-invalid');
+        if (e.target.matches('input[data-group="aggr"]')) updateAggrHint(e.target.dataset.side);
         if (!ui.error.hidden) { ui.error.hidden = true; ui.error.textContent = ''; }
       }
     });
@@ -859,8 +968,10 @@
   return {
     ATTRS, ATTR_LABELS, COUNTERS, SIDE_META, HIDDEN, RULES, SIMULATIONS, SIM_MIN, SIM_MAX,
     ATTR_MIN, ATTR_MAX, COEF_DEFAULT, COEF_MIN, COEF_MAX, AP_MIN, AP_MAX,
+    AGGR_DEFAULT, AGGR_MIN, AGGR_MAX,
     defaultSide, defaultConfig,
-    mulberry32, randomSeed, pickStrategy, resolveClash, triggerProbability, effectiveSuppressedAttr, resolveRates, buildActionOrder, validateSide, validateCoef, validateSimCount,
+    mulberry32, randomSeed, pickStrategy, resolveClash, triggerProbability, effectiveSuppressedAttr, resolveRates,
+    apCostFor, actionsPerAp, buildChunks, buildActionOrder, validateSide, validateCoef, validateSimCount,
     simulateRound, simulateMany, formatRoundLog,
     init, resetCricket, runBattle,
     getUI: () => ui

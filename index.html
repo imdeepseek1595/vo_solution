@@ -6,8 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#070a0f">
   <title>芯盒 · 战术棋盘模拟器</title>
-  <link rel="stylesheet" href="styles.css?v=20261230b">
-  <link rel="stylesheet" href="cricket.css">
+  <link rel="stylesheet" href="styles.css?v=20261230c">
 </head>
 <body>
   <div class="bg-fx" aria-hidden="true"></div>
@@ -32,6 +31,17 @@
         <span class="top-chip subtle">6 × 6 棋盘</span>
         <span class="top-chip subtle">58 张心得卡</span>
       </div>
+
+      <nav class="page-nav" aria-label="页面切换">
+        <a class="page-nav-link is-current" href="index.html" aria-current="page" title="芯盒布阵 · 战术棋盘" aria-label="芯盒布阵">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg>
+          <span>芯盒布阵</span>
+        </a>
+        <a class="page-nav-link" href="cricket.html" title="赛博斗蛐蛐 · 角色图鉴" aria-label="赛博斗蛐蛐">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 4.5 13.5h6L9.5 21 19 10.5h-6L13 3Z"/></svg>
+          <span>赛博斗蛐蛐</span>
+        </a>
+      </nav>
 
       <div class="trait-switch" id="traitSwitch" role="group" aria-label="芯盒特性">
         <span class="trait-switch-label">芯盒特性</span>
@@ -205,81 +215,6 @@
         </div>
       </aside>
     </main>
-
-    <!-- ───────────── 底部：赛博斗蛐蛐 ───────────── -->
-    <section class="cricket-section" id="cricketSection" aria-labelledby="cricketTitle">
-      <div class="cricket-inner">
-        <header class="cricket-head">
-          <div class="cricket-heading">
-            <span class="cricket-eyebrow"><i></i>CYBER CRICKET <b>//</b> BATTLE LAB</span>
-            <h2 id="cricketTitle">赛博斗蛐蛐</h2>
-            <p>本模拟器计算公式仅模拟推理，与游戏内实际公式（未公布）不一致。不考虑人物技能和心得卡特效。仅用于参考。</p>
-          </div>
-          <div class="cricket-head-actions">
-            <label class="cricket-sim-field" for="cricketSimCount">
-              <span>模拟次数</span>
-              <input id="cricketSimCount" name="simCount" type="number" inputmode="numeric" min="1" max="100000" step="1" value="10000" autocomplete="off" form="cricketForm" aria-label="蒙特卡洛模拟次数" title="1–100,000 的整数">
-            </label>
-            <button id="btnCricketReset" class="ghost-btn" type="button" title="将双方输入恢复为默认值">恢复默认</button>
-            <button id="btnCricketFight" class="btn primary cricket-fight" type="submit" form="cricketForm">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 4.5 13.5h6L9.5 21 19 10.5h-6L13 3Z"/></svg>
-              <span>战斗</span>
-            </button>
-          </div>
-        </header>
-
-        <form id="cricketForm" class="cricket-form" novalidate>
-          <div class="cricket-global" id="cricketGlobal">
-            <label class="cricket-global-field" for="cricketProbCoef">
-              <span class="cricket-global-label">概率系数</span>
-              <input id="cricketProbCoef" name="probCoef" type="number" inputmode="decimal" min="0" max="999999" step="any" value="300" autocomplete="off" aria-label="概率系数" aria-describedby="cricketProbCoefHint">
-            </label>
-            <p class="cricket-global-hint" id="cricketProbCoefHint"><b>提示</b>该概率系数模拟影响会心、闪避、破招、格挡的触发概率，值越大触发所需要的属性越多</p>
-          </div>
-          <div class="cricket-setup">
-            <div class="cricket-side side-a" id="cricketSideA"></div>
-            <div class="cricket-side side-b" id="cricketSideB"></div>
-          </div>
-          <div class="cricket-note" id="cricketModelNote">
-            <span><b>克制链</b> 会心 → 闪避 → 破招 → 格挡 → 会心；双方各取最高属性作为策略。先拼点：克制方（优势方）策略属性 ×2.0 计入对抗值（仅拼点，战斗属性不变），拼点胜者先行动；触发概率中，被压制方（被克制方）策略属性 ×0.7，优势方与其他属性不变。</span>
-            <span><b>行动值</b> 每次攻击消耗 0.25 行动值（1 点 = 4 次攻击）；行动值整数位每减少 1（每 4 次攻击）换对方行动，行动值用尽的一方跳过。其余战斗属性使用内置默认值。</span>
-            <span><b>模拟次数</b> 可在右上角自由填写（1–100,000 的整数），默认 10,000 次；次数越多平均值越稳定，耗时也相应增加。</span>
-          </div>
-          <div class="cricket-error" id="cricketError" role="alert" hidden></div>
-        </form>
-
-        <div class="cricket-placeholder" id="cricketPlaceholder">
-          <span class="cricket-placeholder-mark" aria-hidden="true">⚔</span>
-          <div>
-            <b>等待开打</b>
-            <p>在右上角设置模拟次数后点击「战斗」：左侧输出一回合逐次出手记录，右侧汇总蒙特卡洛模拟的平均触发次数、会心额外连携值与攻防伤害。</p>
-          </div>
-        </div>
-
-        <div class="cricket-results" id="cricketResults" hidden>
-          <div class="cricket-result-card cricket-log-card">
-            <div class="cricket-result-head">
-              <div class="cricket-result-title">
-                <span class="cricket-result-eyebrow">ROUND TRACE</span>
-                <h3>一回合战斗记录</h3>
-              </div>
-              <span class="cricket-chip" id="cricketLogSeed"></span>
-            </div>
-            <pre class="cricket-log" id="cricketLog" tabindex="0" aria-label="一回合战斗记录"></pre>
-          </div>
-          <div class="cricket-result-card cricket-stats-card">
-            <div class="cricket-result-head">
-              <div class="cricket-result-title">
-                <span class="cricket-result-eyebrow">MONTE CARLO</span>
-                <h3>蒙特卡洛模拟</h3>
-              </div>
-              <span class="cricket-chip" id="cricketSimSeed"></span>
-            </div>
-            <div class="cricket-summary" id="cricketSummary"></div>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 
   <div class="modal" id="modal" hidden>
@@ -358,6 +293,5 @@
   <script src="cards-data.js"></script>
   <script src="engine.js?v=20261230c"></script>
   <script src="app.js?v=20261230b"></script>
-  <script src="cricket.js"></script>
 </body>
 </html>

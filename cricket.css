@@ -140,6 +140,7 @@
 .cricket-attr-dot.dot-block { background: var(--cat-block); box-shadow: 0 0 0 2px rgba(88, 199, 255, 0.14); }
 .cricket-attr-dot.dot-counter { background: var(--cat-break); box-shadow: 0 0 0 2px rgba(255, 176, 74, 0.14); }
 .cricket-attr-dot.dot-ap { background: #b48cff; box-shadow: 0 0 0 2px rgba(180, 140, 255, 0.14); }
+.cricket-attr-dot.dot-aggr { background: #7de3a1; box-shadow: 0 0 0 2px rgba(125, 227, 161, 0.14); }
 
 .cricket-row input {
   width: 100%; height: 37px; padding: 0 10px;
@@ -156,6 +157,9 @@
 .cricket-row-ap { grid-column: 1 / -1; grid-template-columns: 62px minmax(0, 1fr) auto; margin-top: 3px; padding-top: 10px; border-top: 1px dashed rgba(160, 190, 225, 0.12); }
 .cricket-row-ap input { border-color: rgba(180, 140, 255, 0.26); }
 .cricket-ap-hint { grid-column: 3; font-size: 11px; color: var(--dim); line-height: 1.4; padding-left: 2px; }
+.cricket-row-aggr { grid-column: 1 / -1; grid-template-columns: 62px minmax(0, 1fr) auto; margin-top: 3px; padding-top: 10px; border-top: 1px dashed rgba(160, 190, 225, 0.12); }
+.cricket-row-aggr input { border-color: rgba(125, 227, 161, 0.3); }
+.cricket-row-aggr + .cricket-row-ap { margin-top: 0; padding-top: 0; border-top: none; }
 
 .cricket-note {
   display: flex; flex-direction: column; gap: 4px;
@@ -294,7 +298,7 @@
   .cricket-side-badge { width: 36px; height: 36px; font-size: 15px; border-radius: 10px; }
   .cricket-fields { grid-template-columns: 1fr; gap: 7px; }
   .cricket-row { grid-template-columns: 56px minmax(0, 1fr); gap: 7px; }
-  .cricket-row-ap { grid-template-columns: 56px minmax(0, 1fr); padding-bottom: 2px; }
+  .cricket-row-ap, .cricket-row-aggr { grid-template-columns: 56px minmax(0, 1fr); padding-bottom: 2px; }
   .cricket-row input { height: 40px; font-size: 14px; }
   .cricket-row label { font-size: 12px; gap: 5px; }
   .cricket-ap-hint { grid-column: 2; padding-left: 2px; }
@@ -311,4 +315,67 @@
   .cricket-combo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cricket-combo-cell { padding: 7px 9px; }
   .cricket-footnote { font-size: 10.5px; gap: 4px 11px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   火柴人战斗动画（STICKMAN REPLAY）—— 每个回合（整段动画）约 10 秒
+   ═══════════════════════════════════════════════════════════════ */
+.cricket-anim-card { margin-top: 16px; position: relative; scroll-margin-top: 74px; }
+.cricket-anim-card.cricket-anim-enter { animation: cricketAnimEnter 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes cricketAnimEnter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.cricket-anim-head { background: linear-gradient(90deg, rgba(212, 255, 79, 0.05), transparent 45%, rgba(255, 92, 159, 0.05)); }
+.cricket-anim-badge {
+  display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 99px;
+  border: 1px solid rgba(95, 227, 255, 0.35); background: rgba(95, 227, 255, 0.08); color: #5fe3ff;
+  font: 800 11px/1.4 var(--font-num); letter-spacing: 0.04em; vertical-align: 2px;
+}
+.cricket-anim-stage {
+  position: relative; margin: 12px 14px 0; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(160, 190, 225, 0.16); background: #060a11;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+.cricket-anim-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #060a11; }
+.cricket-anim-caption {
+  display: flex; align-items: center; gap: 10px; margin: 10px 14px 0; padding: 9px 12px; min-height: 22px;
+  border-radius: 11px; border: 1px solid rgba(160, 190, 225, 0.12); background: rgba(4, 9, 14, 0.55);
+}
+.cricket-anim-cap-index {
+  flex: none; padding: 3px 8px; border-radius: 7px; background: rgba(212, 255, 79, 0.1);
+  border: 1px solid rgba(212, 255, 79, 0.26); color: var(--lime);
+  font: 800 11px/1.2 var(--font-num); letter-spacing: 0.04em; white-space: nowrap;
+}
+.cricket-anim-cap-text { min-width: 0; font-size: 12.5px; line-height: 1.55; color: #dbe6f3; letter-spacing: 0.01em; word-break: break-word; }
+.cricket-anim-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 10px 14px 0; }
+.cricket-anim-btn { height: 36px; padding: 0 18px; border-radius: 10px; font-size: 13px; }
+.cricket-anim-seek {
+  flex: 1 1 220px; min-width: 140px; height: 6px; -webkit-appearance: none; appearance: none;
+  border-radius: 99px; outline: none; cursor: pointer; accent-color: var(--lime);
+  background: linear-gradient(90deg, rgba(212, 255, 79, 0.55), rgba(95, 227, 255, 0.45), rgba(255, 92, 159, 0.55));
+}
+.cricket-anim-seek::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #f4fbff; border: 3px solid #0b1220; cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(212, 255, 79, 0.85), 0 0 14px rgba(212, 255, 79, 0.5);
+}
+.cricket-anim-seek::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%; background: #f4fbff; border: 3px solid #0b1220; cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(212, 255, 79, 0.85);
+}
+.cricket-anim-seek:focus-visible { outline: 2px solid rgba(212, 255, 79, 0.6); outline-offset: 4px; }
+.cricket-anim-time { flex: none; font: 700 12.5px/1 var(--font-num); color: #dbe6f3; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; white-space: nowrap; }
+.cricket-anim-state {
+  flex: none; padding: 4px 9px; border-radius: 99px; border: 1px solid rgba(160, 190, 225, 0.16);
+  background: rgba(255, 255, 255, 0.025); font: 600 11px/1.2 var(--font-ui); color: var(--muted); white-space: nowrap;
+}
+.cricket-anim-card.is-playing .cricket-anim-state { color: #0b1006; background: var(--lime); border-color: transparent; font-weight: 800; }
+.cricket-anim-note { margin: 10px 14px 14px; font-size: 11.5px; line-height: 1.75; color: var(--dim); }
+.cricket-anim-note b { color: #bfe9ff; font-weight: 700; }
+@media (max-width: 720px) {
+  .cricket-anim-card { margin-top: 12px; }
+  .cricket-anim-stage { margin: 8px 8px 0; border-radius: 11px; }
+  .cricket-anim-caption { margin: 8px 8px 0; padding: 8px 9px; }
+  .cricket-anim-controls { margin: 8px 8px 0; gap: 8px; }
+  .cricket-anim-btn { height: 34px; padding: 0 14px; font-size: 12.5px; }
+  .cricket-anim-note { margin: 8px 8px 12px; font-size: 11px; }
+  .cricket-anim-seek { flex-basis: 100%; order: 5; }
 }
