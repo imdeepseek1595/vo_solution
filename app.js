@@ -261,6 +261,7 @@
   const CAT_KEYS = ['block', 'dodge', 'crit', 'break']; // 与 CAT 的 key 一致
   const CHAR_ORDER = ['role1', 'role2', 'role3']; // 角色上场顺序即「位」的顺序（一号位 = 角色1）
   const MAIN_ATTR_KEYS = ['格挡值', '闪避值', '会心值', '破招值']; // 相邻心得卡结算给角色的四类主属性
+  const MAIN_ATTR_NAME = { block: '格挡值', dodge: '闪避值', crit: '会心值', break: '破招值' }; // 四维 key → 主属性名
   // lineup：勾选的上场角色（按 CHAR_ORDER 顺序全部上场求解；未勾选的不上场）。
   let solver = { candidates: {}, target: 'slot1', minStars: 0, lineup: CHAR_ORDER.slice(), prioAttrs: { block: '', dodge: '', crit: '', break: '' }, exclude: { role1: [], role2: [], role3: [] } };
 
@@ -433,7 +434,9 @@
     const garrison = Number(ch.garrisonPct || 0);
     const gains = ch.gains || { sources: [], mainStats: {}, attrs: [] };
     const gainStats = Object.entries(gains.mainStats);
-    const attrCells = ATTRS.map((a) => `<div class="ch-attr" data-attr="${a}"><span>${ATTR_NAME[a]}</span><b>${ch.attrs[a]}</b></div>`).join('');
+    const mainGainMap = gains.mainStats || {};
+    // 三维不会随心得卡变化，悬浮窗展示真正会变的四维（格挡值 / 闪避值 / 会心值 / 破招值）。
+    const attrCells = CAT_KEYS.map((k) => `<div class="ch-attr" data-attr="${k}"><span><i></i>${MAIN_ATTR_NAME[k]}</span><b>${fmtNum(Number(mainGainMap[MAIN_ATTR_NAME[k]]) || 0)}</b></div>`).join('');
     const totalChips = [];
     gainStats.forEach(([name, value]) => totalChips.push(`<span class="ch-gain-chip">${esc(name)} <b>+${fmtNum(value)}</b></span>`));
     (gains.attrs || []).forEach((a) => totalChips.push(`<span class="ch-gain-chip pct">${esc(a.name)} <b>+${fmtPct(a.percent)}</b></span>`));
@@ -442,7 +445,7 @@
       : '';
     const gainsBlock = gains.sources.length
       ? `<div class="ch-gain-chips">${totalChips.join('') || '<span class="ch-empty">无固定主属性加成</span>'}</div>${sourcesHtml}`
-      : '<div class="ch-empty">相邻 8 格（上下左右紧邻，斜对角不算）还没有心得卡。放置后会在这里汇总固定主属性、百分比词条与特性，不会改变角色三维。</div>';
+      : '<div class="ch-empty">相邻 8 格（上下左右紧邻，斜对角不算）还没有心得卡。放置后会在这里汇总四维加成（格挡值 / 闪避值 / 会心值 / 破招值）、百分比词条与特性；意志 / 逻辑 / 感知不会被心得卡改变。</div>';
     const flags = [];
     if (garrison > 0) flags.push(`<span class="ch-flag on">驻场增伤 +${garrison}%${garrisonSourceName() ? `（${garrisonSourceName()}）` : ''}</span>`);
     if (ch.assistPct > 0) flags.push(`<span class="ch-flag on">援助增伤 +${ch.assistPct}%</span>`);
@@ -456,7 +459,7 @@
         <span class="ch-pos">R${ch.r + 1}·C${ch.c + 1} · SLOT 0${ch.slot}</span>
       </div>
       <div class="ch-sec">
-        <div class="ch-sec-title"><span>角色三维</span><em>基础属性 · 不受心得卡影响</em></div>
+        <div class="ch-sec-title"><span>角色四维</span><em>相邻心得卡提供 · 三维见编队栏</em></div>
         <div class="ch-attr-row">${attrCells}</div>
         ${flags.length ? `<div class="ch-flags">${flags.join('')}</div>` : ''}
       </div>
@@ -1380,9 +1383,18 @@
     const hintHtml = isTriangle ? triangleHint : isVillage ? villageHint : hefeng
       ? `<div class="overview-hint"><b>结算：</b>卡面条目 + 破阵推演（全队感知每满 300 得 1★，破招 / 会心心得卡每张最多 +${E.KNIGHT_CARD_CAP}★）+ 合锋破阵（芯盒内角色不少于 ${E.HEFENG.cornerMinChars} 名时，与位于角落的角色相邻的心得卡各 +${E.HEFENG.cornerStars}★）→ 封顶 → 总星级；角色三维只取左侧设置的基础值，心得卡与总星级不再改变三维。锋芒毕露：芯盒总星数不低于 ${E.HEFENG.burstMinStars} 时，每名角色驻场增伤 +${E.HEFENG.burstGarrisonPerStar}%/★、抗压 +${E.HEFENG.burstResiliencePerStar}/★（当前总星 ${ev.totalStars}★，${fm.active ? `驻场增伤 +${fm.garrisonPct}%、抗压 +${fm.resilience}` : '未激活'}）。驻场增伤属于独立增伤，不改三属性、不参与卡星；攻击 / 抗压 / 同接为破阵推演附带的面板属性，也不参与卡星判定。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`
       : `<div class="overview-hint"><b>结算：</b>卡面条目 + 区域骑士（芯盒内恰好 ${E.ZONE_KNIGHT_REQUIRED_CHARS} 名角色时，特殊格心得卡 +${E.SPECIAL_CARD_STARS}★）+ 骑士直觉（全队感知每满 300 得 1★，破招 / 格挡心得卡每张最多 +${E.KNIGHT_CARD_CAP}★）→ 封顶 → 总星级；角色三维只取左侧设置的基础值，心得卡与总星级不再改变三维。覆盖特殊格的角色另获得 ${GARRISON_PCT_TEXT}「驻场增伤」，属于独立增伤，不改三属性、不参与卡星。攻击 / 抗压 / 间接为骑士直觉附带的面板属性，也不参与卡星判定。点击棋盘上的卡片可查看单卡明细；悬浮在棋盘心得卡或卡库卡片上可快速查看相邻加成与星星构成；选中已放置的心得卡可切换 Lv.1–${E.MAX_CARD_LEVEL}。</div>`;
+    // 星图速览：展示全队四维（格挡值 / 闪避值 / 会心值 / 破招值）合计，三维只由左侧基础值决定，不再在此重复展示。
+    const teamMain = {};
+    MAIN_ATTR_KEYS.forEach((k) => { teamMain[k] = 0; });
+    (ev.effectiveChars || []).forEach((c) => {
+      const ms = c && c.gains && c.gains.mainStats;
+      if (!ms) return;
+      MAIN_ATTR_KEYS.forEach((k) => { teamMain[k] += Number(ms[k]) || 0; });
+    });
+    const teamMainCells = CAT_KEYS.map((k) => `<div class="team-attr" data-attr="${k}"><span><i></i>全队${MAIN_ATTR_NAME[k]}</span><b>${fmtNum(Math.round(teamMain[MAIN_ATTR_NAME[k]] * 100) / 100)}</b></div>`).join('');
     inspector.innerHTML = `
       <div class="ins-head"><div class="ins-head-main"><span class="ins-title overview">星图速览</span><span class="pos-chip">TOTAL ${ev.totalStars}★</span><span class="pos-chip">${esc(stackChip)}</span><span class="pos-chip mode-chip">${esc(ev.traitModeLabel || '区域骑士')}</span></div></div>
-      <div class="team-attrs">${ATTRS.map((a) => `<div class="team-attr" data-attr="${a}"><span><i></i>全队${ATTR_NAME[a]}</span><b>${team[a]}</b></div>`).join('')}</div>
+      <div class="team-attrs">${teamMainCells}</div>
       <div class="trait-list">${traitsHtml}</div>
       ${knightBox}
       ${hintHtml}`;
@@ -2442,9 +2454,12 @@
   const importApply = $('importApply');
   const importMsg = $('importMsg');
   const importPromptText = $('importPromptText');
+  const importFootNote = $('importFootNote');
   const IMPORT_NAME_MAP = new Map(DATA.cards.map((c) => [normImportName(c.name), c]));
   let importLastFocus = null;
   let importCopyTimer = 0;
+  const importApplyLabelCards = importApply ? importApply.textContent : '导入到候选库';
+  const importFootNoteCards = importFootNote ? importFootNote.textContent : '';
 
   function normImportName(v) {
     return String(v == null ? '' : v).replace(/[\s\u3000]+/g, '');
@@ -2484,6 +2499,43 @@
     return { items, unknown, bad, total };
   }
 
+  /* 数值导入：按分号或换行分割，按顺序填入 角色1 → 角色2 → 角色3 的 意志 / 逻辑 / 感知（共 9 个槽位，9 个数字时填满）。
+   * 不是数值输入时返回 null（交给 parseImportText 按心得卡解析）；否则返回 { values, bad, total }。 */
+  const IMPORT_NUM_RE = /^[+-]?\d+(?:\.\d+)?$/;
+  const IMPORT_NUM_SLOTS = [];
+  CHAR_ORDER.forEach((cid) => {
+    const cm = CHAR_MAP.get(cid);
+    ATTRS.forEach((attr) => {
+      IMPORT_NUM_SLOTS.push({ charId: cid, attr, charName: cm ? cm.name : cid, attrName: ATTR_NAME[attr] });
+    });
+  });
+
+  function parseImportNumbers(text) {
+    const segs = String(text == null ? '' : text).split(/[;；\n\r]+/).map((s) => s.trim()).filter(Boolean);
+    if (!segs.length) return null;
+    const hasNum = segs.some((s) => IMPORT_NUM_RE.test(s));
+    const hasCardMark = segs.some((s) => /[×xX*＊]/.test(s));
+    if (!hasNum || hasCardMark) return null;
+    const values = []; const bad = [];
+    segs.forEach((seg) => {
+      if (!/^[+-]?\d+$/.test(seg)) { bad.push({ raw: seg, reason: '应为 0–9999 的整数' }); return; }
+      const value = parseInt(seg, 10);
+      if (!Number.isFinite(value) || value < 0 || value > 9999) { bad.push({ raw: seg, reason: '数值超出范围（0–9999）' }); return; }
+      if (values.length >= IMPORT_NUM_SLOTS.length) { bad.push({ raw: seg, reason: '超出 9 个槽位（3 名角色 × 3 项属性）' }); return; }
+      const slot = IMPORT_NUM_SLOTS[values.length];
+      values.push({ ...slot, value, current: state.roster[slot.charId][slot.attr] });
+    });
+    return { values, bad, total: values.length };
+  }
+
+  function setImportMode(mode) {
+    const isNum = mode === 'numbers';
+    if (importApply) importApply.textContent = isNum ? '导入数值到角色' : importApplyLabelCards;
+    if (importFootNote) importFootNote.textContent = isNum
+      ? '按顺序写入 角色1 → 角色3 的 意志 / 逻辑 / 感知 · 不清空候选库与棋盘 · 可撤销'
+      : importFootNoteCards;
+  }
+
   function setImportMsg(msg, type) {
     if (!importMsg) return;
     if (!msg) { importMsg.hidden = true; importMsg.textContent = ''; importMsg.className = 'import-msg'; return; }
@@ -2495,15 +2547,40 @@
   function renderImportPreview() {
     if (!importInput || !importPreview) return;
     const text = importInput.value;
-    const parsed = parseImportText(text);
+    const numbers = text.trim() ? parseImportNumbers(text) : null;
+    const parsed = numbers ? null : parseImportText(text);
     if (!text.trim()) {
       importSummary.textContent = '等待输入';
       importSummary.className = 'import-summary';
-      importPreview.innerHTML = '<div class="import-empty">粘贴 AI 的识别结果后，这里会显示匹配到的心得卡与数量。</div>';
+      importPreview.innerHTML = '<div class="import-empty">粘贴 AI 的识别结果后，这里会显示匹配到的心得卡与数量；也可以粘贴用 ; 或回车分隔的角色数值（最多 9 个）。</div>';
       importApply.disabled = true;
       setImportMsg('');
+      setImportMode('cards');
       return;
     }
+    if (numbers) {
+      const parts = [];
+      if (numbers.values.length) parts.push(`识别到 ${numbers.values.length} 个数值`);
+      if (numbers.bad.length) parts.push(`无效 ${numbers.bad.length} 个`);
+      importSummary.textContent = parts.join(' · ') || '没有可导入的数值';
+      importSummary.className = 'import-summary' + (numbers.values.length ? ' ok' : numbers.bad.length ? ' warn' : '');
+      let html = '';
+      if (numbers.values.length) {
+        html += '<div class="import-list">' + numbers.values.map((v) => {
+          const changed = v.value !== v.current;
+          return `<div class="import-item import-item-num" data-attr="${v.attr}"><span class="import-item-cat">${esc(v.charName)}</span><span class="import-item-name">${esc(v.attrName)}</span><span class="import-item-old">${changed ? `当前 ${fmtNum(v.current)} →` : '当前相同'}</span><span class="import-item-count">${fmtNum(v.value)}</span></div>`;
+        }).join('') + '</div>';
+      }
+      if (numbers.bad.length) {
+        html += '<div class="import-issues"><div class="import-issues-title">无效数值（不会导入）</div>' + numbers.bad.map((b) => `<div class="import-issue bad"><span class="import-issue-raw">${esc(b.raw)}</span><span class="import-issue-reason">${esc(b.reason)}</span></div>`).join('') + '</div>';
+      }
+      importPreview.innerHTML = html || '<div class="import-empty">没有可导入的数值。</div>';
+      importApply.disabled = numbers.values.length === 0;
+      setImportMode('numbers');
+      setImportMsg(numbers.bad.length ? `${numbers.bad.length} 个数值无效已忽略：数值应为 0–9999 的整数，按分号或换行分割，最多 9 个。` : '', 'warn');
+      return;
+    }
+    setImportMode('cards');
     const parts = [];
     if (parsed.items.length) parts.push(`匹配到 ${parsed.items.length} 种、共 ${parsed.total} 张`);
     if (parsed.unknown.length) parts.push(`未匹配 ${parsed.unknown.length} 条`);
@@ -2583,6 +2660,23 @@
   /** 把解析出的卡片按数量累加进求解器候选库（候选区），保留原有候选与棋盘 */
   function applyImport() {
     if (!importInput) return;
+    const numbers = parseImportNumbers(importInput.value);
+    if (numbers) {
+      if (!numbers.values.length) {
+        setImportMsg('没有可导入的数值：请输入 0–9999 的整数，按分号或换行分割，最多 9 个。', 'warn');
+        return;
+      }
+      const changed = commit((draft) => {
+        numbers.values.forEach((v) => { draft.roster[v.charId][v.attr] = v.value; });
+      });
+      if (changed === false) {
+        setImportMsg('这些数值与角色当前属性一致，未做改动。', 'ok');
+        return;
+      }
+      toast(`已导入 ${numbers.values.length} 个数值到角色三维`, 'success');
+      closeImport();
+      return;
+    }
     const parsed = parseImportText(importInput.value);
     if (!parsed.items.length) {
       setImportMsg('没有可导入的心得卡：请检查输入是否为「名称×数量;名称×数量;…」格式，且名称与卡库一致。', 'warn');
@@ -2797,6 +2891,12 @@
      const screen = perf.screenCandidates ? ` · 预筛保留 ${perf.screenKept}/${perf.screenCandidates}` : '';
      return ` · 评分 ${perf.evalCalls} 次/${Math.round(perf.evalTimeMs)}ms${screen}`;
    }
+   // 求解进度实时统计：累计评分次数 + 平均每 10000 次评分的耗时（= 累计评分耗时 / 评分次数 × 10000）。
+   // 尚无评分时平均值显示「—」，避免误报 0ms。
+   function perfProgressNote() {
+     const avg = perf.evalCalls > 0 ? Math.round((perf.evalTimeMs / perf.evalCalls) * 10000) : null;
+     return ` · 评分 ${perf.evalCalls} 次 · 平均每万次评分耗时 ${avg === null ? '—' : `${avg}ms`}`;
+   }
 
    // 逐状态评分：直接调用规则引擎，不做逐状态缓存。
    // 实测拼规范化签名 + 查/改 Map 的成本与一次 evaluate 相当，而束搜索内部已有状态去重、逐状态命中率极低；
@@ -2928,8 +3028,8 @@
     }
     starSolving = true;
     resetPerf();
-    setSolverStatus('求解中…', '');
-    setSolvingOverlay(true, '求解中…');
+    setSolverStatus(`求解中…${perfProgressNote()}`, '');
+    setSolvingOverlay(true, `求解中…${perfProgressNote()}`);
     setTimeout(async () => {
       try { await solveStarsNow(avail); }
       finally { starSolving = false; setSolvingOverlay(false); }
@@ -3063,7 +3163,7 @@
       const now = Date.now();
       if (now - lastLayerReport < 60) return;
       lastLayerReport = now;
-      setSolverStatus(`求解中… 已评估 ${curDone}/${totalL} 个布局 · 卡 ${li}/${totalLi}`, '');
+      setSolverStatus(`求解中… 已评估 ${curDone}/${totalL} 个布局 · 卡 ${li}/${totalLi}${perfProgressNote()}`, '');
     };
 
     // 束宽随角色数收窄，并按卡数自适应：卡数少（≤8 张）时用满束宽保证正确性（正是 21★→22★、22★→25★ 的修复关键），
@@ -3264,7 +3364,7 @@
       fromCache = true;
     } else {
       best = await computeStarPlan(avail, lineup, (done, total) => {
-        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局`, '');
+        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局${perfProgressNote()}`, '');
       });
       planCacheSet(planKey, { best });
     }
@@ -3319,8 +3419,8 @@
     }
     attrSolving = true;
     resetPerf();
-    setSolverStatus('求解中…', '');
-    setSolvingOverlay(true, '求解中…');
+    setSolverStatus(`求解中…${perfProgressNote()}`, '');
+    setSolvingOverlay(true, `求解中…${perfProgressNote()}`);
     // 先让状态渲染，再分片异步搜索（约 1–3 秒，期间不阻塞页面）。
     setTimeout(async () => {
       try {
@@ -3674,7 +3774,7 @@
           if (betterThan(cand, exactBest)) exactBest = cand;
         }
       }, (done, total) => {
-        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局`, '');
+        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局${perfProgressNote()}`, '');
       });
       if (!exactAborted && exactBest) best = exactBest;
     }
@@ -3685,7 +3785,7 @@
         const cand = { st: r.st, pool: r.pool, satGoals: r.satGoals, leadGoals: r.leadGoals, score: r.score, stars: r.stars, sat: r.sat };
         if (betterThan(cand, best)) best = cand;
       }, (done, total) => {
-        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局`, '');
+        setSolverStatus(`求解中… 已评估 ${done}/${total} 个布局${perfProgressNote()}`, '');
       });
 
       // 保底按需触发：仅在还没有可部署方案，或设置了最低星星约束时才跑一次星星求解并取更优者。
@@ -3693,7 +3793,7 @@
       // （例如只满足了下限却没拿到更高星），因此保留保底；minStars=0 且已有方案时硬约束已满足，跳过可省下约一半属性求解耗时。
       if (!best || minStars > 0) {
         const starBest = await computeStarPlan(avail, lineup, (done, total) => {
-          setSolverStatus(`星星求解保底中… 已评估 ${done}/${total} 个布局`, '');
+          setSolverStatus(`星星求解保底中… 已评估 ${done}/${total} 个布局${perfProgressNote()}`, '');
         });
         if (starBest) {
           const m = metricsOf(starBest.st);
@@ -4042,6 +4142,7 @@
     addCandidate: candidateAdd,
     addCardsToCandidates,
     parseImportText,
+    parseImportNumbers,
     openImport,
     closeImport,
     applyImport,

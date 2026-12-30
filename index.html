@@ -241,8 +241,8 @@
             <div class="cricket-side side-b" id="cricketSideB"></div>
           </div>
           <div class="cricket-note" id="cricketModelNote">
-            <span><b>克制链</b> 会心 → 闪避 → 破招 → 格挡 → 会心；双方各取最高属性作为策略。优势方策略触发率 +10 个百分点，被压制方策略触发率 ×0.7。</span>
-            <span><b>行动值</b> 1 点 = 本回合 1 次出手；双方行动值放入同一池随机排序。其余战斗属性使用内置默认值。</span>
+            <span><b>克制链</b> 会心 → 闪避 → 破招 → 格挡 → 会心；双方各取最高属性作为策略。先拼点：克制方（优势方）策略属性 ×2.0 计入对抗值（仅拼点，战斗属性不变），拼点胜者先行动；触发概率中，被压制方（被克制方）策略属性 ×0.7，优势方与其他属性不变。</span>
+            <span><b>行动值</b> 每次攻击消耗 0.25 行动值（1 点 = 4 次攻击）；行动值整数位每减少 1（每 4 次攻击）换对方行动，行动值用尽的一方跳过。其余战斗属性使用内置默认值。</span>
             <span><b>模拟次数</b> 可在右上角自由填写（1–100,000 的整数），默认 10,000 次；次数越多平均值越稳定，耗时也相应增加。</span>
           </div>
           <div class="cricket-error" id="cricketError" role="alert" hidden></div>
@@ -321,10 +321,10 @@
         </section>
         <section class="import-input-box" aria-label="AI 识别结果输入">
           <div class="import-input-head">
-            <h3>粘贴 AI 的识别结果</h3>
-            <span>格式：名称×数量;名称×数量;…</span>
+            <h3>粘贴 AI 的识别结果或角色数值</h3>
+            <span>心得卡：名称×数量;名称×数量;…　角色数值：用 ; 或回车分隔，最多 9 个</span>
           </div>
-          <textarea id="importInput" class="import-textarea" rows="4" spellcheck="false" autocomplete="off" placeholder="例如：钢铁意志×2;逻辑防卫×1;…" aria-label="AI 识别结果输入框"></textarea>
+          <textarea id="importInput" class="import-textarea" rows="4" spellcheck="false" autocomplete="off" placeholder="例如：钢铁意志×2;逻辑防卫×1;…&#10;或角色数值：320;480;300;300;120;200;120;180;480" aria-label="AI 识别结果或角色数值输入框"></textarea>
           <div class="import-msg" id="importMsg" role="status" hidden></div>
           <div class="import-preview-head">
             <h3>解析预览</h3>
@@ -334,7 +334,7 @@
         </section>
       </div>
       <div class="modal-foot import-foot">
-        <span class="import-foot-note">不会清空原有候选与棋盘 · 同名卡片自动合并计数</span>
+        <span class="import-foot-note" id="importFootNote">不会清空原有候选与棋盘 · 同名卡片自动合并计数</span>
         <div class="import-foot-actions">
           <button class="ghost-btn" id="importClear" type="button">清空输入</button>
           <button class="ghost-btn" id="importCancel" type="button" data-import-close="cancel">关闭</button>
@@ -357,7 +357,7 @@
 
   <script src="cards-data.js"></script>
   <script src="engine.js"></script>
-  <script src="app.js?v=20261229b"></script>
+  <script src="app.js?v=20261230a"></script>
   <script src="cricket.js"></script>
 </body>
 </html>

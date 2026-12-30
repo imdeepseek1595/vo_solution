@@ -34,8 +34,10 @@
     critMult: 1.5,       // 会心：本次伤害 ×1.5
     counterRatio: 0.3,   // 破招：追加等同于原始伤害 30% 的同接伤害
     counterMult: 1.0,
-    advantageAdd: 0.10,  // 优势方策略触发率 +10 个百分点
-    suppress: 0.7,       // 被压制方策略触发率 ×0.7
+    clashMult: 2.0,      // 拼点：优势方（克制方）的策略属性 ×2.0（仅对抗值，不改变战斗属性）
+    suppress: 0.3,       // 触发概率：被压制方（被克制方）的策略属性降低 30%（属性 ×(1 − 0.3) = ×0.7）
+    apCost: 0.25,        // 每次攻击消耗 0.25 行动值
+    apPerTurn: 1,        // 行动值整数位每减少 1（消耗 1 点 = 4 次攻击）换对方行动
     probCap: 1,
     comboBase: 20,       // 会心额外连携值：1 号位 +20（同时拆出 2 号位 +12、3 号位 +8）
     combo2: 12,
@@ -90,22 +92,48 @@
     const aStrategy = pickStrategy(a.attrs);
     const bStrategy = pickStrategy(b.attrs);
     let advantage = null;
-    let reason;
+    let relation;
     if (COUNTERS[aStrategy] === bStrategy) {
       advantage = 'A';
-      reason = `我方「${attrLabel(aStrategy)}」克制敌方「${attrLabel(bStrategy)}」`;
+      relation = `我方「${attrLabel(aStrategy)}」克制敌方「${attrLabel(bStrategy)}」`;
     } else if (COUNTERS[bStrategy] === aStrategy) {
       advantage = 'B';
-      reason = `敌方「${attrLabel(bStrategy)}」克制我方「${attrLabel(aStrategy)}」`;
+      relation = `敌方「${attrLabel(bStrategy)}」克制我方「${attrLabel(aStrategy)}」`;
     } else {
-      reason = `我方「${attrLabel(aStrategy)}」对敌方「${attrLabel(bStrategy)}」无克制关系`;
+      relation = `我方「${attrLabel(aStrategy)}」对敌方「${attrLabel(bStrategy)}」无克制关系`;
+    }
+    const aAttr = Number(a.attrs[aStrategy]);
+    const bAttr = Number(b.attrs[bStrategy]);
+    // 拼点时只有优势方（克制方）的策略属性 ×2.0；被压制方与其他属性不变；战斗时不翻倍。
+    const aMult = advantage === 'A' ? RULES.clashMult : 1;
+    const bMult = advantage === 'B' ? RULES.clashMult : 1;
+    const aValue = Math.round(aAttr * aMult * 1e6) / 1e6;
+    const bValue = Math.round(bAttr * bMult * 1e6) / 1e6;
+    let winner = null;
+    if (aValue > bValue) winner = 'A';
+    else if (bValue > aValue) winner = 'B';
+    const tie = winner === null;
+    // 平手约定：有克制关系时由优势方（克制方）先行动；无克制关系时由我方（挑战方）先行动。
+    const first = tie ? (advantage || 'A') : winner;
+    const reason = advantage
+      ? `${relation} → ${sideLabel(advantage)}为优势方（克制方），${sideLabel(advantage)}策略属性 ×${RULES.clashMult.toFixed(1)} 计入对抗值；${sideLabel(advantage === 'A' ? 'B' : 'A')}为被压制方（被克制方），拼点属性不翻倍`
+      : `${relation} → 双方均不翻倍，按各自策略属性比较对抗值`;
+    let outcome;
+    if (tie) {
+      outcome = `对抗值平手（我方 ${aValue} = 敌方 ${bValue}）→ ${sideLabel(first)}先行动`;
+    } else {
+      const winVal = winner === 'A' ? aValue : bValue;
+      const loseVal = winner === 'A' ? bValue : aValue;
+      outcome = `对抗值 ${sideLabel(winner)} ${winVal} > ${sideLabel(winner === 'A' ? 'B' : 'A')} ${loseVal} → ${sideLabel(winner)}拼点胜利，先行动`;
     }
     return {
       aStrategy, bStrategy,
-      aValue: a.attrs[aStrategy] * 2, // 对抗值 = 策略属性 ×2
-      bValue: b.attrs[bStrategy] * 2,
+      aAttr, bAttr,
+      aMult, bMult,
+      aValue, bValue,
       advantage,
-      reason
+      winner, first, tie,
+      reason, outcome
     };
   }
 
@@ -116,6 +144,11 @@
     const denom = a + k;
     if (!(denom > 0)) return 0;
     return clamp(a / denom, 0, RULES.probCap);
+  }
+
+  function effectiveSuppressedAttr(rawAttr) {
+    // 被压制方策略属性 ×(1 − suppress) = ×0.7（只作用于触发概率计算，不改变战斗属性本身）
+    return Math.round(Number(rawAttr) * (1 - RULES.suppress) * 1e6) / 1e6;
   }
 
   function resolveRates(config, clash) {
@@ -132,18 +165,29 @@
       }
     }
     if (clash.advantage) {
-      const win = clash.advantage;
-      const lose = win === 'A' ? 'B' : 'A';
-      const winAttr = clash[win === 'A' ? 'aStrategy' : 'bStrategy'];
-      const loseAttr = clash[win === 'A' ? 'bStrategy' : 'aStrategy'];
-      const baseW = baseRates[win][winAttr];
-      const baseL = baseRates[lose][loseAttr];
-      const finalW = clamp(baseW + RULES.advantageAdd, 0, RULES.probCap);
-      const finalL = clamp(baseL * RULES.suppress, 0, RULES.probCap);
-      rates[win][winAttr] = finalW;
-      rates[lose][loseAttr] = finalL;
-      rateMods[win] = { attr: winAttr, base: baseW, final: finalW, kind: 'advantage' };
-      rateMods[lose] = { attr: loseAttr, base: baseL, final: finalL, kind: 'suppress' };
+      const adv = clash.advantage;                       // 优势方（克制方）
+      const sup = adv === 'A' ? 'B' : 'A';               // 被压制方（被克制方）
+      const advAttr = clash[adv === 'A' ? 'aStrategy' : 'bStrategy'];
+      const supAttr = clash[adv === 'A' ? 'bStrategy' : 'aStrategy'];
+      const advRaw = Number(config[adv].attrs[advAttr]);
+      const supRaw = Number(config[sup].attrs[supAttr]);
+      // 优势方策略属性 ×1.0（不变）；被压制方策略属性 ×0.7 后再换算触发概率；其他属性不变。
+      const advEff = Math.round(advRaw * 1e6) / 1e6;
+      const supEff = effectiveSuppressedAttr(supRaw);
+      const advFinal = triggerProbability(advEff, coef);
+      const supFinal = triggerProbability(supEff, coef);
+      rates[adv][advAttr] = advFinal;
+      rates[sup][supAttr] = supFinal;
+      rateMods[adv] = {
+        attr: advAttr, kind: 'advantage',
+        base: baseRates[adv][advAttr], final: advFinal,
+        rawAttr: advRaw, attrMult: 1, effectiveAttr: advEff
+      };
+      rateMods[sup] = {
+        attr: supAttr, kind: 'suppress',
+        base: baseRates[sup][supAttr], final: supFinal,
+        rawAttr: supRaw, attrMult: 1 - RULES.suppress, effectiveAttr: supEff
+      };
     }
     return { baseRates, rates, rateMods };
   }
@@ -214,25 +258,35 @@
     target.total += stress + viewers;
   }
 
-  function shufflePool(pool, rng) {
-    const arr = pool.slice();
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(rng() * (i + 1));
-      const t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  /* 行动顺序：每次攻击消耗 0.25 行动值；拼点胜利者先行动；
+     行动值整数位每减少 1（消耗 1 点 = 4 次攻击）换对方行动；
+     一方行动值耗尽后由另一方继续，双方耗尽后结束。 */
+  function buildActionOrder(apA, apB, first) {
+    const units = { A: Math.round(Number(apA) * 4), B: Math.round(Number(apB) * 4) };
+    const perTurn = Math.max(1, Math.round(Number(RULES.apPerTurn) * 4)); // 1 点 = 4 次攻击
+    const order = [];
+    let actor = first === 'B' ? 'B' : 'A';
+    let guard = 0;
+    while ((units.A > 0 || units.B > 0) && guard < 100000) {
+      guard += 1;
+      if (units[actor] <= 0) { actor = actor === 'A' ? 'B' : 'A'; continue; }
+      const attacks = Math.min(perTurn, units[actor]);
+      for (let i = 0; i < attacks; i++) { units[actor] -= 1; order.push(actor); }
+      actor = actor === 'A' ? 'B' : 'A';
     }
-    return arr;
+    return order;
   }
 
-  function simulateRound(config, seed) {
+  function simulateRound(config, seed, options) {
+    const detail = !options || options.detail !== false;
     const a = config.A, b = config.B;
     const clash = resolveClash(a, b);
     const rateInfo = resolveRates(config, clash);
     const rng = mulberry32(seed >>> 0);
 
-    const pool = [];
-    for (let i = 0; i < a.ap; i++) pool.push('A');
-    for (let i = 0; i < b.ap; i++) pool.push('B');
-    const order = shufflePool(pool, rng);
+    // 行动顺序由拼点胜者与行动值决定（不再随机排序）
+    const order = buildActionOrder(a.ap, b.ap, clash.first);
+    const apUnits = { A: Math.round(a.ap * 4), B: Math.round(b.ap * 4) }; // 以 0.25 为单位，避免浮点误差
 
     const pools = {
       A: { stress: HIDDEN.stress, viewers: HIDDEN.viewers },
@@ -240,6 +294,7 @@
     };
     const summary = { A: emptySideSummary(), B: emptySideSummary() };
     const actions = [];
+    let actionCount = 0;
     let aborted = false, battleOver = false, winner = null;
 
     for (let i = 0; i < order.length; i++) {
@@ -248,6 +303,12 @@
       const actorRates = rateInfo.rates[actor];
       const targetRates = rateInfo.rates[target];
       const before = { stress: pools[target].stress, viewers: pools[target].viewers };
+      const apCostUnits = Math.max(1, Math.round(Number(RULES.apCost) * 4));
+      const apBeforeUnits = apUnits[actor];
+      apUnits[actor] = Math.max(0, apUnits[actor] - apCostUnits);
+      const apBefore = apBeforeUnits / 4;
+      const apAfter = apUnits[actor] / 4;
+      actionCount += 1;
 
       let dodged = false, blocked = false, crit = false, counter = false;
       let raw = 0, stressDamage = 0, normalViewers = 0, counterViewers = 0, viewerDamage = 0, combo = 0;
@@ -293,12 +354,15 @@
       const after = { stress: pools[target].stress, viewers: pools[target].viewers };
       const outcome = dodged ? '闪避' : blocked ? '格挡' : (crit && counter ? '会心+破招' : crit ? '会心' : counter ? '破招' : '普通');
       const defeated = after.viewers <= 0;
-      actions.push({
-        index: i + 1, actor, target, outcome,
-        dodged, blocked, crit, counter,
-        raw, stressDamage, normalViewers, counterViewers, viewerDamage, combo,
-        before, after, defeated
-      });
+      if (detail) {
+        actions.push({
+          index: i + 1, actor, target, outcome,
+          dodged, blocked, crit, counter,
+          raw, stressDamage, normalViewers, counterViewers, viewerDamage, combo,
+          before, after, defeated,
+          apBefore, apAfter
+        });
+      }
 
       if (defeated) {
         battleOver = true;
@@ -332,11 +396,13 @@
         B: { attrs: clone(b.attrs), ap: b.ap, strategy: clash.bStrategy }
       },
       clash,
+      first: clash.first,
       baseRates: rateInfo.baseRates,
       rates: rateInfo.rates,
       rateMods: rateInfo.rateMods,
       order,
       actions,
+      actionCount,
       summary,
       battleOver, winner, aborted,
       hidden: { ...HIDDEN }
@@ -361,7 +427,7 @@
 
     for (let i = 0; i < count; i++) {
       const roundSeed = (baseSeed + Math.imul(i + 1, 0x9E3779B1)) >>> 0;
-      const r = simulateRound(config, roundSeed);
+      const r = simulateRound(config, roundSeed, { detail: false });
       for (const side of ['A', 'B']) {
         for (const k of ATTRS) {
           sum.counts[side][k] += r.summary[side].counts[k];
@@ -378,7 +444,7 @@
         sum.remaining[side].stress += r.summary[side].remaining.stress;
         sum.remaining[side].viewers += r.summary[side].remaining.viewers;
       }
-      sum.actions += r.actions.length;
+      sum.actions += r.actionCount;
       if (r.battleOver) sum.battleOver += 1;
       if (r.winner === 'A') sum.wins.A += 1;
       else if (r.winner === 'B') sum.wins.B += 1;
@@ -416,14 +482,22 @@
   function fmtViewer(v) { return Number.isInteger(v) ? String(v) : v.toFixed(1); }
   function fmtDamage(v) { return Number.isInteger(v) ? String(v) : v.toFixed(1); }
 
+  function fmtAttrNum(v) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return String(v);
+    if (Number.isInteger(n)) return String(n);
+    return String(Math.round(n * 100) / 100);
+  }
+
   function formatRateLine(report, side) {
     const mod = report.rateMods[side];
     return ATTRS.map((attr) => {
       const fin = report.rates[side][attr];
       if (mod && mod.attr === attr) {
-        const base = pct(report.baseRates[side][attr]);
-        const why = mod.kind === 'advantage' ? `基础 ${base} + 10%` : `基础 ${base} × 0.7`;
-        return `${attrLabel(attr)} ${pct(fin)}（${why}）`;
+        if (mod.kind === 'advantage') {
+          return `${attrLabel(attr)} ${pct(fin)}（属性 ${fmtAttrNum(mod.rawAttr)} × ${Number(mod.attrMult).toFixed(1)}，不变）`;
+        }
+        return `${attrLabel(attr)} ${pct(fin)}（属性 ${fmtAttrNum(mod.rawAttr)} × ${fmtAttrNum(mod.attrMult)} = ${fmtAttrNum(mod.effectiveAttr)}，被压制）`;
       }
       return `${attrLabel(attr)} ${pct(fin)}`;
     }).join(' ｜ ');
@@ -431,7 +505,8 @@
 
   function formatActionLog(act) {
     const actor = sideLabel(act.actor), target = sideLabel(act.target);
-    const head = `[${String(act.index).padStart(2, '0')}] ${actor} → ${target}：`;
+    const apNote = act.apBefore === undefined ? '' : `（${actor}行动值 ${fmtAttrNum(act.apBefore)} → ${fmtAttrNum(act.apAfter)}）`;
+    const head = `[${String(act.index).padStart(2, '0')}] ${actor} → ${target}${apNote}：`;
     if (act.dodged) {
       return `${head}闪避！本次伤害完全无效（${target} 抗压 ${fmtDamage(act.before.stress)} / 同接 ${fmtViewer(act.before.viewers)} 不变）`;
     }
@@ -480,28 +555,48 @@
     L.push(`回合种子：${report.seed}`);
     L.push(`概率系数：${report.coef}`);
     L.push('');
-    L.push('【策略对抗】');
-    L.push(`我方：${attrLabel(report.clash.aStrategy)} ${a.attrs[report.clash.aStrategy]} ×2 = 对抗值 ${report.clash.aValue}`);
-    L.push(`敌方：${attrLabel(report.clash.bStrategy)} ${b.attrs[report.clash.bStrategy]} ×2 = 对抗值 ${report.clash.bValue}`);
-    if (report.clash.advantage) {
-      const win = report.clash.advantage;
-      L.push(`结果：${sideLabel(win)}占优（${report.clash.reason}）→ ${sideLabel(win)}策略触发率 +10 个百分点，另一方策略触发率 ×0.7`);
+    const clash = report.clash;
+    L.push('【策略对抗（拼点）】');
+    L.push(`我方：${attrLabel(clash.aStrategy)} 属性 ${fmtAttrNum(clash.aAttr)}${clash.advantage === 'A' ? ` × ${fmtAttrNum(clash.aMult)}（克制方拼点加成）` : ''} = 对抗值 ${fmtAttrNum(clash.aValue)}`);
+    L.push(`敌方：${attrLabel(clash.bStrategy)} 属性 ${fmtAttrNum(clash.bAttr)}${clash.advantage === 'B' ? ` × ${fmtAttrNum(clash.bMult)}（克制方拼点加成）` : ''} = 对抗值 ${fmtAttrNum(clash.bValue)}`);
+    L.push(`关系：${clash.reason}`);
+    if (clash.advantage) {
+      const adv = clash.advantage;
+      const sup = adv === 'A' ? 'B' : 'A';
+      const advAttr = clash[adv === 'A' ? 'aStrategy' : 'bStrategy'];
+      const supAttr = clash[sup === 'A' ? 'aStrategy' : 'bStrategy'];
+      L.push(`触发概率中的属性值：优势方 ${sideLabel(adv)}「${attrLabel(advAttr)}」× 1.0（不变）；被压制方 ${sideLabel(sup)}「${attrLabel(supAttr)}」× ${fmtAttrNum(1 - RULES.suppress)}（1 − ${RULES.suppress}）；其他属性不变`);
     } else {
-      L.push(`结果：均势（${report.clash.reason}）→ 双方触发率不作修正`);
+      L.push('触发概率中的属性值：无克制关系，双方属性均不变');
     }
+    L.push(`拼点结果：${clash.outcome}`);
     L.push('');
     L.push('【本回合生效触发率】');
     L.push(`我方：${formatRateLine(report, 'A')}`);
     L.push(`敌方：${formatRateLine(report, 'B')}`);
     L.push('');
     L.push('【行动顺序】');
-    L.push(`行动值：我方 ${a.ap} / 敌方 ${b.ap} → 共 ${report.order.length} 次行动：${report.order.length ? report.order.map((s) => (s === 'A' ? '我方' : '敌方')).join(' → ') : '无'}`);
+    L.push(`行动值：我方 ${a.ap} / 敌方 ${b.ap}；每次攻击 -${RULES.apCost} 行动值，行动值整数位每减少 1（${Math.round(RULES.apPerTurn / RULES.apCost)} 次攻击）换对方行动`);
+    L.push(`先手：${sideLabel(report.first)}（${clash.tie ? '拼点平手' : '拼点胜利'}）`);
+    const runs = [];
+    for (const s of report.order) {
+      if (runs.length && runs[runs.length - 1].side === s) runs[runs.length - 1].n += 1;
+      else runs.push({ side: s, n: 1 });
+    }
+    L.push(`共 ${report.order.length} 次行动：${runs.length ? runs.map((r) => `${sideLabel(r.side)}×${r.n}`).join(' → ') : '无'}`);
     L.push('');
     L.push('【逐次行动】');
     if (!report.actions.length) {
       L.push('双方行动值均为 0，本回合没有任何行动。');
     } else {
-      for (const act of report.actions) L.push(formatActionLog(act));
+      let prev = null;
+      for (const act of report.actions) {
+        if (prev && prev.actor !== act.actor) {
+          L.push(`—— 换 ${sideLabel(act.actor)} 行动（${sideLabel(prev.actor)}行动值 ${fmtAttrNum(prev.apAfter)}）——`);
+        }
+        L.push(formatActionLog(act));
+        prev = act;
+      }
     }
     L.push('');
     L.push('【回合小结】');
@@ -546,7 +641,7 @@
         <span class="cricket-side-badge">${meta.badge}</span>
         <div class="cricket-side-title">
           <h3>${meta.label}<span class="cricket-side-sub">${sideKey === 'A' ? '挑战方' : '守擂方'}</span></h3>
-          <p>属性值决定策略对抗；四项属性结合全局概率系数决定各自的触发概率。</p>
+          <p>属性值决定策略对抗与触发概率：拼点胜者先行动，克制方拼点属性 ×2.0，被克制方触发概率属性 ×0.7（战斗属性本身不变）。</p>
         </div>
       </div>
       <div class="cricket-fields">
@@ -554,7 +649,7 @@
         <div class="cricket-row cricket-row-ap">
           <label for="cricket${sideKey}_ap"><i class="cricket-attr-dot dot-ap"></i>行动值</label>
           <input id="cricket${sideKey}_ap" data-side="${sideKey}" data-group="ap" type="number" inputmode="numeric" min="${AP_MIN}" max="${AP_MAX}" step="1" value="${def.ap}" autocomplete="off" aria-label="${meta.label} 行动值">
-          <span class="cricket-ap-hint">1 点 = 本回合 1 次出手</span>
+          <span class="cricket-ap-hint">每次攻击 -0.25 行动值（1 点 = 4 次攻击）</span>
         </div>
       </div>`;
   }
@@ -765,7 +860,7 @@
     ATTRS, ATTR_LABELS, COUNTERS, SIDE_META, HIDDEN, RULES, SIMULATIONS, SIM_MIN, SIM_MAX,
     ATTR_MIN, ATTR_MAX, COEF_DEFAULT, COEF_MIN, COEF_MAX, AP_MIN, AP_MAX,
     defaultSide, defaultConfig,
-    mulberry32, randomSeed, pickStrategy, resolveClash, triggerProbability, resolveRates, validateSide, validateCoef, validateSimCount,
+    mulberry32, randomSeed, pickStrategy, resolveClash, triggerProbability, effectiveSuppressedAttr, resolveRates, buildActionOrder, validateSide, validateCoef, validateSimCount,
     simulateRound, simulateMany, formatRoundLog,
     init, resetCricket, runBattle,
     getUI: () => ui
