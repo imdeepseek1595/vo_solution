@@ -30,7 +30,6 @@
     tab: 'style',
     hideTimer: 0,
     restoringFocus: false,
-    source: DATA_URL,
   };
 
   let rosterEl = null;
@@ -38,7 +37,6 @@
   let popEmblem = null;
   let popName = null;
   let popTitle = null;
-  let popSub = null;
   let popStats = null;
   let popTabs = null;
   let popBody = null;
@@ -48,9 +46,6 @@
   const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ESC_MAP[ch]);
-  }
-  function pad2(n) {
-    return String(n).padStart(2, '0');
   }
   function emblemOf(name) {
     const chars = Array.from(String(name || '').trim());
@@ -69,21 +64,24 @@
   function isCardNode(node) {
     return !!(node && node.closest && node.closest('.char-card'));
   }
+  /* 仅展示有实际描述的专属技能条目（占位条目不上屏） */
+  function displayStyles(ch) {
+    return (ch.styleSkills || []).filter(s => s && !s.placeholder);
+  }
   /* 专属技能为空或全部为占位条目时，默认展示战斗技能 */
   function defaultTab(ch) {
-    const styles = ch.styleSkills || [];
-    return styles.some(s => !s.placeholder && plainDesc(s)) ? 'style' : 'combat';
+    const styles = displayStyles(ch);
+    return styles.some(s => plainDesc(s)) ? 'style' : 'combat';
   }
 
   /* ───────────── 角色卡片 ───────────── */
   function renderRoster() {
     const frag = document.createDocumentFragment();
     state.cards.clear();
-    state.characters.forEach((ch, i) => {
+    state.characters.forEach((ch) => {
       const id = String(ch.charId);
-      const styles = ch.styleSkills || [];
+      const styles = displayStyles(ch);
       const combat = ch.combatSkills || [];
-      const buffs = ch.buffGraphs || [];
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'char-card';
@@ -95,20 +93,17 @@
       btn.innerHTML = `
         <span class="char-card-glow" aria-hidden="true"></span>
         <span class="char-card-top">
-          <span class="char-card-no">${pad2(i + 1)}</span>
           <span class="char-card-title">${esc(ch.title || '角色')}</span>
         </span>
         <span class="char-card-main">
           <span class="char-card-emblem" aria-hidden="true">${esc(emblemOf(ch.name))}</span>
           <span class="char-card-id">
             <span class="char-card-name">${esc(ch.name)}</span>
-            <span class="char-card-code">${esc(ch.code || '—')} · ${esc(ch.charId)}</span>
           </span>
         </span>
         <span class="char-card-foot">
           <span class="char-card-stat">专属 <b>${styles.length}</b></span>
           <span class="char-card-stat">战斗 <b>${combat.length}</b></span>
-          <span class="char-card-stat">Buff <b>${buffs.length}</b></span>
           <span class="char-card-cta" aria-hidden="true">悬浮查看
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
           </span>
@@ -138,7 +133,6 @@
         <span class="char-pop-emblem" id="charPopEmblem" aria-hidden="true"></span>
         <div class="char-pop-id">
           <div class="char-pop-name"><b id="charPopName"></b><small id="charPopTitle"></small></div>
-          <div class="char-pop-sub" id="charPopSub"></div>
         </div>
         <button class="char-pop-close" id="charPopClose" type="button" aria-label="关闭技能浮层" title="关闭 (Esc)">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -148,7 +142,6 @@
       <div class="char-pop-tabs" id="charPopTabs" role="tablist" aria-label="技能分类"></div>
       <div class="char-pop-body" id="charPopBody" role="tabpanel" tabindex="0"></div>
       <div class="char-pop-foot">
-        <span>数据来源 <code>${DATA_URL}</code></span>
         <span>仅作展示 · 不参与战斗</span>
       </div>`;
     document.body.appendChild(popEl);
@@ -156,7 +149,6 @@
     popEmblem = document.getElementById('charPopEmblem');
     popName = document.getElementById('charPopName');
     popTitle = document.getElementById('charPopTitle');
-    popSub = document.getElementById('charPopSub');
     popStats = document.getElementById('charPopStats');
     popTabs = document.getElementById('charPopTabs');
     popBody = document.getElementById('charPopBody');
@@ -188,21 +180,18 @@
     popEmblem.textContent = emblemOf(ch.name);
     popName.textContent = ch.name || '未知角色';
     popTitle.textContent = ch.title || '';
-    popSub.textContent = `${ch.code || '—'} · charId ${ch.charId}`;
     popEl.setAttribute('aria-label', `${ch.name} 技能详情`);
-    const styles = ch.styleSkills || [];
+    const styles = displayStyles(ch);
     const combat = ch.combatSkills || [];
-    const buffs = ch.buffGraphs || [];
     popStats.innerHTML = `
       <span class="char-pop-stat"><i>专属技能</i><b>${styles.length}</b></span>
-      <span class="char-pop-stat"><i>战斗技能</i><b>${combat.length}</b></span>
-      <span class="char-pop-stat"><i>Buff 图</i><b>${buffs.length}</b></span>`;
+      <span class="char-pop-stat"><i>战斗技能</i><b>${combat.length}</b></span>`;
     renderTabs(ch);
     renderBody(ch);
   }
 
   function renderTabs(ch) {
-    const counts = { style: (ch.styleSkills || []).length, combat: (ch.combatSkills || []).length };
+    const counts = { style: displayStyles(ch).length, combat: (ch.combatSkills || []).length };
     popTabs.innerHTML = Object.keys(TAB_LABELS).map(key => {
       const on = state.tab === key;
       return `<button class="char-pop-tab${on ? ' is-on' : ''}" type="button" role="tab" id="charPopTab-${key}"
@@ -217,74 +206,49 @@
     popBody.scrollTop = 0;
 
     if (tab === 'style') {
-      const styles = ch.styleSkills || [];
+      const styles = displayStyles(ch);
       if (!styles.length) {
-        popBody.innerHTML = `<div class="char-pop-empty"><b>暂无专属技能数据</b><p><code>skills_latest.json</code> 中该角色的 <code>styleSkills</code> 为空（当前版本未配置专属技能），可切换到「战斗技能」查看。</p></div>`;
+        popBody.innerHTML = `<div class="char-pop-empty"><b>暂无专属技能</b><p>该角色当前没有可展示的专属技能，可切换到「战斗技能」查看。</p></div>`;
         return;
       }
-      const allPlaceholder = styles.every(s => s.placeholder);
-      const notice = allPlaceholder
-        ? '<div class="char-pop-notice">该角色在当前版本为占位数据：<code>skills_latest.json</code> 中专属技能条目全部标记为占位（placeholder），暂无可用技能描述。</div>'
-        : '';
-      popBody.innerHTML = notice + `<ol class="skill-list">${styles.map(styleItemHtml).join('')}</ol>`;
+      popBody.innerHTML = `<ol class="skill-list">${styles.map(styleItemHtml).join('')}</ol>`;
       return;
     }
 
     const combat = ch.combatSkills || [];
     if (!combat.length) {
-      popBody.innerHTML = `<div class="char-pop-empty"><b>暂无战斗技能数据</b><p><code>skills_latest.json</code> 中该角色的 <code>combatSkills</code> 为空。</p></div>`;
+      popBody.innerHTML = `<div class="char-pop-empty"><b>暂无战斗技能</b><p>该角色当前没有可展示的战斗技能。</p></div>`;
       return;
     }
     popBody.innerHTML = `<ol class="skill-list">${combat.map(combatItemHtml).join('')}</ol>`;
   }
 
-  function styleItemHtml(s, i) {
+  function styleItemHtml(s) {
     const desc = plainDesc(s);
-    const isPh = !!s.placeholder;
     const descHtml = desc
       ? `<p class="skill-desc">${esc(desc)}</p>`
-      : `<p class="skill-desc is-dim">${isPh ? '原表为占位条目，暂无技能描述。' : '原表未提供技能描述。'}</p>`;
-    return `<li class="skill-item${isPh ? ' is-placeholder' : ''}">
-      <span class="skill-idx">${pad2(i + 1)}</span>
+      : '<p class="skill-desc is-dim">暂无技能描述</p>';
+    return `<li class="skill-item">
       <div class="skill-main">
         <div class="skill-name-row">
           <b class="skill-name">${esc(s.name || '未命名技能')}</b>
-          ${isPh ? '<span class="skill-badge is-ph">占位</span>' : ''}
         </div>
         ${descHtml}
-        <div class="skill-meta">skillId ${esc(s.skillId)}</div>
       </div>
     </li>`;
   }
 
-  function combatItemHtml(s, i) {
+  function combatItemHtml(s) {
     const descs = (s.descriptions || []).map(plainDesc).filter(Boolean);
     const descHtml = descs.length
       ? descs.map(d => `<p class="skill-desc">${esc(d)}</p>`).join('')
-      : '<p class="skill-desc is-dim">原表未提供技能描述。</p>';
-    const bg = s.buffGraph;
-    let buffHtml = '';
-    if (bg) {
-      const metaParts = [];
-      if (bg.build) metaParts.push(bg.build);
-      if (bg.level != null) metaParts.push('Lv.' + bg.level);
-      buffHtml = `<div class="skill-buff">
-        <span class="skill-buff-tag">BUFF</span>
-        <span class="skill-buff-text">${esc(bg.title || bg.skillName || 'Buff 逻辑图')}</span>
-        ${metaParts.length ? `<em>${esc(metaParts.join(' · '))}</em>` : ''}
-      </div>`;
-    }
+      : '<p class="skill-desc is-dim">暂无技能描述</p>';
     return `<li class="skill-item">
-      <span class="skill-idx">${pad2(i + 1)}</span>
       <div class="skill-main">
         <div class="skill-name-row">
           <b class="skill-name">${esc(s.name || '未命名技能')}</b>
-          ${s.icon ? `<span class="skill-badge">${esc(s.icon)}</span>` : ''}
-          ${bg ? '<span class="skill-badge is-buff">Buff 图</span>' : ''}
         </div>
         ${descHtml}
-        ${buffHtml}
-        <div class="skill-meta">skillId ${esc(s.id)}</div>
       </div>
     </li>`;
   }
@@ -484,11 +448,9 @@
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
       if (!data || !Array.isArray(data.characters)) throw new Error('数据格式异常');
-      state.source = DATA_URL;
       return data;
     } catch (err) {
       if (window.SKILLS_LATEST_DATA && Array.isArray(window.SKILLS_LATEST_DATA.characters)) {
-        state.source = 'skills-data.js（离线兜底）';
         return window.SKILLS_LATEST_DATA;
       }
       throw err;
@@ -504,7 +466,7 @@
     try {
       data = await loadData();
     } catch (err) {
-      rosterEl.innerHTML = `<div class="char-error" role="alert"><b>角色技能数据加载失败</b><p>${esc(err && err.message ? err.message : err)}。请确认 <code>skills_latest.json</code> 与页面位于同一目录，或运行 <code>python3 tools/build_skills_data.py</code> 生成离线兜底数据后刷新。</p></div>`;
+      rosterEl.innerHTML = '<div class="char-error" role="alert"><b>角色技能数据加载失败</b><p>请刷新页面重试。</p></div>';
       rosterEl.setAttribute('aria-busy', 'false');
       const num = document.getElementById('charCountNum');
       if (num) num.textContent = '0';
@@ -516,8 +478,6 @@
     rosterEl.setAttribute('aria-busy', 'false');
     const num = document.getElementById('charCountNum');
     if (num) num.textContent = String(state.characters.length);
-    const src = document.getElementById('charSource');
-    if (src) src.textContent = '数据来源 ' + state.source;
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

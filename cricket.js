@@ -42,8 +42,15 @@
     probCap: 1,
     comboBase: 20,       // 会心额外连携值：1 号位 +20（同时拆出 2 号位 +12、3 号位 +8）
     combo2: 12,
-    combo3: 8
+    combo3: 8,
+    comboPerAction: 4,   // 1 号位每消耗一次行动值（每次出手），己方 2 号位、3 号位连携值各 +4
+    comboFull: 100       // 2 号位 / 3 号位连携值满 100 时消耗 100，由该位置发动一次连携攻击
   });
+
+  /* 站位：1 号位是填写属性的主战位；2 号位 / 3 号位无需填写属性，只积攒连携值并在满 100 时发动连携攻击。 */
+  const POSITIONS = [1, 2, 3];
+  const POS_LABELS = { 1: '一号位', 2: '二号位', 3: '三号位' };
+  function posLabel(pos) { return POS_LABELS[pos] || POS_LABELS[1]; }
 
   function defaultSide() {
     return {
@@ -252,10 +259,13 @@
   function emptyCounts() { return { crit: 0, dodge: 0, block: 0, counter: 0 }; }
   function emptyCombo() { return { total: 0, p2: 0, p3: 0 }; }
   function emptyDamage() { return { stress: 0, viewers: 0, total: 0 }; }
+  function emptyComboAttack() { return { count: 0, p2: 0, p3: 0, dealt: emptyDamage() }; }
   function emptySideSummary() {
     return {
       counts: emptyCounts(),
       combo: emptyCombo(),
+      comboAttack: emptyComboAttack(),
+      gauge: { p2: 0, p3: 0 },
       dealt: emptyDamage(),
       taken: emptyDamage(),
       remaining: { stress: 0, viewers: 0 }
@@ -344,10 +354,64 @@
     };
     const summary = { A: emptySideSummary(), B: emptySideSummary() };
     const actions = [];
-    let actionCount = 0;
-    let aborted = false, battleOver = false, winner = null;
+    let actionCount = 0;      // 一号位已执行（已消耗行动值）的行动次数
+    let comboCount = 0;       // 二号位 / 三号位发动的连携攻击总次数
+    let aborted = false, battleOver = false, winner = null, winnerPos = 1;
+
+    // 二号位 / 三号位连携值（各自 0 起算；满 100 后扣 100 并发动一次连携攻击，溢出部分保留）
+    const gauges = { A: { p2: 0, p3: 0 }, B: { p2: 0, p3: 0 } };
+
+    // 一次攻击判定与结算（一号位与连携攻击共用）：目标闪避 → 目标格挡 → 攻击方会心 → 攻击方破招。
+    // 连携攻击（canCritCounter=false）：二号位 / 三号位没有属性，只按基础伤害结算，不会心、不破招、不产生连携值。
+    function strike(actor, target, canCritCounter) {
+      const actorRates = rateInfo.rates[actor];
+      const targetRates = rateInfo.rates[target];
+      const before = { stress: pools[target].stress, viewers: pools[target].viewers };
+      const r = {
+        dodged: false, blocked: false, crit: false, counter: false,
+        raw: 0, stressDamage: 0, normalViewers: 0, counterViewers: 0, viewerDamage: 0
+      };
+      r.dodged = rng() < targetRates.dodge;
+      if (!r.dodged) {
+        r.blocked = rng() < targetRates.block;
+        if (!r.blocked) {
+          if (canCritCounter) {
+            r.crit = rng() < actorRates.crit;
+            r.counter = rng() < actorRates.counter;
+          }
+          r.raw = HIDDEN.attack * (r.crit ? RULES.critMult : 1) * (r.counter ? RULES.counterMult : 1);
+          r.stressDamage = Math.min(pools[target].stress, r.raw);
+          pools[target].stress -= r.stressDamage;
+          const overflow = r.raw - r.stressDamage;
+          r.normalViewers = Math.min(pools[target].viewers, overflow);
+          pools[target].viewers -= r.normalViewers;
+          if (r.counter && pools[target].viewers > 0) {
+            r.counterViewers = Math.min(pools[target].viewers, r.raw * RULES.counterRatio);
+            pools[target].viewers -= r.counterViewers;
+          }
+          r.viewerDamage = r.normalViewers + r.counterViewers;
+          addDamage(summary[actor].dealt, r.stressDamage, r.viewerDamage);
+          addDamage(summary[target].taken, r.stressDamage, r.viewerDamage);
+          if (r.crit) {
+            summary[actor].counts.crit += 1;
+            summary[actor].combo.total += RULES.comboBase;
+            summary[actor].combo.p2 += RULES.combo2;
+            summary[actor].combo.p3 += RULES.combo3;
+          }
+          if (r.counter) summary[actor].counts.counter += 1;
+        }
+      }
+      if (r.dodged) summary[target].counts.dodge += 1;
+      else if (r.blocked) summary[target].counts.block += 1;
+      r.before = before;
+      r.after = { stress: pools[target].stress, viewers: pools[target].viewers };
+      r.outcome = r.dodged ? '闪避' : r.blocked ? '格挡' : (r.crit && r.counter ? '会心+破招' : r.crit ? '会心' : r.counter ? '破招' : '普通');
+      r.defeated = r.after.viewers <= 0;
+      return r;
+    }
 
     let chunkIndex = -1, stepInChunk = 0, chunk = null;
+    mainLoop:
     while (true) {
       if (!chunk || stepInChunk >= chunk.count) {
         chunkIndex += 1;
@@ -357,89 +421,94 @@
       }
       const actor = chunk.actor;
       const target = actor === 'A' ? 'B' : 'A';
-      const actorRates = rateInfo.rates[actor];
-      const targetRates = rateInfo.rates[target];
-      const before = { stress: pools[target].stress, viewers: pools[target].viewers };
       const den = chunk.den;
       const apBefore = (chunk.apStart * den - 25 * stepInChunk) / den;
       const apAfter = (chunk.apStart * den - 25 * (stepInChunk + 1)) / den;
       stepInChunk += 1;
       actionCount += 1;
 
-      let dodged = false, blocked = false, crit = false, counter = false;
-      let raw = 0, stressDamage = 0, normalViewers = 0, counterViewers = 0, viewerDamage = 0, combo = 0;
+      /* ── 一号位出手 ── */
+      const res = strike(actor, target, true);
+      // 会心额外连携值（2 号位 +12 / 3 号位 +8）计入连携值
+      if (res.crit) { gauges[actor].p2 += RULES.combo2; gauges[actor].p3 += RULES.combo3; }
+      // 一号位消耗行动值（每次出手，无论命中与否）→ 己方 2 号位、3 号位连携值各 +4
+      const gaugeBefore = { p2: gauges[actor].p2, p3: gauges[actor].p3 };
+      gauges[actor].p2 += RULES.comboPerAction;
+      gauges[actor].p3 += RULES.comboPerAction;
+      const gaugeAfter = { p2: gauges[actor].p2, p3: gauges[actor].p3 };
 
-      // 判定顺序：目标闪避 → 目标格挡 → 攻击方会心 → 攻击方破招。
-      dodged = rng() < targetRates.dodge;
-      if (!dodged) {
-        blocked = rng() < targetRates.block;
-        if (!blocked) {
-          crit = rng() < actorRates.crit;
-          counter = rng() < actorRates.counter;
-        }
-      }
-
-      if (dodged) {
-        summary[target].counts.dodge += 1;
-      } else if (blocked) {
-        summary[target].counts.block += 1;
-      } else {
-        raw = HIDDEN.attack * (crit ? RULES.critMult : 1) * (counter ? RULES.counterMult : 1);
-        stressDamage = Math.min(pools[target].stress, raw);
-        pools[target].stress -= stressDamage;
-        const overflow = raw - stressDamage;
-        normalViewers = Math.min(pools[target].viewers, overflow);
-        pools[target].viewers -= normalViewers;
-        if (counter && pools[target].viewers > 0) {
-          counterViewers = Math.min(pools[target].viewers, raw * RULES.counterRatio);
-          pools[target].viewers -= counterViewers;
-        }
-        viewerDamage = normalViewers + counterViewers;
-        addDamage(summary[actor].dealt, stressDamage, viewerDamage);
-        addDamage(summary[target].taken, stressDamage, viewerDamage);
-        if (crit) {
-          summary[actor].counts.crit += 1;
-          combo = RULES.comboBase;
-          summary[actor].combo.total += RULES.comboBase;
-          summary[actor].combo.p2 += RULES.combo2;
-          summary[actor].combo.p3 += RULES.combo3;
-        }
-        if (counter) summary[actor].counts.counter += 1;
-      }
-
-      const after = { stress: pools[target].stress, viewers: pools[target].viewers };
-      const outcome = dodged ? '闪避' : blocked ? '格挡' : (crit && counter ? '会心+破招' : crit ? '会心' : counter ? '破招' : '普通');
-      const defeated = after.viewers <= 0;
       if (detail) {
         actions.push({
-          index: actionCount, actor, target, outcome,
-          dodged, blocked, crit, counter,
-          raw, stressDamage, normalViewers, counterViewers, viewerDamage, combo,
-          before, after, defeated,
-          apBefore, apAfter,
+          index: actions.length + 1, mainIndex: actionCount, position: 1, isCombo: false,
+          actor, target, outcome: res.outcome,
+          dodged: res.dodged, blocked: res.blocked, crit: res.crit, counter: res.counter,
+          raw: res.raw, stressDamage: res.stressDamage, normalViewers: res.normalViewers, counterViewers: res.counterViewers, viewerDamage: res.viewerDamage,
+          combo: res.crit ? RULES.comboBase : 0,
+          before: res.before, after: res.after, defeated: res.defeated,
+          apBefore, apAfter, gaugeBefore, gaugeAfter,
           chunkIndex, chunkLast: stepInChunk === chunk.count,
           chunkLeftover: chunk.leftover, chunkApBase: chunk.apEnd, chunkCost: chunk.cost
         });
       }
 
-      if (defeated) {
+      if (res.defeated) {
         battleOver = true;
         winner = actor;
+        winnerPos = 1;
         aborted = actionCount < totalPlanned;
         break;
+      }
+
+      /* ── 连携值满 100：二号位优先，其次三号位，各发动一次连携攻击 ── */
+      for (const pos of [2, 3]) {
+        const key = pos === 2 ? 'p2' : 'p3';
+        if (gauges[actor][key] < RULES.comboFull) continue;
+        const beforeVal = gauges[actor][key];
+        gauges[actor][key] -= RULES.comboFull;
+        const cres = strike(actor, target, false);
+        summary[actor].comboAttack.count += 1;
+        if (pos === 2) summary[actor].comboAttack.p2 += 1;
+        else summary[actor].comboAttack.p3 += 1;
+        addDamage(summary[actor].comboAttack.dealt, cres.stressDamage, cres.viewerDamage);
+        comboCount += 1;
+        if (detail) {
+          actions.push({
+            index: actions.length + 1, mainIndex: actionCount, position: pos, isCombo: true,
+            comboGaugeBefore: beforeVal, comboGaugeAfter: gauges[actor][key],
+            actor, target, outcome: cres.outcome,
+            dodged: cres.dodged, blocked: cres.blocked, crit: false, counter: false,
+            raw: cres.raw, stressDamage: cres.stressDamage, normalViewers: cres.normalViewers, counterViewers: 0, viewerDamage: cres.viewerDamage,
+            combo: 0,
+            before: cres.before, after: cres.after, defeated: cres.defeated,
+            gaugeAfter: { p2: gauges[actor].p2, p3: gauges[actor].p3 }
+          });
+        }
+        if (cres.defeated) {
+          battleOver = true;
+          winner = actor;
+          winnerPos = pos;
+          aborted = actionCount < totalPlanned;
+          break mainLoop;
+        }
       }
     }
 
     for (const side of ['A', 'B']) {
       summary[side].remaining = { stress: pools[side].stress, viewers: pools[side].viewers };
+      summary[side].gauge = { p2: gauges[side].p2, p3: gauges[side].p3 };
     }
     const total = {
-      counts: emptyCounts(), combo: emptyCombo(), dealt: emptyDamage(), taken: emptyDamage()
+      counts: emptyCounts(), combo: emptyCombo(), comboAttack: emptyComboAttack(),
+      gauge: { p2: 0, p3: 0 }, dealt: emptyDamage(), taken: emptyDamage()
     };
     for (const side of ['A', 'B']) {
       for (const k of ATTRS) total.counts[k] += summary[side].counts[k];
       for (const k of ['total', 'p2', 'p3']) total.combo[k] += summary[side].combo[k];
+      total.comboAttack.count += summary[side].comboAttack.count;
+      total.comboAttack.p2 += summary[side].comboAttack.p2;
+      total.comboAttack.p3 += summary[side].comboAttack.p3;
       for (const k of ['stress', 'viewers', 'total']) {
+        total.comboAttack.dealt[k] += summary[side].comboAttack.dealt[k];
         total.dealt[k] += summary[side].dealt[k];
         total.taken[k] += summary[side].taken[k];
       }
@@ -463,8 +532,10 @@
       chunks: plan.chunks,
       actions,
       actionCount,
+      comboCount,
+      gauges,
       summary,
-      battleOver, winner, aborted,
+      battleOver, winner, winnerPos, aborted,
       hidden: { ...HIDDEN }
     };
   }
@@ -479,6 +550,7 @@
     const sum = {
       counts: { total: emptyCounts(), A: emptyCounts(), B: emptyCounts() },
       combo: { total: { total: 0, p2: 0, p3: 0 }, A: { total: 0, p2: 0, p3: 0 }, B: { total: 0, p2: 0, p3: 0 } },
+      comboAttack: { total: 0, A: 0, B: 0, p2: 0, p3: 0, dealt: 0 },
       dealt: { A: emptyDamage(), B: emptyDamage() },
       taken: { A: emptyDamage(), B: emptyDamage() },
       remaining: { A: { stress: 0, viewers: 0 }, B: { stress: 0, viewers: 0 } },
@@ -503,8 +575,13 @@
         }
         sum.remaining[side].stress += r.summary[side].remaining.stress;
         sum.remaining[side].viewers += r.summary[side].remaining.viewers;
+        sum.comboAttack[side] += r.summary[side].comboAttack.count;
+        sum.comboAttack.p2 += r.summary[side].comboAttack.p2;
+        sum.comboAttack.p3 += r.summary[side].comboAttack.p3;
+        sum.comboAttack.dealt += r.summary[side].comboAttack.dealt.total;
       }
-      sum.actions += r.actionCount;
+      sum.comboAttack.total += r.comboCount;
+      sum.actions += r.actionCount + r.comboCount;
       if (r.battleOver) sum.battleOver += 1;
       if (r.winner === 'A') sum.wins.A += 1;
       else if (r.winner === 'B') sum.wins.B += 1;
@@ -518,6 +595,10 @@
       countsA: {},
       countsB: {},
       combo: { total: avgCombo(sum.combo.total), A: avgCombo(sum.combo.A), B: avgCombo(sum.combo.B) },
+      comboAttack: {
+        total: sum.comboAttack.total / count, A: sum.comboAttack.A / count, B: sum.comboAttack.B / count,
+        p2: sum.comboAttack.p2 / count, p3: sum.comboAttack.p3 / count, dealt: sum.comboAttack.dealt / count
+      },
       dealt: { A: avgDamage(sum.dealt.A), B: avgDamage(sum.dealt.B) },
       taken: { A: avgDamage(sum.taken.A), B: avgDamage(sum.taken.B) },
       remaining: {
@@ -570,16 +651,20 @@
 
   function formatActionLog(act) {
     const actor = sideLabel(act.actor), target = sideLabel(act.target);
-    const apNote = act.apBefore === undefined ? '' : `（${actor}行动值 ${fmtAp(act.apBefore)} → ${fmtAp(act.apAfter)}）`;
-    const head = `[${String(act.index).padStart(2, '0')}] ${actor} → ${target}${apNote}：`;
+    const posTag = act.position > 1 ? posLabel(act.position) : '';
+    const apNote = act.isCombo ? '（连携攻击）' : (act.apBefore === undefined ? '' : `（${actor}行动值 ${fmtAp(act.apBefore)} → ${fmtAp(act.apAfter)}）`);
+    const head = `[${String(act.index).padStart(2, '0')}] ${actor}${posTag} → ${target}${apNote}：`;
+    const gaugeTail = act.gaugeAfter ? `；连携值 ${actor} 二号位 ${act.gaugeAfter.p2} / 三号位 ${act.gaugeAfter.p3}` : '';
+    const comboTag = '';
+    const gainNote = act.isCombo ? '' : `；一号位消耗行动值，二号位 / 三号位连携值各 +${RULES.comboPerAction}`;
     if (act.dodged) {
-      return `${head}闪避！本次伤害完全无效（${target} 抗压 ${fmtDamage(act.before.stress)} / 同接 ${fmtViewer(act.before.viewers)} 不变）`;
+      return `${head}${comboTag}闪避！本次伤害完全无效（${target} 抗压 ${fmtDamage(act.before.stress)} / 同接 ${fmtViewer(act.before.viewers)} 不变）${gainNote}${gaugeTail}`;
     }
     if (act.blocked) {
-      return `${head}格挡！本次伤害完全无效（${target} 抗压 ${fmtDamage(act.before.stress)} / 同接 ${fmtViewer(act.before.viewers)} 不变）`;
+      return `${head}${comboTag}格挡！本次伤害完全无效（${target} 抗压 ${fmtDamage(act.before.stress)} / 同接 ${fmtViewer(act.before.viewers)} 不变）${gainNote}${gaugeTail}`;
     }
     const formula = `基础 ${act.raw / (act.crit ? RULES.critMult : 1) / (act.counter ? RULES.counterMult : 1)}${act.crit ? ' × 会心 1.5' : ''}${act.counter ? ' × 破招 1.0' : ''} = ${fmtDamage(act.raw)}`;
-    const parts = [`${head}${act.outcome}！${formula}`];
+    const parts = [`${head}${comboTag}${act.outcome}！${formula}`];
     parts.push(`抗压 -${fmtDamage(act.stressDamage)}（${fmtDamage(act.before.stress)} → ${fmtDamage(act.after.stress)}）`);
     const overflow = act.raw - act.stressDamage;
     if (act.normalViewers > 0) {
@@ -601,16 +686,17 @@
       parts.push(`会心额外连携值 +${RULES.comboBase}（2号位 +${RULES.combo2} / 3号位 +${RULES.combo3}）`);
     }
     if (act.defeated) parts.push(`${target}同接归零，出局`);
-    return parts.join('；');
+    if (!act.isCombo) parts.push(`一号位消耗行动值，二号位 / 三号位连携值各 +${RULES.comboPerAction}`);
+    return parts.join('；') + gaugeTail;
   }
 
   function formatSideSummaryLine(report, side) {
     const s = report.summary[side];
-    return `${sideLabel(side)}：造成 抗压 ${fmtDamage(s.dealt.stress)} / 同接 ${fmtDamage(s.dealt.viewers)} / 合计 ${fmtDamage(s.dealt.total)}；受到 抗压 ${fmtDamage(s.taken.stress)} / 同接 ${fmtDamage(s.taken.viewers)} / 合计 ${fmtDamage(s.taken.total)}；剩余 抗压 ${fmtDamage(s.remaining.stress)} / 同接 ${fmtViewer(s.remaining.viewers)}`;
+    return `${sideLabel(side)}：造成 抗压 ${fmtDamage(s.dealt.stress)} / 同接 ${fmtDamage(s.dealt.viewers)} / 合计 ${fmtDamage(s.dealt.total)}；受到 抗压 ${fmtDamage(s.taken.stress)} / 同接 ${fmtDamage(s.taken.viewers)} / 合计 ${fmtDamage(s.taken.total)}；剩余 抗压 ${fmtDamage(s.remaining.stress)} / 同接 ${fmtViewer(s.remaining.viewers)}；连携值 二号位 ${s.gauge.p2} / 三号位 ${s.gauge.p3}`;
   }
   function formatSideTriggerLine(report, side) {
     const s = report.summary[side];
-    return `${sideLabel(side)}：会心 ${s.counts.crit} 次、格挡 ${s.counts.block} 次、闪避 ${s.counts.dodge} 次、破招 ${s.counts.counter} 次；会心额外连携值合计 ${s.combo.total}（2号位 +${s.combo.p2} / 3号位 +${s.combo.p3}）`;
+    return `${sideLabel(side)}：会心 ${s.counts.crit} 次、格挡 ${s.counts.block} 次、闪避 ${s.counts.dodge} 次、破招 ${s.counts.counter} 次；会心额外连携值合计 ${s.combo.total}（2号位 +${s.combo.p2} / 3号位 +${s.combo.p3}）；连携攻击 ${s.comboAttack.count} 次（二号位 ${s.comboAttack.p2} 次 / 三号位 ${s.comboAttack.p3} 次，造成 抗压 ${fmtDamage(s.comboAttack.dealt.stress)} / 同接 ${fmtDamage(s.comboAttack.dealt.viewers)} / 合计 ${fmtDamage(s.comboAttack.dealt.total)}）`;
   }
 
   function formatRoundLog(report) {
@@ -659,16 +745,18 @@
     if (!report.actions.length) {
       L.push('双方行动值均为 0，本回合没有任何行动。');
     } else {
-      let prev = null;
+      let prevMain = null;
       for (const act of report.actions) {
-        if (prev && prev.actor !== act.actor) {
-          L.push(`—— 换 ${sideLabel(act.actor)} 行动（${sideLabel(prev.actor)}行动值 ${fmtAp(prev.apAfter)}）——`);
+        if (!act.isCombo) {
+          if (prevMain && prevMain.actor !== act.actor) {
+            L.push(`—— 换 ${sideLabel(act.actor)} 行动（${sideLabel(prevMain.actor)}行动值 ${fmtAp(prevMain.apAfter)}）——`);
+          }
+          prevMain = act;
         }
         L.push(formatActionLog(act));
         if (act.chunkLast && act.chunkLeftover > 0) {
           L.push(`　　└ ${sideLabel(act.actor)}行动值 ${fmtAp(act.apAfter)} 的小数部分 ${fmtAp(act.chunkLeftover)} 不足一次消耗（${fmtAp(act.chunkLeftover)} < ${fmtAp(act.chunkCost)}），只扣掉小数部分且不行动 → 行动值 ${fmtAp(act.chunkApBase)}，换${sideLabel(act.actor === 'A' ? 'B' : 'A')}行动`);
         }
-        prev = act;
       }
     }
     L.push('');
@@ -678,14 +766,102 @@
     L.push(formatSideSummaryLine(report, 'B'));
     L.push(formatSideTriggerLine(report, 'B'));
     const t = report.summary.total;
-    L.push(`合计：造成 抗压 ${fmtDamage(t.dealt.stress)} / 同接 ${fmtDamage(t.dealt.viewers)} / 合计 ${fmtDamage(t.dealt.total)}；受到 抗压 ${fmtDamage(t.taken.stress)} / 同接 ${fmtDamage(t.taken.viewers)} / 合计 ${fmtDamage(t.taken.total)}；会心额外连携值 ${t.combo.total}（2号位 +${t.combo.p2} / 3号位 +${t.combo.p3}）`);
+    L.push(`合计：造成 抗压 ${fmtDamage(t.dealt.stress)} / 同接 ${fmtDamage(t.dealt.viewers)} / 合计 ${fmtDamage(t.dealt.total)}；受到 抗压 ${fmtDamage(t.taken.stress)} / 同接 ${fmtDamage(t.taken.viewers)} / 合计 ${fmtDamage(t.taken.total)}；会心额外连携值 ${t.combo.total}（2号位 +${t.combo.p2} / 3号位 +${t.combo.p3}）；连携攻击 ${t.comboAttack.count} 次（造成 合计 ${fmtDamage(t.comboAttack.dealt.total)}）`);
     L.push('');
     L.push('【回合结果】');
     if (report.battleOver) {
       const loser = report.winner === 'A' ? 'B' : 'A';
       const totalPlanned = report.plannedActions !== undefined ? report.plannedActions : orderList.length;
-      const left = Math.max(0, totalPlanned - report.actions.length);
-      L.push(`${sideLabel(report.winner)} 将 ${sideLabel(loser)} 同接打至 0，战斗提前结束${left > 0 ? `；剩余 ${left} 次行动作废` : ''}。`);
+      const left = Math.max(0, totalPlanned - report.actionCount);
+      const winPos = report.winnerPos > 1 ? posLabel(report.winnerPos) : '';
+      L.push(`${sideLabel(report.winner)}${winPos} 将 ${sideLabel(loser)} 同接打至 0，战斗提前结束${left > 0 ? `；剩余 ${left} 次行动作废` : ''}。`);
+    } else if (!orderList.length) {
+      L.push('双方行动值均为 0，本回合未发生战斗。');
+    } else {
+      L.push('本回合结束，双方同接均未归零，未分胜负。');
+    }
+    return L.join('\n');
+  }
+
+  /* ───────────── 页面展示版战斗记录（不含种子 / 编号 / 公式 / 推导过程，仅保留可直接阅读的战报） ───────────── */
+  function formatActionDisplay(act) {
+    const actor = sideLabel(act.actor), target = sideLabel(act.target);
+    const posTag = act.position > 1 ? posLabel(act.position) : '';
+    const head = `${actor}${posTag} → ${target}：`;
+    const comboTag = act.isCombo ? '连携攻击！' : '';
+    const gaugeTail = act.gaugeAfter ? ` ｜ 连携值 二号位 ${act.gaugeAfter.p2} / 三号位 ${act.gaugeAfter.p3}` : '';
+    if (act.dodged) return `${head}${comboTag}闪避！本次伤害完全无效${gaugeTail}`;
+    if (act.blocked) return `${head}${comboTag}格挡！本次伤害完全无效${gaugeTail}`;
+    const parts = [];
+    if (act.stressDamage > 0) parts.push(`抗压 -${fmtDamage(act.stressDamage)}`);
+    if (act.normalViewers > 0) parts.push(`同接 -${fmtDamage(act.normalViewers)}`);
+    if (act.counter) {
+      if (act.counterViewers > 0) parts.push(`破招追加 同接 -${fmtDamage(act.counterViewers)}`);
+      else if (act.counterViewers === 0 && act.after.viewers > 0) parts.push('破招追加 0');
+    }
+    if (act.crit) parts.push(`会心连携值 +${RULES.comboBase}`);
+    if (act.defeated) parts.push(`${target}同接归零，出局`);
+    return `${head}${comboTag}${act.outcome}！${parts.join(' ｜ ')}${gaugeTail}`;
+  }
+
+  function formatSideTriggerCompact(report, side) {
+    const s = report.summary[side];
+    return `${sideLabel(side)}：会心 ${s.counts.crit} 次、格挡 ${s.counts.block} 次、闪避 ${s.counts.dodge} 次、破招 ${s.counts.counter} 次；会心连携值 ${s.combo.total}；连携攻击 ${s.comboAttack.count} 次（二号位 ${s.comboAttack.p2} 次 / 三号位 ${s.comboAttack.p3} 次，造成 合计 ${fmtDamage(s.comboAttack.dealt.total)}）`;
+  }
+
+  function formatRoundLogDisplay(report) {
+    const a = report.sides.A, b = report.sides.B;
+    const clash = report.clash;
+    const orderList = report.order || [];
+    const L = [];
+    L.push('════════ 一回合战斗记录 ════════');
+    L.push(`概率系数：${report.coef}`);
+    L.push(`积极：我方 ${fmtAttrNum(a.aggr)} / 敌方 ${fmtAttrNum(b.aggr)}`);
+    L.push('');
+    L.push('【策略对抗】');
+    L.push(`我方策略：${attrLabel(clash.aStrategy)}（对抗值 ${fmtAttrNum(clash.aValue)}）`);
+    L.push(`敌方策略：${attrLabel(clash.bStrategy)}（对抗值 ${fmtAttrNum(clash.bValue)}）`);
+    L.push(`关系：${String(clash.reason).split(' → ')[0]}`);
+    L.push(`拼点结果：${clash.tie ? `对抗值平手（我方 ${fmtAttrNum(clash.aValue)} / 敌方 ${fmtAttrNum(clash.bValue)}），${sideLabel(clash.first)}先行动` : `${sideLabel(clash.winner)}拼点胜利，先行动`}`);
+    L.push('');
+    L.push('【本回合生效触发率】');
+    ['A', 'B'].forEach((side) => {
+      const rates = report.rates[side];
+      L.push(`${sideLabel(side)}：${ATTRS.map((attr) => `${attrLabel(attr)} ${pct(rates[attr])}`).join(' ｜ ')}`);
+    });
+    L.push('');
+    L.push('【行动顺序】');
+    L.push(`行动值：我方 ${a.ap} / 敌方 ${b.ap}`);
+    L.push(`先手：${sideLabel(report.first)}（${clash.tie ? '拼点平手' : '拼点胜利'}）`);
+    const runs = [];
+    for (const s of orderList) {
+      if (runs.length && runs[runs.length - 1].side === s) runs[runs.length - 1].n += 1;
+      else runs.push({ side: s, n: 1 });
+    }
+    L.push(`共 ${orderList.length} 次行动：${runs.length ? runs.map((r) => `${sideLabel(r.side)} ${r.n} 次`).join(' → ') : '无'}`);
+    L.push('');
+    L.push('【逐次行动】');
+    if (!report.actions.length) {
+      L.push('双方行动值均为 0，本回合没有任何行动。');
+    } else {
+      for (const act of report.actions) L.push(formatActionDisplay(act));
+    }
+    L.push('');
+    L.push('【回合小结】');
+    L.push(formatSideSummaryLine(report, 'A'));
+    L.push(formatSideTriggerCompact(report, 'A'));
+    L.push(formatSideSummaryLine(report, 'B'));
+    L.push(formatSideTriggerCompact(report, 'B'));
+    const t = report.summary.total;
+    L.push(`合计：造成 抗压 ${fmtDamage(t.dealt.stress)} / 同接 ${fmtDamage(t.dealt.viewers)} / 合计 ${fmtDamage(t.dealt.total)}；受到 抗压 ${fmtDamage(t.taken.stress)} / 同接 ${fmtDamage(t.taken.viewers)} / 合计 ${fmtDamage(t.taken.total)}；会心连携值 ${t.combo.total}；连携攻击 ${t.comboAttack.count} 次（造成 合计 ${fmtDamage(t.comboAttack.dealt.total)}）`);
+    L.push('');
+    L.push('【回合结果】');
+    if (report.battleOver) {
+      const loser = report.winner === 'A' ? 'B' : 'A';
+      const totalPlanned = report.plannedActions !== undefined ? report.plannedActions : orderList.length;
+      const left = Math.max(0, totalPlanned - report.actionCount);
+      const winPos = report.winnerPos > 1 ? posLabel(report.winnerPos) : '';
+      L.push(`${sideLabel(report.winner)}${winPos}将${sideLabel(loser)}同接打至 0，战斗提前结束${left > 0 ? `；剩余 ${left} 次行动作废` : ''}。`);
     } else if (!orderList.length) {
       L.push('双方行动值均为 0，本回合未发生战斗。');
     } else {
@@ -697,23 +873,6 @@
   /* ───────────── 页面 UI ───────────── */
   let initialized = false;
   let ui = null;
-
-  function aggrHintText(raw) {
-    const str = String(raw === undefined || raw === null ? '' : raw).trim();
-    const n = Number(str);
-    if (str === '' || !Number.isFinite(n) || !Number.isInteger(n) || n < AGGR_MIN || n > AGGR_MAX) {
-      return '每 1 点行动力行动 ⌊1 ÷ (0.25/(1+积极/100))⌋ 次（向下取整）';
-    }
-    return `每次消耗 ${fmtAp(apCostFor(n))} 行动值 · 1 点行动力行动 ${actionsPerAp(n)} 次（向下取整）`;
-  }
-
-  function updateAggrHint(sideKey) {
-    if (!ui) return;
-    const rootEl = sideKey === 'A' ? ui.sideA : ui.sideB;
-    const inp = rootEl.querySelector('input[data-group="aggr"]');
-    const hint = rootEl.querySelector('[data-aggr-hint]');
-    if (inp && hint) hint.textContent = aggrHintText(inp.value);
-  }
 
   function inputHtml(sideKey) {
     const meta = SIDE_META[sideKey];
@@ -732,7 +891,6 @@
         <span class="cricket-side-badge">${meta.badge}</span>
         <div class="cricket-side-title">
           <h3>${meta.label}<span class="cricket-side-sub">${sideKey === 'A' ? '挑战方' : '守擂方'}</span></h3>
-          <p>属性值决定策略对抗与触发概率：拼点胜者先行动，克制方拼点属性 ×2.0，被克制方触发概率属性 ×0.7（战斗属性本身不变）。</p>
         </div>
       </div>
       <div class="cricket-fields">
@@ -740,12 +898,10 @@
         <div class="cricket-row cricket-row-aggr">
           <label for="cricket${sideKey}_aggr"><i class="cricket-attr-dot dot-aggr"></i>积极</label>
           <input id="cricket${sideKey}_aggr" data-side="${sideKey}" data-group="aggr" type="number" inputmode="numeric" min="${AGGR_MIN}" max="${AGGR_MAX}" step="1" value="${def.aggr}" autocomplete="off" aria-label="${meta.label} 积极">
-          <span class="cricket-ap-hint" data-aggr-hint="${sideKey}">${aggrHintText(def.aggr)}</span>
         </div>
         <div class="cricket-row cricket-row-ap">
           <label for="cricket${sideKey}_ap"><i class="cricket-attr-dot dot-ap"></i>行动值</label>
           <input id="cricket${sideKey}_ap" data-side="${sideKey}" data-group="ap" type="number" inputmode="numeric" min="${AP_MIN}" max="${AP_MAX}" step="1" value="${def.ap}" autocomplete="off" aria-label="${meta.label} 行动值">
-          <span class="cricket-ap-hint">每次消耗 0.25/(1+积极/100) · 退位时只扣小数、不行动</span>
         </div>
       </div>`;
   }
@@ -813,7 +969,7 @@
     return `
       <div class="cricket-stat-block">
         <div class="cricket-block-head">
-          <h4>平均触发次数 <span>每回合 · 合计 / 我方 / 敌方</span></h4>
+          <h4>平均触发次数</h4>
         </div>
         <div class="cricket-table-wrap">
           <table class="cricket-table cricket-trigger-table">
@@ -825,15 +981,13 @@
 
       <div class="cricket-stat-block">
         <div class="cricket-block-head">
-          <h4>会心额外连携值 <span>每次会心 +20（2号位 +12 / 3号位 +8）</span></h4>
+          <h4>会心额外连携值</h4>
         </div>
         <div class="cricket-combo-grid">
           <div class="cricket-combo-main">
             <span class="cricket-combo-label">每回合合计</span>
             <strong id="cricketAvgCombo" data-metric="combo-total">${f2(avg.combo.total.total)}</strong>
           </div>
-          <div class="cricket-combo-cell"><span>2号位</span><b id="cricketAvgCombo2" data-metric="combo-p2">${f2(avg.combo.total.p2)}</b></div>
-          <div class="cricket-combo-cell"><span>3号位</span><b id="cricketAvgCombo3" data-metric="combo-p3">${f2(avg.combo.total.p3)}</b></div>
           <div class="cricket-combo-cell"><span>我方</span><b id="cricketAvgComboA" data-metric="combo-A">${f2(avg.combo.A.total)}</b></div>
           <div class="cricket-combo-cell"><span>敌方</span><b id="cricketAvgComboB" data-metric="combo-B">${f2(avg.combo.B.total)}</b></div>
         </div>
@@ -841,7 +995,21 @@
 
       <div class="cricket-stat-block">
         <div class="cricket-block-head">
-          <h4>平均造成 / 受到的抗压与同接 <span>每回合平均</span></h4>
+          <h4>连携攻击次数（二号位 / 三号位 连携值满 100 各攻击一次）</h4>
+        </div>
+        <div class="cricket-combo-grid">
+          <div class="cricket-combo-main">
+            <span class="cricket-combo-label">每回合合计</span>
+            <strong id="cricketAvgComboAtk" data-metric="comboAttack-total">${f2(avg.comboAttack.total)}</strong>
+          </div>
+          <div class="cricket-combo-cell"><span>我方</span><b id="cricketAvgComboAtkA" data-metric="comboAttack-A">${f2(avg.comboAttack.A)}</b></div>
+          <div class="cricket-combo-cell"><span>敌方</span><b id="cricketAvgComboAtkB" data-metric="comboAttack-B">${f2(avg.comboAttack.B)}</b></div>
+        </div>
+      </div>
+
+      <div class="cricket-stat-block">
+        <div class="cricket-block-head">
+          <h4>平均造成 / 受到的抗压与同接</h4>
         </div>
         <div class="cricket-table-wrap">
           <table class="cricket-table cricket-damage-table">
@@ -857,7 +1025,6 @@
         <span>我方胜率 <b data-metric="winRateA">${winPct(avg.winRate.A)}</b></span>
         <span>敌方胜率 <b data-metric="winRateB">${winPct(avg.winRate.B)}</b></span>
         <span>样本 <b>${sim.n.toLocaleString('en-US')}</b> 场</span>
-        <span>引擎耗时 <b data-metric="elapsedMs">${f2(sim.elapsedMs)}</b> ms</span>
       </div>`;
   }
 
@@ -878,20 +1045,18 @@
     const round = simulateRound(config, roundSeed);
     const sim = simulateMany(config, simCheck.value, simSeed);
 
-    ui.log.textContent = formatRoundLog(round);
-    ui.logSeed.textContent = `回合种子 ${roundSeed}`;
-    ui.simSeed.textContent = `模拟种子 ${simSeed}`;
+    const rawLog = formatRoundLog(round);
+    ui.log.textContent = formatRoundLogDisplay(round);
     ui.summary.innerHTML = buildSummaryHtml(sim);
     ui.placeholder.hidden = true;
     ui.results.hidden = false;
     ui.last = { config, round, sim };
     // 根据本回合生成的战斗记录文本，驱动火柴人战斗动画（约 10 秒 / 回合）
     if (window.CricketAnim && typeof window.CricketAnim.load === 'function') {
-      try { window.CricketAnim.load(ui.log.textContent); } catch (animErr) { if (typeof console !== 'undefined' && console.warn) console.warn('[CricketAnim]', animErr); }
+      try { window.CricketAnim.load(rawLog); } catch (animErr) { if (typeof console !== 'undefined' && console.warn) console.warn('[CricketAnim]', animErr); }
     }
     const reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const animCard = document.getElementById('cricketAnimCard');
-    const scrollTarget = animCard && !animCard.hidden ? animCard : ui.results;
+    const scrollTarget = ui.results;
     if (typeof scrollTarget.scrollIntoView === 'function') {
       try { scrollTarget.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (_) { /* 忽略 */ }
     }
@@ -907,7 +1072,6 @@
         const g = inp.dataset.group;
         inp.value = g === 'ap' ? defaultSide().ap : g === 'aggr' ? AGGR_DEFAULT : defaultSide().attrs[inp.dataset.attr];
       });
-      updateAggrHint(side);
     });
     if (ui.simCount) ui.simCount.value = String(SIMULATIONS);
     hideError();
@@ -935,8 +1099,6 @@
       placeholder: document.getElementById('cricketPlaceholder'),
       results: document.getElementById('cricketResults'),
       log: document.getElementById('cricketLog'),
-      logSeed: document.getElementById('cricketLogSeed'),
-      simSeed: document.getElementById('cricketSimSeed'),
       simCount: document.getElementById('cricketSimCount'),
       summary: document.getElementById('cricketSummary'),
       btnReset: document.getElementById('btnCricketReset'),
@@ -958,7 +1120,6 @@
     form.addEventListener('input', (e) => {
       if (e.target && e.target.matches && e.target.matches('input[data-group], #cricketProbCoef')) {
         e.target.removeAttribute('aria-invalid');
-        if (e.target.matches('input[data-group="aggr"]')) updateAggrHint(e.target.dataset.side);
         if (!ui.error.hidden) { ui.error.hidden = true; ui.error.textContent = ''; }
       }
     });
@@ -972,7 +1133,7 @@
     defaultSide, defaultConfig,
     mulberry32, randomSeed, pickStrategy, resolveClash, triggerProbability, effectiveSuppressedAttr, resolveRates,
     apCostFor, actionsPerAp, buildChunks, buildActionOrder, validateSide, validateCoef, validateSimCount,
-    simulateRound, simulateMany, formatRoundLog,
+    simulateRound, simulateMany, formatRoundLog, formatRoundLogDisplay,
     init, resetCricket, runBattle,
     getUI: () => ui
   };

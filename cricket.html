@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#202124">
   <title>赛博斗蛐蛐 · 角色图鉴 | 芯盒</title>
   <link rel="stylesheet" href="styles.css?v=20261230c">
-  <link rel="stylesheet" href="cricket.css">
-  <link rel="stylesheet" href="characters.css">
+  <link rel="stylesheet" href="cricket.css?v=20261231b">
+  <link rel="stylesheet" href="characters.css?v=20261231b">
 </head>
 <body>
   <div class="bg-fx" aria-hidden="true"></div>
@@ -55,11 +55,10 @@
             <div class="chars-heading">
               <span class="chars-eyebrow"><i></i>CHARACTER ARCHIVE <b>//</b> SKILL VIEWER</span>
               <h2 id="charsTitle">角色图鉴</h2>
-              <p>角色仅作展示，不参与下方的斗蛐蛐模拟。悬浮（或点按）角色卡查看 <code>skills_latest.json</code> 中的专属技能与战斗技能，点击卡片可固定浮层，按 Esc 或点击空白处关闭。</p>
+              <p>角色仅作展示，不参与下方的斗蛐蛐模拟。</p>
             </div>
             <div class="chars-head-meta">
               <span class="count-pill lime" id="charCount">角色 <b id="charCountNum">—</b> 名</span>
-              <span class="chars-source" id="charSource">数据来源 skills_latest.json</span>
             </div>
           </header>
           <div class="char-roster" id="charRoster" aria-busy="true">
@@ -75,7 +74,6 @@
             <div class="cricket-heading">
               <span class="cricket-eyebrow"><i></i>CYBER CRICKET <b>//</b> BATTLE LAB</span>
               <h2 id="cricketTitle">赛博斗蛐蛐</h2>
-              <p>本模拟器计算公式仅模拟推理，与游戏内实际公式（未公布）不一致。不考虑人物技能和心得卡特效；上方角色图鉴仅作展示，不参与战斗。仅用于参考。</p>
             </div>
             <div class="cricket-head-actions">
               <label class="cricket-sim-field" for="cricketSimCount">
@@ -94,18 +92,12 @@
             <div class="cricket-global" id="cricketGlobal">
               <label class="cricket-global-field" for="cricketProbCoef">
                 <span class="cricket-global-label">概率系数</span>
-                <input id="cricketProbCoef" name="probCoef" type="number" inputmode="decimal" min="0" max="999999" step="any" value="300" autocomplete="off" aria-label="概率系数" aria-describedby="cricketProbCoefHint">
+                <input id="cricketProbCoef" name="probCoef" type="number" inputmode="decimal" min="0" max="999999" step="any" value="300" autocomplete="off" aria-label="概率系数">
               </label>
-              <p class="cricket-global-hint" id="cricketProbCoefHint"><b>提示</b>该概率系数模拟影响会心、闪避、破招、格挡的触发概率，值越大触发所需要的属性越多</p>
             </div>
             <div class="cricket-setup">
               <div class="cricket-side side-a" id="cricketSideA"></div>
               <div class="cricket-side side-b" id="cricketSideB"></div>
-            </div>
-            <div class="cricket-note" id="cricketModelNote">
-              <span><b>克制链</b> 会心 → 闪避 → 破招 → 格挡 → 会心；双方各取最高属性作为策略。先拼点：克制方（优势方）策略属性 ×2.0 计入对抗值（仅拼点，战斗属性不变），拼点胜者先行动；触发概率中，被压制方（被克制方）策略属性 ×0.7，优势方与其他属性不变。</span>
-              <span><b>积极与行动值</b> 每次行动消耗 0.25/(1+积极/100) 行动值（积极越高消耗越低）；每 1 点行动力可行动 ⌊1 ÷ 0.25/(1+积极/100)⌋ 次（向下取整）。行动值减去消耗会使整数位退位（小数部分不足一次消耗）时，只扣掉小数部分且不行动，并换对方行动；行动值用尽的一方跳过。其余战斗属性使用内置默认值。</span>
-              <span><b>模拟次数</b> 可在右上角自由填写（1–100,000 的整数），默认 10,000 次；次数越多平均值越稳定，耗时也相应增加。</span>
             </div>
             <div class="cricket-error" id="cricketError" role="alert" hidden></div>
           </form>
@@ -114,34 +106,7 @@
             <span class="cricket-placeholder-mark" aria-hidden="true">⚔</span>
             <div>
               <b>等待开打</b>
-              <p>在右上角设置模拟次数后点击「战斗」：左侧输出一回合逐次出手记录，右侧汇总蒙特卡洛模拟的平均触发次数、会心额外连携值与攻防伤害。</p>
             </div>
-          </div>
-
-          <!-- ───────────── 火柴人战斗动画（根据一回合战斗记录生成，整段约 10 秒） ───────────── -->
-          <div class="cricket-result-card cricket-anim-card" id="cricketAnimCard" hidden aria-label="火柴人战斗动画">
-            <div class="cricket-result-head cricket-anim-head">
-              <div class="cricket-result-title">
-                <span class="cricket-result-eyebrow">STICKMAN REPLAY</span>
-                <h3>火柴人战斗动画 <span class="cricket-anim-badge" id="cricketAnimDuration" title="每个回合（整段动画）时长固定约 10 秒">10.0s</span></h3>
-              </div>
-              <span class="cricket-chip" id="cricketAnimBeatCount"></span>
-            </div>
-            <div class="cricket-anim-stage" id="cricketAnimStage">
-              <canvas id="cricketAnimCanvas" width="1280" height="720" role="img" aria-label="根据一回合战斗记录生成的火柴人战斗动画"></canvas>
-            </div>
-            <div class="cricket-anim-caption" aria-live="polite">
-              <span class="cricket-anim-cap-index" id="cricketAnimCapIndex">开场</span>
-              <span class="cricket-anim-cap-text" id="cricketAnimCapText"></span>
-            </div>
-            <div class="cricket-anim-controls">
-              <button type="button" class="btn primary cricket-anim-btn" id="btnCricketAnimPlay" title="播放 / 暂停">播放</button>
-              <button type="button" class="btn danger-ghost cricket-anim-btn" id="btnCricketAnimReplay" title="从头重播本回合">重播</button>
-              <input type="range" id="cricketAnimSeek" class="cricket-anim-seek" min="0" max="10000" step="10" value="0" aria-label="动画进度（毫秒）" title="拖动查看任意时刻">
-              <span class="cricket-anim-time" id="cricketAnimTime">0.00 / 10.00</span>
-              <span class="cricket-anim-state" id="cricketAnimState">待播放</span>
-            </div>
-            <p class="cricket-anim-note">按上方「一回合战斗记录」实时编排：策略拼点与入场 → 逐次出手（闪避 / 格挡 / 普通 / 会心 / 破招 / 连击 / 同接归零）→ 终场结算。整段动画固定压缩在 <b>10 秒</b> 左右，画面中的抗压 / 同接数值、飘字与底部字幕均与日志逐项对应。</p>
           </div>
 
           <div class="cricket-results" id="cricketResults" hidden>
@@ -151,7 +116,6 @@
                   <span class="cricket-result-eyebrow">ROUND TRACE</span>
                   <h3>一回合战斗记录</h3>
                 </div>
-                <span class="cricket-chip" id="cricketLogSeed"></span>
               </div>
               <pre class="cricket-log" id="cricketLog" tabindex="0" aria-label="一回合战斗记录"></pre>
             </div>
@@ -161,9 +125,24 @@
                   <span class="cricket-result-eyebrow">MONTE CARLO</span>
                   <h3>蒙特卡洛模拟</h3>
                 </div>
-                <span class="cricket-chip" id="cricketSimSeed"></span>
               </div>
               <div class="cricket-summary" id="cricketSummary"></div>
+            </div>
+          </div>
+
+          <!-- ───────────── 火柴人战斗动画（根据一回合战斗记录生成，整段约 10 秒） ───────────── -->
+          <div class="cricket-result-card cricket-anim-card" id="cricketAnimCard" hidden aria-label="火柴人战斗动画">
+            <div class="cricket-result-head cricket-anim-head">
+              <div class="cricket-result-title">
+                <span class="cricket-result-eyebrow">STICKMAN REPLAY</span>
+                <h3>火柴人战斗动画</h3>
+              </div>
+            </div>
+            <div class="cricket-anim-stage" id="cricketAnimStage">
+              <canvas id="cricketAnimCanvas" width="640" height="360" role="img" aria-label="根据一回合战斗记录生成的火柴人战斗动画"></canvas>
+            </div>
+            <div class="cricket-anim-caption" aria-live="polite">
+              <span class="cricket-anim-cap-text" id="cricketAnimCapText"></span>
             </div>
           </div>
         </div>
@@ -172,8 +151,8 @@
   </div>
 
   <script src="skills-data.js"></script>
-  <script src="characters.js"></script>
-  <script src="cricket-anim.js?v=20261230b"></script>
-  <script src="cricket.js?v=20261230e"></script>
+  <script src="characters.js?v=20261231c"></script>
+  <script src="cricket-anim.js?v=20261231d"></script>
+  <script src="cricket.js?v=20261231c"></script>
 </body>
 </html>

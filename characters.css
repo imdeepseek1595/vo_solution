@@ -154,7 +154,7 @@
 .char-pop-close:hover { background: rgba(255, 255, 255, 0.08); color: #fff; border-color: rgba(255, 255, 255, 0.14); }
 .char-pop-close:focus-visible { outline: 2px solid hsl(var(--accent-h) 90% 64%); outline-offset: 1px; }
 
-.char-pop-stats { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 0 15px 11px; }
+.char-pop-stats { flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; padding: 0 15px 11px; }
 .char-pop-stat { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; padding: 7px 9px; border-radius: 9px; border: 1px solid rgba(160, 190, 225, 0.12); background: rgba(255, 255, 255, 0.035); }
 .char-pop-stat i { font-style: normal; font-size: 10.5px; color: #93a3b8; white-space: nowrap; }
 .char-pop-stat b { font: 800 15px/1 var(--font-num); color: hsl(var(--accent-h) 88% 72%); }
